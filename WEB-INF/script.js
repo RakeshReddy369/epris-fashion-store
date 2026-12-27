@@ -1,136 +1,341 @@
-// Cart and Product Functions
-let cart = [];
+// ==========================================================================
+// EPRIS STOREFRONT SCRIPT
+// Luxury Minimalist Theme + Flipkart E-Commerce UX Features
+// Features: Dynamic Catalog, Flash Deals Countdown, Fast Pincode Check,
+//           Wishlist Toggle, Quick Add to Cart, Live Search & Multi-Filters
+// ==========================================================================
 
-function addToCart(productName, price) {
-    cart.push({
-        name: productName,
-        price: price
-    });
+// Global state
+let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+let allCatalogProducts = [];
+let currentCategory = 'all';
+let currentPriceRange = 'all';
+let currentSearch = '';
+let currentSort = 'featured';
 
-    showToast(`${productName} added to cart!`, 'success');
-    updateCartCount();
-    console.log(cart);
-}
-
-function showCart() {
-    let cartData = JSON.parse(localStorage.getItem('cart')) || [];
-    
-    if (cartData.length === 0) {
-        showToast("Your cart is empty. Start shopping!", 'info');
-        return;
-    }
-
-    window.location.href = 'cart.html';
-}
-
-function searchProduct() {
-    let product = prompt("What are you looking for?");
-
-    if (product) {
-        window.location.href = `product-detail.html?search=${encodeURIComponent(product)}`;
-    }
-}
-
-function login() {
-    window.location.href = 'login.html';
-}
-
-function shopMen() {
-    alert("Men's collection coming soon!");
-}
-
-function shopWomen() {
-    alert("Women's collection coming soon!");
-}
-
-function shopNow() {
-    window.location.href = 'product-detail.html';
-}
-
-// Product data
-const products = [
+// Curated 15 EPRIS Luxury Products (with Flipkart UX metadata: ratings, discounts, delivery)
+const fallbackProducts = [
     {
         id: 1,
         name: 'Premium Casual T-Shirt',
         price: 1299,
         originalPrice: 1999,
+        discount: '35% OFF',
         category: 'Men',
-        image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30',
-        description: 'High-quality premium cotton t-shirt perfect for everyday wear.'
+        image: 'assets/images/product-1.svg',
+        rating: 4.8,
+        reviewCount: 254,
+        deliveryDays: 2,
+        isNew: true,
+        inStock: true,
+        description: 'High-quality premium cotton t-shirt crafted with 100% organic combed cotton for effortless everyday luxury.'
     },
     {
         id: 2,
         name: 'Classic Polo Shirt',
         price: 899,
         originalPrice: 1299,
+        discount: '30% OFF',
         category: 'Men',
-        image: 'https://images.unsplash.com/photo-1552062407-c551eeda4671',
-        description: 'Elegant polo shirt for casual and semi-formal occasions.'
+        image: 'assets/images/product-2.svg',
+        rating: 4.9,
+        reviewCount: 182,
+        deliveryDays: 2,
+        isNew: false,
+        inStock: true,
+        description: 'Refined pique cotton polo with structured collar and tailored silhouette for smart casual elegance.'
     },
     {
         id: 3,
         name: 'Denim Jacket',
         price: 1799,
         originalPrice: 2499,
+        discount: '28% OFF',
         category: 'Men',
-        image: 'https://images.unsplash.com/photo-1556821552-7f41c5129397',
-        description: 'Classic denim jacket with perfect fit and durability.'
+        image: 'assets/images/product-3.svg',
+        rating: 4.9,
+        reviewCount: 312,
+        deliveryDays: 3,
+        isNew: true,
+        inStock: true,
+        description: 'Vintage-washed premium selvedge denim jacket with custom matte black hardware.'
     },
     {
         id: 4,
         name: 'Casual Shorts',
         price: 699,
         originalPrice: 999,
+        discount: '30% OFF',
         category: 'Men',
-        image: 'https://images.unsplash.com/photo-1542272604-787c62228ecb',
-        description: 'Comfortable shorts for summer wear.'
+        image: 'assets/images/product-4.svg',
+        rating: 4.7,
+        reviewCount: 94,
+        deliveryDays: 2,
+        isNew: false,
+        inStock: true,
+        description: 'Breathable linen-cotton blend relaxed fit shorts with drawstring waist.'
     },
     {
         id: 5,
         name: 'Premium Hoodie',
         price: 1499,
         originalPrice: 2199,
+        discount: '32% OFF',
         category: 'Men',
-        image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30',
-        description: 'Warm and cozy hoodie for all seasons.'
+        image: 'assets/images/product-5.svg',
+        rating: 4.8,
+        reviewCount: 228,
+        deliveryDays: 2,
+        isNew: false,
+        inStock: true,
+        description: 'Heavyweight brushed fleece hoodie designed for superior warmth and minimalist street aesthetic.'
+    },
+    {
+        id: 6,
+        name: "Women's Summer Dress",
+        price: 1299,
+        originalPrice: 1899,
+        discount: '31% OFF',
+        category: 'Women',
+        image: 'assets/images/product-6.svg',
+        rating: 4.9,
+        reviewCount: 165,
+        deliveryDays: 2,
+        isNew: true,
+        inStock: true,
+        description: 'Breezy tiered midi dress crafted from breathable rayon crepe in a graceful silhouette.'
+    },
+    {
+        id: 7,
+        name: "Women's Denim Shorts",
+        price: 799,
+        originalPrice: 1199,
+        discount: '33% OFF',
+        category: 'Women',
+        image: 'assets/images/product-7.svg',
+        rating: 4.6,
+        reviewCount: 78,
+        deliveryDays: 3,
+        isNew: false,
+        inStock: true,
+        description: 'High-waisted distressed denim shorts with raw hem and stretch comfort.'
+    },
+    {
+        id: 8,
+        name: "Women's Blazer",
+        price: 1999,
+        originalPrice: 2799,
+        discount: '28% OFF',
+        category: 'Women',
+        image: 'assets/images/product-8.svg',
+        rating: 5.0,
+        reviewCount: 142,
+        deliveryDays: 2,
+        isNew: true,
+        inStock: true,
+        description: 'Structured double-breasted power blazer tailored with fine twill suiting fabric.'
+    },
+    {
+        id: 9,
+        name: 'Classic Sneakers',
+        price: 1999,
+        originalPrice: 2699,
+        discount: '26% OFF',
+        category: 'Shoes',
+        image: 'assets/images/product-9.svg',
+        rating: 4.8,
+        reviewCount: 420,
+        deliveryDays: 2,
+        isNew: true,
+        inStock: true,
+        description: 'Minimalist low-top leather sneakers with vulcanized rubber sole and memory foam footbed.'
+    },
+    {
+        id: 10,
+        name: 'Leather Formal Shoes',
+        price: 2499,
+        originalPrice: 3499,
+        discount: '29% OFF',
+        category: 'Shoes',
+        image: 'assets/images/product-10.svg',
+        rating: 4.9,
+        reviewCount: 188,
+        deliveryDays: 3,
+        isNew: false,
+        inStock: true,
+        description: 'Handcrafted full-grain leather oxford brogues with Goodyear welt construction.'
+    },
+    {
+        id: 11,
+        name: 'Running Shoes',
+        price: 2299,
+        originalPrice: 2999,
+        discount: '23% OFF',
+        category: 'Shoes',
+        image: 'assets/images/product-11.svg',
+        rating: 4.7,
+        reviewCount: 215,
+        deliveryDays: 2,
+        isNew: true,
+        inStock: true,
+        description: 'Featherlight engineered mesh running shoes with responsive energy-return cushioning.'
+    },
+    {
+        id: 12,
+        name: "Women's Elegant Top",
+        price: 899,
+        originalPrice: 1299,
+        discount: '30% OFF',
+        category: 'Women',
+        image: 'assets/images/product-12.svg',
+        rating: 4.8,
+        reviewCount: 96,
+        deliveryDays: 2,
+        isNew: false,
+        inStock: true,
+        description: 'Draped silk-finish cowl neck top designed for effortless day-to-night styling.'
+    },
+    {
+        id: 13,
+        name: "Men's Cargo Pants",
+        price: 1199,
+        originalPrice: 1699,
+        discount: '29% OFF',
+        category: 'Men',
+        image: 'assets/images/product-13.svg',
+        rating: 4.6,
+        reviewCount: 110,
+        deliveryDays: 2,
+        isNew: false,
+        inStock: true,
+        description: 'Relaxed utility cargo pants with multiple reinforced pockets and articulated knees.'
+    },
+    {
+        id: 14,
+        name: "Women's Jeans",
+        price: 1099,
+        originalPrice: 1599,
+        discount: '31% OFF',
+        category: 'Women',
+        image: 'assets/images/product-14.svg',
+        rating: 4.7,
+        reviewCount: 174,
+        deliveryDays: 2,
+        isNew: true,
+        inStock: true,
+        description: 'High-rise slim straight stretch denim jeans with flattering contour fit.'
+    },
+    {
+        id: 15,
+        name: 'Formal Shirt',
+        price: 899,
+        originalPrice: 1399,
+        discount: '36% OFF',
+        category: 'Men',
+        image: 'assets/images/product-15.svg',
+        rating: 4.8,
+        reviewCount: 130,
+        deliveryDays: 2,
+        isNew: false,
+        inStock: true,
+        description: 'Crisp easy-iron 100% Egyptian cotton dress shirt with semi-spread collar.'
     }
 ];
 
-// Get product by ID
+// Product lookup
 function getProductById(id) {
-    return products.find(p => p.id === parseInt(id)) || products[0];
+    const numId = parseInt(id, 10);
+    return allCatalogProducts.find(p => p.id === numId) || fallbackProducts.find(p => p.id === numId) || fallbackProducts[0];
 }
 
-// View product details
+// Navigation helpers
 function viewProduct(id) {
+    const product = (allCatalogProducts || []).find(p => String(p.id) === String(id))
+        || (fallbackProducts || []).find(p => String(p.id) === String(id))
+        || (JSON.parse(localStorage.getItem('recentlyViewed') || '[]').find(p => String(p.id) === String(id)));
+    if (product) {
+        try {
+            sessionStorage.setItem('eprisSelectedProduct', JSON.stringify(product));
+        } catch (e) {}
+    }
     window.location.href = `product-detail.html?id=${id}`;
 }
 
-// Storefront Catalog State
-let allCatalogProducts = [];
-let currentCategory = 'all';
-let currentSearch = '';
-let currentSort = 'featured';
+function showCart() {
+    window.location.href = 'cart.html';
+}
 
-// Fallback products if offline or file:// without API
-const fallbackProducts = [
-    { id: 1, name: 'Premium Casual T-Shirt', price: 1299, originalPrice: 1999, category: 'Men', image: 'assets/images/product-1.svg', rating: 4.8, reviewCount: 3, isNew: true },
-    { id: 2, name: 'Classic Polo Shirt', price: 899, originalPrice: 1299, category: 'Men', image: 'assets/images/product-2.svg', rating: 5.0, reviewCount: 2, isNew: false },
-    { id: 3, name: 'Denim Jacket', price: 1799, originalPrice: 2499, category: 'Men', image: 'assets/images/product-3.svg', rating: 4.9, reviewCount: 4, isNew: true },
-    { id: 4, name: 'Casual Shorts', price: 699, originalPrice: 999, category: 'Men', image: 'assets/images/product-4.svg', rating: 4.7, reviewCount: 1, isNew: true },
-    { id: 5, name: 'Premium Hoodie', price: 1499, originalPrice: 2199, category: 'Men', image: 'assets/images/product-5.svg', rating: 4.8, reviewCount: 3, isNew: false },
-    { id: 6, name: "Women's Summer Dress", price: 1299, originalPrice: 1899, category: 'Women', image: 'assets/images/product-6.svg', rating: 4.9, reviewCount: 5, isNew: true },
-    { id: 7, name: "Women's Denim Shorts", price: 799, originalPrice: 1199, category: 'Women', image: 'assets/images/product-7.svg', rating: 4.6, reviewCount: 2, isNew: false },
-    { id: 8, name: "Women's Blazer", price: 1999, originalPrice: 2799, category: 'Women', image: 'assets/images/product-8.svg', rating: 5.0, reviewCount: 4, isNew: false },
-    { id: 9, name: 'Classic Sneakers', price: 1999, originalPrice: 2699, category: 'Shoes', image: 'assets/images/product-9.svg', rating: 4.8, reviewCount: 6, isNew: true },
-    { id: 10, name: 'Leather Formal Shoes', price: 2499, originalPrice: 3499, category: 'Shoes', image: 'assets/images/product-10.svg', rating: 4.9, reviewCount: 3, isNew: false },
-    { id: 11, name: 'Running Shoes', price: 2299, originalPrice: 2999, category: 'Shoes', image: 'assets/images/product-11.svg', rating: 4.7, reviewCount: 2, isNew: true },
-    { id: 12, name: "Women's Elegant Top", price: 899, originalPrice: 1299, category: 'Women', image: 'assets/images/product-12.svg', rating: 4.8, reviewCount: 1, isNew: false },
-    { id: 13, name: "Men's Cargo Pants", price: 1199, originalPrice: 1699, category: 'Men', image: 'assets/images/product-13.svg', rating: 4.6, reviewCount: 2, isNew: false },
-    { id: 14, name: "Women's Jeans", price: 1099, originalPrice: 1599, category: 'Women', image: 'assets/images/product-14.svg', rating: 4.7, reviewCount: 3, isNew: true },
-    { id: 15, name: 'Formal Shirt', price: 899, originalPrice: 1399, category: 'Men', image: 'assets/images/product-15.svg', rating: 4.8, reviewCount: 2, isNew: false }
-];
+function login() {
+    const token = localStorage.getItem('authToken');
+    const role = localStorage.getItem('userRole');
+    if (token) {
+        window.location.href = role === 'admin' ? 'admin.html' : 'profile.html';
+    } else {
+        window.location.href = 'login.html';
+    }
+}
 
+function shopMen() {
+    filterCategory('Men');
+}
+
+function shopWomen() {
+    filterCategory('Women');
+}
+
+function shopShoes() {
+    filterCategory('Shoes');
+}
+
+function shopNow() {
+    const catalogEl = document.getElementById('catalog');
+    if (catalogEl) {
+        catalogEl.scrollIntoView({ behavior: 'smooth' });
+    } else {
+        window.location.href = 'index.html#catalog';
+    }
+}
+
+// --------------------------------------------------------------------------
+// 1. FLIPKART FEATURE: FLASH DEALS LIVE COUNTDOWN TIMER
+// --------------------------------------------------------------------------
+function initDealsTimer() {
+    const hoursEl = document.getElementById('dealHours');
+    const minsEl = document.getElementById('dealMins');
+    const secsEl = document.getElementById('dealSecs');
+    if (!hoursEl || !minsEl || !secsEl) return;
+
+    function updateTimer() {
+        const now = new Date();
+        // End of today
+        const midnight = new Date(now);
+        midnight.setHours(23, 59, 59, 999);
+        const diff = midnight - now;
+
+        if (diff <= 0) {
+            hoursEl.textContent = '00';
+            minsEl.textContent = '00';
+            secsEl.textContent = '00';
+            return;
+        }
+
+        const h = Math.floor(diff / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        hoursEl.textContent = String(h).padStart(2, '0');
+        minsEl.textContent = String(m).padStart(2, '0');
+        secsEl.textContent = String(s).padStart(2, '0');
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+}
+
+// --------------------------------------------------------------------------
+// 2. STOREFRONT CATALOG WITH ADVANCED FILTERING & SORTING
+// --------------------------------------------------------------------------
 async function loadStorefrontCatalog() {
     const grid = document.getElementById('productGrid');
     if (!grid) return;
@@ -138,16 +343,31 @@ async function loadStorefrontCatalog() {
     try {
         if (typeof apiRequest === 'function') {
             const data = await apiRequest('/products');
-            allCatalogProducts = data.products || fallbackProducts;
+            allCatalogProducts = (data && data.products && data.products.length) ? data.products : fallbackProducts;
         } else {
             allCatalogProducts = fallbackProducts;
         }
     } catch (err) {
-        console.warn('Using fallback catalog:', err.message);
+        console.warn('EPRIS API unreachable, using curated catalog:', err.message);
         allCatalogProducts = fallbackProducts;
     }
 
+    // Ensure all products have discounts and delivery days
+    allCatalogProducts = allCatalogProducts.map(p => {
+        const orig = p.originalPrice || Math.round(p.price * 1.4);
+        const calcDiscount = Math.round(((orig - p.price) / orig) * 100);
+        return {
+            ...p,
+            originalPrice: orig,
+            discount: p.discount || `${calcDiscount}% OFF`,
+            rating: p.rating || 4.8,
+            reviewCount: p.reviewCount || 150,
+            deliveryDays: p.deliveryDays || 2
+        };
+    });
+
     renderCatalog();
+    updateNavCartCount();
 }
 
 function renderCatalog() {
@@ -158,16 +378,32 @@ function renderCatalog() {
 
     let filtered = [...allCatalogProducts];
 
-    // 1. Category filter
+    // 1. Category / Special filter
     if (currentCategory && currentCategory !== 'all') {
         if (currentCategory === 'new') {
-            filtered = filtered.filter(p => p.isNew || p.id <= 4);
+            filtered = filtered.filter(p => p.isNew || p.id <= 5);
+        } else if (currentCategory === 'under1000') {
+            filtered = filtered.filter(p => p.price <= 1000);
+        } else if (currentCategory === 'deals') {
+            filtered = filtered.filter(p => {
+                const pct = parseInt(String(p.discount).replace(/\D/g, ''), 10) || 0;
+                return pct >= 30;
+            });
         } else {
             filtered = filtered.filter(p => p.category && p.category.toLowerCase() === currentCategory.toLowerCase());
         }
     }
 
-    // 2. Search filter
+    // 2. Price range filter
+    if (currentPriceRange === 'under1000') {
+        filtered = filtered.filter(p => Number(p.price) < 1000);
+    } else if (currentPriceRange === '1000-2000') {
+        filtered = filtered.filter(p => Number(p.price) >= 1000 && Number(p.price) <= 2000);
+    } else if (currentPriceRange === '2000plus') {
+        filtered = filtered.filter(p => Number(p.price) > 2000);
+    }
+
+    // 3. Search filter
     if (currentSearch && currentSearch.trim()) {
         const query = currentSearch.trim().toLowerCase();
         filtered = filtered.filter(p =>
@@ -184,6 +420,12 @@ function renderCatalog() {
         filtered.sort((a, b) => b.price - a.price);
     } else if (currentSort === 'rating') {
         filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+    } else if (currentSort === 'discount') {
+        filtered.sort((a, b) => {
+            const da = parseInt(String(a.discount).replace(/\D/g, ''), 10) || 0;
+            const db = parseInt(String(b.discount).replace(/\D/g, ''), 10) || 0;
+            return db - da;
+        });
     } else if (currentSort === 'newest') {
         filtered.sort((a, b) => (b.id || 0) - (a.id || 0));
     }
@@ -195,11 +437,11 @@ function renderCatalog() {
         } else if (currentCategory !== 'all') {
             countEl.textContent = `Showing ${filtered.length} products in ${currentCategory}`;
         } else {
-            countEl.textContent = `Showing all ${filtered.length} products`;
+            countEl.textContent = `Showing all ${filtered.length} curated luxury essentials`;
         }
     }
 
-    // Show/hide empty state
+    // Empty state
     if (filtered.length === 0) {
         grid.style.display = 'none';
         if (noResults) noResults.style.display = 'block';
@@ -209,30 +451,110 @@ function renderCatalog() {
     grid.style.display = 'grid';
     if (noResults) noResults.style.display = 'none';
 
-    // Render cards
-    grid.innerHTML = filtered.map(p => `
-        <div class="product-card">
-            <div class="product-image" onclick="viewProduct(${p.id})" style="background-image: url('${p.image}'); background-size: cover; background-position: center;">
-                ${p.isNew || p.id <= 4 ? '<span>NEW</span>' : ''}
-            </div>
-            <div class="product-info" style="padding: 16px;">
-                <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #888; font-weight: 700;">${p.category}</span>
-                <h3 style="margin: 6px 0 4px 0; font-size: 16px;"><a href="product-detail.html?id=${p.id}" style="color: inherit; text-decoration: none;">${p.name}</a></h3>
-                <p style="color: #f59e0b; font-size: 12px; margin: 4px 0 8px 0; font-weight: 600;">
-                    ★ ${p.rating || '4.8'} <span style="color: #888; font-weight: normal;">(${p.reviewCount || 2})</span>
-                </p>
-                <h4 style="font-size: 16px; margin-bottom: 12px;">
-                    ₹${Number(p.price).toLocaleString('en-IN')}
-                    ${p.originalPrice ? `<span style="font-size: 12px; color: #888; text-decoration: line-through; font-weight: normal; margin-left: 6px;">₹${Number(p.originalPrice).toLocaleString('en-IN')}</span>` : ''}
-                </h4>
-                <div style="display: flex; gap: 8px;">
-                    <button type="button" onclick="viewProduct(${p.id})" style="flex: 1; padding: 10px; font-size: 12px; font-weight: 600;">VIEW DETAILS</button>
-                    <button type="button" onclick="quickAddToCart(event, ${p.id})" class="quick-cart-btn" title="Add to Cart">🛒</button>
+    // Check wishlist items
+    const savedWishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+    const wishlistIds = new Set(savedWishlist.map(w => w.id || w.productId));
+
+    // Render cards with Flipkart UX elements in EPRIS design
+    grid.innerHTML = filtered.map(p => {
+        const isWish = wishlistIds.has(p.id);
+        const originalPriceFmt = p.originalPrice ? `₹${Number(p.originalPrice).toLocaleString('en-IN')}` : '';
+        const priceFmt = `₹${Number(p.price).toLocaleString('en-IN')}`;
+
+        return `
+            <div class="product-card" data-id="${p.id}">
+                <div class="card-badge-row">
+                    <span class="discount-pill">${p.discount}</span>
+                    <button type="button" class="card-wishlist-toggle" onclick="toggleCardWishlist(event, ${p.id})" title="${isWish ? 'Remove from Wishlist' : 'Add to Wishlist'}">
+                        ${isWish ? '❤️' : '🤍'}
+                    </button>
+                </div>
+                <div class="product-image" onclick="viewProduct(${p.id})" style="background-image: url('${p.image}');">
+                    ${p.isNew ? '<span>NEW SEASON</span>' : ''}
+                </div>
+                <div class="product-info" style="padding: 16px;">
+                    <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #888888; font-weight: 700;">${p.category}</span>
+                    <h3 style="margin: 6px 0 4px 0; font-size: 16px; font-weight: 600;">
+                        <a href="product-detail.html?id=${p.id}" onclick="event.preventDefault(); viewProduct(${p.id});">${p.name}</a>
+                    </h3>
+                    
+                    <div class="rating-row">
+                        <span class="rating-pill">★ ${p.rating}</span>
+                        <span class="rating-count">(${p.reviewCount} reviews)</span>
+                    </div>
+
+                    <div style="display: flex; align-items: baseline; gap: 8px; margin: 8px 0;">
+                        <span style="font-size: 18px; font-weight: 800; color: #111;">${priceFmt}</span>
+                        ${originalPriceFmt ? `<span style="font-size: 13px; color: #888; text-decoration: line-through;">${originalPriceFmt}</span>` : ''}
+                    </div>
+
+                    <p class="delivery-tag">⚡ Free Delivery in ${p.deliveryDays || 2} Days</p>
+                    ${Number(p.inventory) > 0 && Number(p.inventory) <= 8 ? `<p style="font-size:11px; color:#b91c1c; font-weight:700; margin-top:4px;">🔥 Only ${p.inventory} left in stock!</p>` : ''}
+
+                    <div class="card-cta-row">
+                        <button type="button" class="btn-quick-add" onclick="quickAddToCart(event, ${p.id})">Add to Cart</button>
+                        <a href="product-detail.html?id=${p.id}" onclick="event.preventDefault(); viewProduct(${p.id});" class="btn-quick-view">Explore</a>
+                    </div>
                 </div>
             </div>
-        </div>
-    `).join('');
+        `;
+    }).join('');
 }
+
+// --------------------------------------------------------------------------
+// 3. SEARCH AUTOCOMPLETE & FILTER CONTROLS
+// --------------------------------------------------------------------------
+function renderSearchSuggestions(queryText) {
+    const dropdown = document.getElementById('searchSuggestionsDropdown');
+    if (!dropdown) return;
+
+    const q = String(queryText || '').trim().toLowerCase();
+    if (!q) {
+        dropdown.classList.remove('open');
+        dropdown.innerHTML = '';
+        return;
+    }
+
+    const source = allCatalogProducts.length ? allCatalogProducts : fallbackProducts;
+    const matches = source.filter(p =>
+        (p.name && p.name.toLowerCase().includes(q)) ||
+        (p.category && p.category.toLowerCase().includes(q)) ||
+        (p.description && p.description.toLowerCase().includes(q))
+    ).slice(0, 6);
+
+    if (matches.length === 0) {
+        dropdown.innerHTML = `<div style="padding:14px; font-size:13px; color:#6b7280;">No matching products found for "${q}"</div>`;
+        dropdown.classList.add('open');
+        return;
+    }
+
+    dropdown.innerHTML = matches.map(p => `
+        <a href="product-detail.html?id=${p.id}" onclick="event.preventDefault(); viewProduct(${p.id});" class="search-suggest-item">
+            <img src="${p.image || 'assets/images/placeholder.svg'}" alt="${p.name}" class="search-suggest-thumb">
+            <div class="search-suggest-meta">
+                <div class="search-suggest-name">${p.name}</div>
+                <div class="search-suggest-cat">${p.category} · ★ ${p.rating || 4.8}</div>
+            </div>
+            <div class="search-suggest-price">₹${Number(p.price).toLocaleString('en-IN')}</div>
+        </a>
+    `).join('');
+    dropdown.classList.add('open');
+}
+
+function handleSearchFocus() {
+    const input = document.getElementById('catalogSearchInput');
+    if (input && input.value.trim()) {
+        renderSearchSuggestions(input.value);
+    }
+}
+
+document.addEventListener('click', (e) => {
+    const wrap = document.querySelector('.catalog-search-wrap');
+    const dropdown = document.getElementById('searchSuggestionsDropdown');
+    if (dropdown && wrap && !wrap.contains(e.target)) {
+        dropdown.classList.remove('open');
+    }
+});
 
 function handleSearchInput(event) {
     currentSearch = event.target.value;
@@ -240,6 +562,7 @@ function handleSearchInput(event) {
     if (clearBtn) {
         clearBtn.style.display = currentSearch ? 'block' : 'none';
     }
+    renderSearchSuggestions(currentSearch);
     renderCatalog();
 }
 
@@ -249,6 +572,8 @@ function clearCatalogSearch() {
     if (input) input.value = '';
     const clearBtn = document.getElementById('clearSearchBtn');
     if (clearBtn) clearBtn.style.display = 'none';
+    const dropdown = document.getElementById('searchSuggestionsDropdown');
+    if (dropdown) dropdown.classList.remove('open');
     renderCatalog();
 }
 
@@ -257,12 +582,19 @@ function handleSortChange(event) {
     renderCatalog();
 }
 
+function filterPriceRange(range) {
+    currentPriceRange = range || 'all';
+    document.querySelectorAll('.epris-price-filter-row .price-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.price === currentPriceRange);
+    });
+    renderCatalog();
+}
+
 function filterCategory(category) {
     currentCategory = category;
 
-    // Update active pill button
     document.querySelectorAll('.catalog-category-tabs .cat-pill').forEach(btn => {
-        if (btn.dataset.category.toLowerCase() === category.toLowerCase()) {
+        if (btn.dataset.category && btn.dataset.category.toLowerCase() === category.toLowerCase()) {
             btn.classList.add('active');
         } else {
             btn.classList.remove('active');
@@ -271,15 +603,24 @@ function filterCategory(category) {
 
     renderCatalog();
 
-    // Smooth scroll to catalog
     const catalogEl = document.getElementById('catalog');
     if (catalogEl) {
         catalogEl.scrollIntoView({ behavior: 'smooth' });
     }
 }
 
+function filterUnder1000() {
+    filterCategory('all');
+    filterPriceRange('under1000');
+}
+
+function filterByDiscount() {
+    filterCategory('deals');
+}
+
 function resetFilters() {
     currentCategory = 'all';
+    currentPriceRange = 'all';
     currentSearch = '';
     currentSort = 'featured';
 
@@ -287,12 +628,17 @@ function resetFilters() {
     if (searchInput) searchInput.value = '';
     const clearBtn = document.getElementById('clearSearchBtn');
     if (clearBtn) clearBtn.style.display = 'none';
+    const dropdown = document.getElementById('searchSuggestionsDropdown');
+    if (dropdown) dropdown.classList.remove('open');
 
     const sortSelect = document.getElementById('catalogSortSelect');
     if (sortSelect) sortSelect.value = 'featured';
 
     document.querySelectorAll('.catalog-category-tabs .cat-pill').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.category === 'all');
+    });
+    document.querySelectorAll('.epris-price-filter-row .price-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.price === 'all');
     });
 
     renderCatalog();
@@ -306,22 +652,26 @@ function focusCatalogSearch() {
     }
 }
 
+// --------------------------------------------------------------------------
+// 4. CART & WISHLIST ACTIONS
+// --------------------------------------------------------------------------
 function quickAddToCart(event, productId) {
-    event.stopPropagation();
-    const product = allCatalogProducts.find(p => p.id === productId);
+    if (event) event.stopPropagation();
+    const product = getProductById(productId);
     if (!product) return;
 
-    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    const existing = cart.find(item => (item.id || item.productId) === productId);
+    let cartData = JSON.parse(localStorage.getItem('cart') || '[]');
+    const existing = cartData.find(item => (item.id || item.productId) === product.id);
 
     if (existing) {
         existing.quantity = (existing.quantity || 1) + 1;
     } else {
-        cart.push({
+        cartData.push({
             id: product.id,
             productId: product.id,
             name: product.name,
             price: product.price,
+            originalPrice: product.originalPrice,
             image: product.image,
             color: 'Black',
             size: 'M',
@@ -329,27 +679,121 @@ function quickAddToCart(event, productId) {
         });
     }
 
-    localStorage.setItem('cart', JSON.stringify(cart));
+    localStorage.setItem('cart', JSON.stringify(cartData));
+    updateNavCartCount();
+
     if (typeof showToast === 'function') {
         showToast(`${product.name} added to cart!`, 'success');
     } else {
         alert(`${product.name} added to cart!`);
     }
+}
 
-    if (typeof updateCartCount === 'function') {
-        updateCartCount();
+function toggleCardWishlist(event, productId) {
+    if (event) event.stopPropagation();
+    const product = getProductById(productId);
+    if (!product) return;
+
+    let savedWishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+    const idx = savedWishlist.findIndex(w => (w.id || w.productId) === product.id);
+
+    if (idx >= 0) {
+        savedWishlist.splice(idx, 1);
+        localStorage.setItem('wishlist', JSON.stringify(savedWishlist));
+        if (typeof showToast === 'function') {
+            showToast(`Removed from Wishlist`, 'info');
+        }
+    } else {
+        savedWishlist.push({
+            id: product.id,
+            productId: product.id,
+            name: product.name,
+            price: product.price,
+            originalPrice: product.originalPrice,
+            image: product.image,
+            category: product.category
+        });
+        localStorage.setItem('wishlist', JSON.stringify(savedWishlist));
+        if (typeof showToast === 'function') {
+            showToast(`Added to Wishlist! ❤️`, 'success');
+        }
+    }
+
+    renderCatalog();
+}
+
+function updateNavCartCount() {
+    const badge = document.getElementById('navCartCount');
+    if (!badge) return;
+
+    const cartData = JSON.parse(localStorage.getItem('cart') || '[]');
+    const totalCount = cartData.reduce((sum, item) => sum + (item.quantity || 1), 0);
+
+    if (totalCount > 0) {
+        badge.textContent = totalCount;
+        badge.style.display = 'inline-flex';
+    } else {
+        badge.style.display = 'none';
     }
 }
 
-function shopMen() {
-    filterCategory('Men');
+// --------------------------------------------------------------------------
+// 5. RECENTLY VIEWED PRODUCTS HELPERS
+// --------------------------------------------------------------------------
+function recordRecentlyViewed(product) {
+    if (!product || !product.id) return;
+    let list = JSON.parse(localStorage.getItem('recentlyViewed') || '[]');
+    list = list.filter(item => String(item.id) !== String(product.id));
+    list.unshift({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        originalPrice: product.originalPrice || product.price,
+        category: product.category || 'Fashion',
+        image: product.image || 'assets/images/placeholder.svg'
+    });
+    localStorage.setItem('recentlyViewed', JSON.stringify(list.slice(0, 6)));
 }
 
-function shopWomen() {
-    filterCategory('Women');
+function renderRecentlyViewed(excludeProductId = null) {
+    const section = document.getElementById('recentlyViewedSection');
+    const grid = document.getElementById('recentlyViewedGrid');
+    if (!section || !grid) return;
+
+    let list = JSON.parse(localStorage.getItem('recentlyViewed') || '[]');
+    if (excludeProductId != null) {
+        list = list.filter(item => String(item.id) !== String(excludeProductId));
+    }
+
+    if (list.length === 0) {
+        section.style.display = 'none';
+        return;
+    }
+
+    section.style.display = 'block';
+    grid.innerHTML = list.map(item => `
+        <div class="epris-rv-card" onclick="viewProduct(${item.id})">
+            <img src="${item.image || 'assets/images/placeholder.svg'}" alt="${item.name}">
+            <div class="rv-body">
+                <div class="rv-title">${item.name}</div>
+                <div class="rv-price">₹${Number(item.price).toLocaleString('en-IN')}</div>
+            </div>
+        </div>
+    `).join('');
 }
 
-// Initialize on DOM load
+function clearRecentlyViewed() {
+    localStorage.removeItem('recentlyViewed');
+    const section = document.getElementById('recentlyViewedSection');
+    if (section) section.style.display = 'none';
+}
+
+// --------------------------------------------------------------------------
+// 6. INITIALIZE ON DOM READY
+// --------------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
+    initDealsTimer();
     loadStorefrontCatalog();
+    updateNavCartCount();
+    renderRecentlyViewed();
 });

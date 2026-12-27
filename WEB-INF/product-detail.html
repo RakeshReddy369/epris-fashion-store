@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f0efe9">
     <title>Product Details | EPRIS Fashion Store</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="product-detail-concept.css">
-    <script src="api-client.js"></script>
-    <script src="interactive-features.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="product-detail-concept.css?v=3">
+    <script src="api-client.js?v=3"></script>
+    <script src="interactive-features.js?v=3" defer></script>
 </head>
 
 <body>
@@ -36,7 +36,7 @@
 
     <!-- Breadcrumb -->
     <div class="breadcrumb product-breadcrumb">
-        <a href="index.html">Home</a> / <span id="breadcrumbCategory">Men</span> / <span id="productTitle">Product</span>
+        <a href="index.html">Home</a> / <span id="breadcrumbCategory">Collection</span> / <span id="productTitle">Loading...</span>
     </div>
 
     <!-- Product Detail Section -->
@@ -44,40 +44,41 @@
         <div class="product-detail-container product-editorial-layout">
             <!-- Product Gallery -->
             <div class="product-gallery product-editorial-gallery">
-                <div class="main-image">
-                    <img id="mainImage" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" alt="Premium casual t-shirt">
+                <div class="main-image" style="background:#f5f5f5;">
+                    <img id="mainImage" src="" alt="Product image" style="opacity:0; transition:opacity 0.15s ease;">
                     <span class="gallery-edition">EPRIS / THE DAILY EDIT</span>
                 </div>
-                <div class="thumbnail-images">
-                    <button class="thumbnail-button active" type="button" aria-label="Show product image 1" onclick="changeImage(this)">
-                        <img class="thumbnail" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" alt="">
-                    </button>
-                    <button class="thumbnail-button" type="button" aria-label="Show product image 2" onclick="changeImage(this)">
-                        <img class="thumbnail" src="https://images.unsplash.com/photo-1552062407-c551eeda4671" alt="">
-                    </button>
-                    <button class="thumbnail-button" type="button" aria-label="Show product image 3" onclick="changeImage(this)">
-                        <img class="thumbnail" src="https://images.unsplash.com/photo-1556821552-7f41c5129397" alt="">
-                    </button>
-                    <button class="thumbnail-button" type="button" aria-label="Show product image 4" onclick="changeImage(this)">
-                        <img class="thumbnail" src="https://images.unsplash.com/photo-1542272604-787c62228ecb" alt="">
-                    </button>
-                </div>
+                <div class="thumbnail-images"></div>
             </div>
 
             <!-- Product Information -->
             <div class="product-info product-editorial-info">
                 <p class="product-overline"><span></span> A considered essential</p>
-                <h1 id="productName">Premium Casual T-Shirt</h1>
+                <h1 id="productName">Loading product...</h1>
                 
                 <div class="product-rating">
-                    <span class="stars">⭐⭐⭐⭐⭐</span>
-                    <span class="rating-text">(254 Reviews)</span>
+                    <span class="stars" id="headerProductStars">★★★★★</span>
+                    <span class="rating-text">Loading rating...</span>
                 </div>
 
                 <div class="product-price">
-                    <span class="current-price" id="currentPrice">₹1,299</span>
-                    <span class="original-price" id="originalPrice">₹1,999</span>
-                    <span class="discount" id="discount">35% OFF</span>
+                    <span class="current-price" id="currentPrice">₹—</span>
+                    <span class="original-price" id="originalPrice"></span>
+                    <span class="discount" id="discount" style="display:none;"></span>
+                </div>
+
+                <!-- Available Offers Card (Flipkart Feature in EPRIS Style) -->
+                <div class="epris-offers-box">
+                    <div class="offers-box-header">
+                        <span>🏷️</span>
+                        <strong>Available Offers</strong>
+                    </div>
+                    <ul class="offers-list">
+                        <li><strong>Bank Offer:</strong> 10% Instant Discount on HDFC & ICICI Bank Cards on orders above ₹1,499. <a href="javascript:void(0)" onclick="alert('Bank Offer T&C: Maximum discount ₹750 per card. Valid on all prepaid card transactions.')">T&C</a></li>
+                        <li><strong>UPI Offer:</strong> Flat ₹50 Instant Cashback with Google Pay / PhonePe QR scan.</li>
+                        <li><strong>Special Coupon:</strong> Extra ₹500 off using coupon code <code>EPRIS500</code> at checkout.</li>
+                        <li><strong>Combo Offer:</strong> Buy 2 or more luxury essentials and save an extra 10% automatically.</li>
+                    </ul>
                 </div>
 
                 <!-- Free Virtual Trial Feature Hero Pill -->
@@ -88,7 +89,7 @@
                 </div>
 
                 <p class="product-description" id="productDescription">
-                    High-quality premium cotton t-shirt perfect for everyday wear. Made with comfortable and breathable fabric that keeps you cool throughout the day. Perfect for casual outings, gym sessions, or relaxing at home.
+                    Loading product description...
                 </p>
 
                 <!-- Color Selection -->
@@ -104,9 +105,15 @@
                     <p class="selected-color">Selected: <span id="selectedColor">Black</span></p>
                 </div>
 
+                <!-- Stock Urgency Badge (Real Inventory Status) -->
+                <div id="stockUrgencyBadge" class="epris-stock-urgency healthy" style="display:none;"></div>
+
                 <!-- Size Selection -->
                 <div class="product-option">
-                    <label>Select Size:</label>
+                    <div class="size-header-row">
+                        <label style="margin-bottom:0;">Select Size:</label>
+                        <button type="button" class="size-guide-trigger" onclick="openSizeGuide()">📏 Size Guide &amp; Fit Finder</button>
+                    </div>
                     <div class="size-options">
                         <button class="size-btn" onclick="selectSize(this, 'XS')">XS</button>
                         <button class="size-btn" onclick="selectSize(this, 'S')">S</button>
@@ -145,14 +152,48 @@
                 <div class="product-details-info">
                     <h3>Product Details</h3>
                     <ul>
-                        <li><strong>Category:</strong> <span id="productCategory">Men</span></li>
-                        <li><strong>Availability:</strong> <span id="productAvailability">In stock</span></li>
-                        <li><strong>Product:</strong> <span id="productDetailsName">Premium Casual T-Shirt</span></li>
+                        <li><strong>Category:</strong> <span id="productCategory">—</span></li>
+                        <li><strong>Availability:</strong> <span id="productAvailability">Checking stock...</span></li>
+                        <li><strong>Product:</strong> <span id="productDetailsName">Loading...</span></li>
                         <li><strong>Free Virtual Trial:</strong> Available for instant fit testing with zero payment</li>
                         <li><strong>Shipping:</strong> Free shipping on orders above ₹500</li>
                         <li><strong>Returns:</strong> 30-day money-back guarantee</li>
                     </ul>
                 </div>
+
+
+                <!-- Product Specifications Table (Dynamic per Category in EPRIS Style) -->
+                <div class="epris-specs-card">
+                    <h3>Product Specifications</h3>
+                    <table class="epris-specs-table">
+                        <tbody id="eprisSpecsBody">
+                            <tr><td class="spec-label">Fabric</td><td class="spec-value" id="specFabric">100% Breathable Organic Cotton</td></tr>
+                            <tr><td class="spec-label">Fit</td><td class="spec-value" id="specFit">Tailored Slim / Modern Regular Fit</td></tr>
+                            <tr><td class="spec-label">Pattern</td><td class="spec-value" id="specPattern">Solid Luxe Minimalist</td></tr>
+                            <tr><td class="spec-label">Sleeve Type</td><td class="spec-value" id="specSleeve">Short / Half Sleeve</td></tr>
+                            <tr><td class="spec-label">Collar / Neck</td><td class="spec-value" id="specCollar">Classic Ribbed Crew Neck</td></tr>
+                            <tr><td class="spec-label">Occasion</td><td class="spec-value" id="specOccasion">Casual &amp; Smart Everyday</td></tr>
+                            <tr><td class="spec-label">Care Instructions</td><td class="spec-value" id="specCare">Machine wash cold with like colors, gentle cycle</td></tr>
+                            <tr><td class="spec-label">Country of Origin</td><td class="spec-value">India</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+                
+                <!-- Pincode Delivery Availability Checker (Flipkart Feature in EPRIS Style) -->
+                <div class="epris-pincode-checker">
+                    <div class="pincode-title-row">
+                        <span>📍 Delivery Options & Pincode Check</span>
+                        <span id="pincodeCityBadge" style="font-size:11px; color:#16a34a; font-weight:700;"></span>
+                    </div>
+                    <div class="pincode-input-row">
+                        <input type="text" id="deliveryPincodeInput" maxlength="6" placeholder="Enter 6-digit Pincode (e.g. 560001)">
+                        <button type="button" id="checkPincodeBtn" onclick="checkDeliveryPincode()">Check</button>
+                    </div>
+                    <div id="pincodeStatusMessage" class="pincode-status-message"></div>
+                </div>
+
 
                 <!-- Delivery Info -->
                 <div class="delivery-info">
@@ -199,6 +240,42 @@
                         <p class="big-rating">4.5</p>
                         <p class="stars-small">⭐⭐⭐⭐⭐</p>
                         <p class="review-count">Based on 254 reviews</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Rating Distribution (Computed Live from Reviews API) -->
+            <div class="epris-rating-summary">
+                <div class="big-score-box">
+                    <div class="score" id="summaryScore">4.8</div>
+                    <div class="stars" id="summaryStars">★★★★★</div>
+                    <p class="count-sub"><span id="summaryRatingCount">0</span> Ratings &amp; <span id="summaryReviewCount">0</span> Reviews</p>
+                </div>
+                <div class="epris-rating-bars" id="eprisRatingBars">
+                    <div class="epris-rating-bar-row">
+                        <span class="star-label">5 ★</span>
+                        <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                        <span class="bar-pct">0%</span>
+                    </div>
+                    <div class="epris-rating-bar-row">
+                        <span class="star-label">4 ★</span>
+                        <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                        <span class="bar-pct">0%</span>
+                    </div>
+                    <div class="epris-rating-bar-row">
+                        <span class="star-label">3 ★</span>
+                        <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                        <span class="bar-pct">0%</span>
+                    </div>
+                    <div class="epris-rating-bar-row">
+                        <span class="star-label">2 ★</span>
+                        <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                        <span class="bar-pct">0%</span>
+                    </div>
+                    <div class="epris-rating-bar-row">
+                        <span class="star-label">1 ★</span>
+                        <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                        <span class="bar-pct">0%</span>
                     </div>
                 </div>
             </div>
@@ -260,38 +337,117 @@
         </div>
     </section>
 
+    <!-- Frequently Bought Together Bundle -->
+    <section class="epris-bundle-section" id="bundleSection" style="display:none;">
+        <div class="epris-bundle-card">
+            <div class="epris-bundle-head">
+                <h3>Complete the Look · Frequently Bought Together</h3>
+                <span class="epris-bundle-badge">EXTRA 10% BUNDLE SAVINGS</span>
+            </div>
+            <div class="epris-bundle-layout">
+                <div class="epris-bundle-items" id="bundleItemsContainer"></div>
+                <div class="epris-bundle-summary">
+                    <div style="font-size:12px; color:#64748b;">Bundle Total (3 Items):</div>
+                    <div class="b-total-row">
+                        <span id="bundleFinalPrice">₹0</span>
+                        <span id="bundleOrigPrice" style="font-size:13px; color:#9ca3af; text-decoration:line-through; font-weight:normal; margin-left:6px;">₹0</span>
+                    </div>
+                    <div class="b-save-text" id="bundleSavingsText">Save ₹0 with combo pricing</div>
+                    <button type="button" class="add-to-cart-btn" style="width:100%; padding:12px; font-size:13px;" onclick="addBundleToCart()">🛒 Add All 3 to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Related Products -->
     <section class="related-products related-products-concept">
         <div class="related-container">
             <h2>You Might Also Like</h2>
             <div class="related-products-grid">
-                <div class="related-product-card">
-                    <img src="https://images.unsplash.com/photo-1552062407-c551eeda4671" alt="Product">
-                    <h4>Classic Polo Shirt</h4>
-                    <p class="price">₹899 <span class="original">₹1,299</span></p>
-                    <button onclick="window.location.href='product-detail.html?id=2'">View Details</button>
-                </div>
-                <div class="related-product-card">
-                    <img src="https://images.unsplash.com/photo-1556821552-7f41c5129397" alt="Product">
-                    <h4>Denim Jacket</h4>
-                    <p class="price">₹1,799 <span class="original">₹2,499</span></p>
-                    <button onclick="window.location.href='product-detail.html?id=3'">View Details</button>
-                </div>
-                <div class="related-product-card">
-                    <img src="https://images.unsplash.com/photo-1542272604-787c62228ecb" alt="Product">
-                    <h4>Casual Shorts</h4>
-                    <p class="price">₹699 <span class="original">₹999</span></p>
-                    <button onclick="window.location.href='product-detail.html?id=4'">View Details</button>
-                </div>
-                <div class="related-product-card">
-                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" alt="Product">
-                    <h4>Premium Hoodie</h4>
-                    <p class="price">₹1,499 <span class="original">₹2,199</span></p>
-                    <button onclick="window.location.href='product-detail.html?id=5'">View Details</button>
-                </div>
+                <!-- Populated dynamically via applyProductToDOM() -->
             </div>
         </div>
     </section>
+
+    <!-- Recently Viewed Strip -->
+    <section class="epris-recently-viewed" id="recentlyViewedSection" style="display:none;">
+        <div class="rv-header">
+            <h2>Recently Viewed</h2>
+            <button type="button" class="rv-clear-btn" onclick="clearRecentlyViewed()">Clear History</button>
+        </div>
+        <div class="epris-rv-grid" id="recentlyViewedGrid"></div>
+    </section>
+
+    <!-- Size Guide & Fit Finder Modal -->
+    <dialog id="sizeGuideDialog" class="size-guide-dialog" aria-labelledby="sizeGuideTitle">
+        <div class="size-guide-inner">
+            <div class="size-guide-head">
+                <div>
+                    <p style="font-size:11px; font-weight:700; letter-spacing:1.5px; color:#6b7280; text-transform:uppercase;">EPRIS FIT ATELIER</p>
+                    <h2 id="sizeGuideTitle" style="font-size:22px; margin:2px 0 0;">Size Chart &amp; Fit Finder</h2>
+                </div>
+                <button type="button" class="trial-close-btn" onclick="closeSizeGuide()" aria-label="Close Size Guide">&times;</button>
+            </div>
+
+            <div class="size-guide-tabs">
+                <button type="button" class="size-guide-tab active" id="sgTabApparel" onclick="switchSizeChartTab('apparel')">Apparel (Men &amp; Women)</button>
+                <button type="button" class="size-guide-tab" id="sgTabShoes" onclick="switchSizeChartTab('shoes')">Footwear (Shoes)</button>
+            </div>
+
+            <div id="sgApparelChart">
+                <table class="size-chart-table">
+                    <thead>
+                        <tr><th>Size</th><th>Chest (in)</th><th>Waist (in)</th><th>Shoulder (in)</th><th>Length (in)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>XS</strong></td><td>34 – 36</td><td>28 – 29</td><td>16.5</td><td>26.5</td></tr>
+                        <tr><td><strong>S</strong></td><td>36 – 38</td><td>30 – 31</td><td>17.2</td><td>27.5</td></tr>
+                        <tr><td><strong>M</strong></td><td>38 – 40</td><td>32 – 33</td><td>18.0</td><td>28.5</td></tr>
+                        <tr><td><strong>L</strong></td><td>40 – 42</td><td>34 – 36</td><td>18.8</td><td>29.5</td></tr>
+                        <tr><td><strong>XL</strong></td><td>42 – 44</td><td>36 – 38</td><td>19.5</td><td>30.5</td></tr>
+                        <tr><td><strong>XXL</strong></td><td>44 – 47</td><td>38 – 40</td><td>20.3</td><td>31.0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="sgShoesChart" style="display:none;">
+                <table class="size-chart-table">
+                    <thead>
+                        <tr><th>UK / India</th><th>EU</th><th>US</th><th>Foot Length (cm)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>UK 6</strong></td><td>40</td><td>7</td><td>25.0 cm</td></tr>
+                        <tr><td><strong>UK 7</strong></td><td>41</td><td>8</td><td>25.8 cm</td></tr>
+                        <tr><td><strong>UK 8</strong></td><td>42</td><td>9</td><td>26.7 cm</td></tr>
+                        <tr><td><strong>UK 9</strong></td><td>43</td><td>10</td><td>27.5 cm</td></tr>
+                        <tr><td><strong>UK 10</strong></td><td>44</td><td>11</td><td>28.3 cm</td></tr>
+                        <tr><td><strong>UK 11</strong></td><td>45</td><td>12</td><td>29.2 cm</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="fit-finder-box">
+                <strong style="font-size:13px; text-transform:uppercase; letter-spacing:0.5px;">🎯 Find My Recommended Size</strong>
+                <div class="fit-finder-grid">
+                    <label>Height (cm)
+                        <input type="number" id="fitHeightInput" value="175" min="140" max="210">
+                    </label>
+                    <label>Weight (kg)
+                        <input type="number" id="fitWeightInput" value="72" min="40" max="140">
+                    </label>
+                    <label>Fit Preference
+                        <select id="fitPrefSelect">
+                            <option value="slim">Slim / Tailored</option>
+                            <option value="regular" selected>Regular Fit</option>
+                            <option value="relaxed">Relaxed / Loose</option>
+                        </select>
+                    </label>
+                </div>
+                <button type="button" class="profile-btn" style="padding:9px 18px; font-size:12px;" onclick="calculateRecommendedSize()">Calculate My Size</button>
+                <div id="fitResultBanner" class="fit-result-banner"></div>
+            </div>
+        </div>
+    </dialog>
 
     <!-- Free Virtual Trial / Fitting Room Modal Dialog -->
     <dialog id="virtualTrialDialog" class="virtual-trial-dialog" closedby="any" aria-labelledby="trialModalTitle">
@@ -448,7 +604,7 @@
                         <div class="trial-pricing-summary">
                             <div>
                                 <p class="trial-price-label">Product Total</p>
-                                <p class="trial-price-val" id="trialPriceDisplay">₹1,299</p>
+                                <p class="trial-price-val" id="trialPriceDisplay">₹—</p>
                             </div>
                             <div class="trial-free-tag">
                                 <span>🎉 Free Virtual Trial</span>
@@ -470,8 +626,8 @@
         </div>
     </dialog>
 
-    <script src="api/products.js"></script>
-    <script src="script.js"></script>
+    <script src="api/products.js?v=3"></script>
+    <script src="script.js?v=3"></script>
     <script>
         function escapeHTML(str) {
             if (str == null) return '';
@@ -553,59 +709,7 @@
             return `₹${Number(price).toLocaleString('en-IN')}`;
         }
 
-        async function loadProductDetails() {
-            const rawId = getProductIdFromURL();
-            const numericId = Number(rawId);
-            let product = null;
-            let fullCatalog = Array.isArray(window.EPRISProductCatalog) ? [...window.EPRISProductCatalog] : [];
-
-            // 1. Fetch live product details from the backend API
-            try {
-                if (typeof apiRequest === 'function') {
-                    const res = await apiRequest('/products/' + rawId);
-                    if (res && res.product) {
-                        product = res.product;
-                    }
-                }
-            } catch (err) {
-                console.warn('Live API product fetch failed for ID ' + rawId + ':', err.message);
-            }
-
-            // 2. Refresh full catalog asynchronously so related products and navigation are up-to-date
-            try {
-                if (typeof apiRequest === 'function') {
-                    const allRes = await apiRequest('/products');
-                    if (allRes && Array.isArray(allRes.products) && allRes.products.length) {
-                        fullCatalog = allRes.products;
-                        window.EPRISProductCatalog = allRes.products;
-                    }
-                }
-            } catch (err) {
-                console.warn('Catalog refresh skipped:', err.message);
-            }
-
-            // 3. Fallback to catalog if live single product was not retrieved
-            if (!product) {
-                product = fullCatalog.find(item => String(item.id) === String(rawId) || Number(item.id) === numericId);
-            }
-
-            // 4. Fallback by search param if present
-            if (!product) {
-                const searchParam = new URLSearchParams(window.location.search).get('search');
-                if (searchParam) {
-                    const q = searchParam.toLowerCase();
-                    product = fullCatalog.find(item =>
-                        (item.name && item.name.toLowerCase().includes(q)) ||
-                        (item.category && item.category.toLowerCase().includes(q))
-                    );
-                }
-            }
-
-            // 5. Ultimate fallback if ID truly not found
-            if (!product) {
-                product = fullCatalog[0];
-            }
-
+        function applyProductToDOM(product, fullCatalog) {
             if (!product) return;
 
             currentProductData = product;
@@ -623,24 +727,44 @@
             if (detailsNameEl) detailsNameEl.textContent = product.name;
 
             const availEl = document.getElementById('productAvailability');
+            const urgencyEl = document.getElementById('stockUrgencyBadge');
+            const qty = Number(product.inventory ?? 10);
             if (availEl) {
-                const qty = Number(product.inventory ?? 10);
                 availEl.textContent = qty > 0 ? `${qty} in stock (Ready to dispatch)` : 'Currently out of stock';
                 availEl.style.color = qty > 0 ? '#16a34a' : '#dc2626';
             }
+            if (urgencyEl) {
+                urgencyEl.style.display = 'inline-flex';
+                if (qty <= 0) {
+                    urgencyEl.className = 'epris-stock-urgency out';
+                    urgencyEl.textContent = 'Currently Out of Stock';
+                } else if (qty <= 10) {
+                    urgencyEl.className = 'epris-stock-urgency low';
+                    urgencyEl.textContent = `🔥 Hurry, only ${qty} left in stock!`;
+                } else {
+                    urgencyEl.className = 'epris-stock-urgency healthy';
+                    urgencyEl.textContent = '✓ In Stock — Dispatch within 24 hours';
+                }
+            }
+
+            renderProductSpecifications(product);
 
             const curPriceEl = document.getElementById('currentPrice');
             if (curPriceEl) curPriceEl.textContent = formatProductPrice(product.price);
             const origPriceEl = document.getElementById('originalPrice');
-            if (origPriceEl) origPriceEl.textContent = formatProductPrice(product.originalPrice || product.price);
+            if (origPriceEl) {
+                const origVal = Number(product.originalPrice || 0);
+                origPriceEl.textContent = origVal > Number(product.price) ? formatProductPrice(origVal) : '';
+            }
 
             const descEl = document.getElementById('productDescription');
             if (descEl) descEl.textContent = product.description || 'Premium quality apparel designed for maximum style and comfort.';
 
             const mainImg = document.getElementById('mainImage');
             if (mainImg) {
-                mainImg.src = product.image;
+                mainImg.src = product.image || 'assets/images/placeholder.svg';
                 mainImg.alt = product.name;
+                mainImg.style.opacity = '1';
             }
 
             const fitNoteEl = document.getElementById('productFitNote');
@@ -655,7 +779,13 @@
                 : 0;
             const discountEl = document.getElementById('discount');
             if (discountEl) {
+                discountEl.style.display = 'inline-block';
                 discountEl.textContent = discount > 0 ? `${discount}% OFF` : 'Best Value';
+            }
+
+            const headerRatingText = document.querySelector('.product-rating .rating-text');
+            if (headerRatingText && product.rating) {
+                headerRatingText.textContent = `${Number(product.rating).toFixed(1)} (${product.reviewCount || 0} Reviews)`;
             }
 
             // Render thumbnails
@@ -734,7 +864,7 @@
 
             // Related Products
             const relatedContainer = document.querySelector('.related-products-grid');
-            if (relatedContainer) {
+            if (relatedContainer && Array.isArray(fullCatalog) && fullCatalog.length) {
                 const relatedProducts = fullCatalog
                     .filter(item => String(item.id) !== String(product.id) && item.category === product.category)
                     .concat(fullCatalog.filter(item => String(item.id) !== String(product.id) && item.category !== product.category))
@@ -776,6 +906,209 @@
             }
             if (typeof renderPresetModels === 'function') {
                 renderPresetModels();
+            }
+
+            if (typeof recordRecentlyViewed === 'function') {
+                recordRecentlyViewed(product);
+                renderRecentlyViewed(product.id);
+            }
+            renderFrequentlyBoughtTogether(product, fullCatalog);
+        }
+
+        async function loadProductDetails() {
+            const rawId = getProductIdFromURL();
+            const numericId = Number(rawId);
+            let product = null;
+            let fullCatalog = Array.isArray(window.EPRISProductCatalog) ? [...window.EPRISProductCatalog] : [];
+
+            // 0. Render synchronously from sessionStorage / recentlyViewed / local seed before API wait
+            let cachedSelected = null;
+            try {
+                const stored = sessionStorage.getItem('eprisSelectedProduct');
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    if (parsed && String(parsed.id) === String(rawId)) {
+                        cachedSelected = parsed;
+                    }
+                }
+            } catch (e) {}
+
+            if (!cachedSelected) {
+                try {
+                    const rv = JSON.parse(localStorage.getItem('recentlyViewed') || '[]');
+                    cachedSelected = rv.find(item => String(item.id) === String(rawId)) || null;
+                } catch (e) {}
+            }
+
+            if (!cachedSelected) {
+                cachedSelected = fullCatalog.find(item => String(item.id) === String(rawId) || Number(item.id) === numericId) || null;
+            }
+
+            if (cachedSelected) {
+                applyProductToDOM(cachedSelected, fullCatalog);
+            }
+
+            // 1. Fetch live product details & full catalog in parallel from the backend API
+            if (typeof apiRequest === 'function') {
+                const [prodRes, allRes] = await Promise.allSettled([
+                    apiRequest('/products/' + rawId),
+                    apiRequest('/products')
+                ]);
+
+                if (prodRes.status === 'fulfilled' && prodRes.value && prodRes.value.product) {
+                    product = prodRes.value.product;
+                }
+                if (allRes.status === 'fulfilled' && allRes.value && Array.isArray(allRes.value.products) && allRes.value.products.length) {
+                    fullCatalog = allRes.value.products;
+                    window.EPRISProductCatalog = allRes.value.products;
+                }
+            }
+
+            // 2. Fallback to catalog if live single product was not retrieved
+            if (!product) {
+                product = fullCatalog.find(item => String(item.id) === String(rawId) || Number(item.id) === numericId) || cachedSelected;
+            }
+
+            // 3. Fallback by search param if present
+            if (!product) {
+                const searchParam = new URLSearchParams(window.location.search).get('search');
+                if (searchParam) {
+                    const q = searchParam.toLowerCase();
+                    product = fullCatalog.find(item =>
+                        (item.name && item.name.toLowerCase().includes(q)) ||
+                        (item.category && item.category.toLowerCase().includes(q))
+                    );
+                }
+            }
+
+            // 4. Ultimate fallback if ID truly not found
+            if (!product) {
+                product = fullCatalog[0];
+            }
+
+            if (!product) return;
+            applyProductToDOM(product, fullCatalog);
+        }
+
+        function renderProductSpecifications(product) {
+            const tbody = document.getElementById('eprisSpecsBody');
+            if (!tbody || !product) return;
+
+            const cat = String(product.category || '').toLowerCase();
+            const name = String(product.name || '').toLowerCase();
+            let rows = [];
+
+            if (cat.includes('shoe') || name.includes('shoe') || name.includes('sneaker')) {
+                rows = [
+                    ['Upper Material', name.includes('formal') ? 'Full-Grain Italian Calfskin Leather' : (name.includes('running') ? 'Breathable Engineered Knit Mesh' : 'Premium Matte Calf Leather')],
+                    ['Sole Material', name.includes('formal') ? 'Goodyear Welted Leather & Rubber' : 'High-Traction Vulcanized EVA / Rubber'],
+                    ['Closure', 'Lace-Up with Reinforced Eyelets'],
+                    ['Cushioning', 'Ortholite Memory Foam Footbed'],
+                    ['Occasion', name.includes('formal') ? 'Business, Black Tie & Formal' : (name.includes('running') ? 'Running, Training & Athleisure' : 'Smart Casual & Everyday Luxury')],
+                    ['Fit Guidance', product.fitNote || 'True to UK/India sizing. Half size up for wide feet.'],
+                    ['Care Instructions', 'Wipe with dry cloth; use cedar shoe trees'],
+                    ['Country of Origin', 'India']
+                ];
+            } else if (cat.includes('women')) {
+                rows = [
+                    ['Fabric', name.includes('denim') || name.includes('jeans') ? '98% Organic Cotton, 2% Comfort Elastane' : (name.includes('blazer') ? 'Fine Italian Twill Suiting Blend' : 'Breathable Luxe Rayon & Cotton Blend')],
+                    ['Silhouette / Fit', product.fitNote || 'Tailored Contemporary Fit'],
+                    ['Pattern', 'Solid Minimalist Couture'],
+                    ['Occasion', name.includes('blazer') ? 'Executive, Evening & Tailored Wear' : 'Daywear, Brunch & Resort'],
+                    ['Wash Care', 'Gentle cold wash / Dry clean recommended for blazers'],
+                    ['Country of Origin', 'India']
+                ];
+            } else {
+                rows = [
+                    ['Fabric', name.includes('denim') ? '12oz Selvedge Combed Denim' : (name.includes('hoodie') ? '380 GSM Brushed French Terry Cotton' : '100% Organic Long-Staple Cotton')],
+                    ['Fit', product.fitNote || 'Tailored Slim / Modern Regular Fit'],
+                    ['Pattern', 'Solid Minimalist Essential'],
+                    ['Sleeve / Cut', name.includes('jacket') || name.includes('hoodie') || name.includes('formal') ? 'Full Sleeve' : 'Classic Short Sleeve / Tailored'],
+                    ['Occasion', name.includes('formal') ? 'Business & Formal' : 'Casual & Smart Everyday'],
+                    ['Care Instructions', 'Machine wash cold with like colors, gentle cycle'],
+                    ['Country of Origin', 'India']
+                ];
+            }
+
+            tbody.innerHTML = rows.map(([label, val]) => `
+                <tr>
+                    <td class="spec-label">${escapeHTML(label)}</td>
+                    <td class="spec-value">${escapeHTML(val)}</td>
+                </tr>
+            `).join('');
+        }
+
+        let currentBundleProducts = [];
+        function renderFrequentlyBoughtTogether(product, catalog) {
+            const section = document.getElementById('bundleSection');
+            const container = document.getElementById('bundleItemsContainer');
+            if (!section || !container || !Array.isArray(catalog) || catalog.length < 3) return;
+
+            const others = catalog.filter(p => String(p.id) !== String(product.id));
+            // Prefer complementing categories (e.g. Footwear + another apparel item)
+            const shoesMatch = others.find(p => String(p.category).toLowerCase() === 'shoes');
+            const secondMatch = others.find(p => p !== shoesMatch && p.category === product.category) || others.find(p => p !== shoesMatch);
+            const thirdMatch = others.find(p => p !== shoesMatch && p !== secondMatch);
+
+            const picked = [product, shoesMatch || thirdMatch, secondMatch].filter(Boolean);
+            const unique = [];
+            picked.forEach(item => {
+                if (unique.length < 3 && !unique.some(u => String(u.id) === String(item.id))) {
+                    unique.push(item);
+                }
+            });
+            if (unique.length < 3) return;
+
+            currentBundleProducts = unique;
+            const rawSum = unique.reduce((sum, p) => sum + Number(p.price || 0), 0);
+            const bundlePrice = Math.round(rawSum * 0.9);
+            const savings = rawSum - bundlePrice;
+
+            container.innerHTML = unique.map((item, idx) => `
+                ${idx > 0 ? '<span class="bundle-plus">+</span>' : ''}
+                <div class="bundle-item-mini" onclick="window.location.href='product-detail.html?id=${item.id}'" style="cursor:pointer;">
+                    <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">
+                    <div class="b-name" title="${escapeHTML(item.name)}">${idx === 0 ? '★ This Item: ' : ''}${escapeHTML(item.name)}</div>
+                    <div class="b-price">${formatProductPrice(item.price)}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('bundleFinalPrice').textContent = formatProductPrice(bundlePrice);
+            document.getElementById('bundleOrigPrice').textContent = formatProductPrice(rawSum);
+            document.getElementById('bundleSavingsText').textContent = `Save ${formatProductPrice(savings)} (10% bundle discount)`;
+            section.style.display = 'block';
+        }
+
+        function addBundleToCart() {
+            if (!currentBundleProducts.length) return;
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            currentBundleProducts.forEach((p, idx) => {
+                const discountedUnit = Math.round(Number(p.price || 0) * 0.9);
+                const sizeToAdd = idx === 0 ? selectedSize : (Array.isArray(p.sizes) && p.sizes[0] ? p.sizes[0] : 'M');
+                const colorToAdd = idx === 0 ? selectedColor : (Array.isArray(p.colors) && p.colors[0] ? p.colors[0] : 'Black');
+                const existing = cart.find(item => String(item.id) === String(p.id) && item.size === sizeToAdd && item.color === colorToAdd);
+                if (existing) {
+                    existing.quantity = (existing.quantity || 1) + 1;
+                } else {
+                    cart.push({
+                        id: p.id,
+                        productId: p.id,
+                        name: p.name,
+                        price: discountedUnit,
+                        originalPrice: p.originalPrice || p.price,
+                        color: colorToAdd,
+                        size: sizeToAdd,
+                        quantity: 1,
+                        image: p.image
+                    });
+                }
+            });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            if (typeof updateNavCartCount === 'function') updateNavCartCount();
+            if (typeof showToast === 'function') {
+                showToast('Added 3-item bundle (with 10% savings) to cart!', 'success');
+            } else {
+                alert('Added all 3 bundle items to cart!');
             }
         }
 
@@ -1229,10 +1562,47 @@
                 const avgRatingEl = document.querySelector('.rating-box .big-rating');
                 const starsEl = document.querySelector('.rating-box .stars-small');
                 const countEl = document.querySelector('.rating-box .review-count');
+                const reviewsListArr = Array.isArray(data.reviews) ? data.reviews : [];
+                const totalReviews = data.totalReviews ?? reviewsListArr.length;
+                const avgVal = totalReviews > 0 ? Number(data.averageRating || 5.0) : Number(currentProductData?.rating || 4.8);
 
-                if (avgRatingEl) avgRatingEl.textContent = Number(data.averageRating || 5.0).toFixed(1);
-                if (starsEl) starsEl.textContent = '⭐'.repeat(Math.round(data.averageRating || 5));
-                if (countEl) countEl.textContent = `Based on ${data.totalReviews || 0} review${data.totalReviews === 1 ? '' : 's'}`;
+                if (avgRatingEl) avgRatingEl.textContent = avgVal.toFixed(1);
+                if (starsEl) starsEl.textContent = '⭐'.repeat(Math.round(avgVal));
+                if (countEl) countEl.textContent = `Based on ${totalReviews} review${totalReviews === 1 ? '' : 's'}`;
+
+                // Update header rating & live 5★-1★ breakdown bars
+                const headerRatingText = document.querySelector('.product-rating .rating-text');
+                if (headerRatingText) {
+                    headerRatingText.textContent = `${avgVal.toFixed(1)} (${totalReviews} Review${totalReviews === 1 ? '' : 's'})`;
+                }
+
+                const summaryScoreEl = document.getElementById('summaryScore');
+                const summaryStarsEl = document.getElementById('summaryStars');
+                const summaryRatingCountEl = document.getElementById('summaryRatingCount');
+                const summaryReviewCountEl = document.getElementById('summaryReviewCount');
+                if (summaryScoreEl) summaryScoreEl.textContent = avgVal.toFixed(1);
+                if (summaryStarsEl) summaryStarsEl.textContent = '★'.repeat(Math.round(avgVal)) + '☆'.repeat(Math.max(0, 5 - Math.round(avgVal)));
+                if (summaryRatingCountEl) summaryRatingCountEl.textContent = totalReviews;
+                if (summaryReviewCountEl) summaryReviewCountEl.textContent = totalReviews;
+
+                const barsContainer = document.getElementById('eprisRatingBars');
+                if (barsContainer) {
+                    const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+                    reviewsListArr.forEach(r => {
+                        const s = Math.min(5, Math.max(1, Math.round(Number(r.rating || 5))));
+                        counts[s] += 1;
+                    });
+                    barsContainer.innerHTML = [5, 4, 3, 2, 1].map(star => {
+                        const pct = totalReviews > 0 ? Math.round((counts[star] / totalReviews) * 100) : 0;
+                        return `
+                            <div class="epris-rating-bar-row">
+                                <span class="star-label">${star} ★</span>
+                                <div class="bar-track"><div class="bar-fill" style="width: ${pct}%;"></div></div>
+                                <span class="bar-pct">${pct}%</span>
+                            </div>
+                        `;
+                    }).join('');
+                }
 
                 const listEl = document.getElementById('reviewsList');
                 if (!listEl) return;
@@ -1302,6 +1672,133 @@
                 alert('Could not submit review: ' + err.message);
             }
         });
+    
+        // Pincode Delivery Availability Checker Logic (Flipkart Feature)
+        function checkDeliveryPincode() {
+            const input = document.getElementById('deliveryPincodeInput');
+            const msg = document.getElementById('pincodeStatusMessage');
+            const cityBadge = document.getElementById('pincodeCityBadge');
+            if (!input || !msg) return;
+
+            const pincode = input.value.trim();
+            if (!/^[1-9][0-9]{5}$/.test(pincode)) {
+                msg.className = 'pincode-status-message error';
+                msg.innerHTML = '⚠️ Please enter a valid 6-digit Indian PIN code (e.g. 560001, 110001).';
+                if (cityBadge) cityBadge.textContent = '';
+                return;
+            }
+
+            // Calculate estimated delivery: 2-3 business days
+            const deliveryDate = new Date();
+            deliveryDate.setDate(deliveryDate.getDate() + 3);
+            const dateStr = deliveryDate.toLocaleDateString('en-IN', { weekday: 'long', month: 'short', day: 'numeric' });
+
+            localStorage.setItem('userPincode', pincode);
+
+            msg.className = 'pincode-status-message success';
+            msg.innerHTML = `
+                <div><strong>✓ Delivery available to ${pincode}</strong></div>
+                <div>⚡ Express Delivery by <strong>${dateStr}</strong></div>
+                <div style="color: #555; font-size: 12px; margin-top: 4px;">• Free shipping on prepaid orders | Cash on Delivery available</div>
+            `;
+            if (cityBadge) cityBadge.textContent = '✓ Serviceable';
+        }
+
+        // Restore saved pincode if available
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedPincode = localStorage.getItem('userPincode');
+            const input = document.getElementById('deliveryPincodeInput');
+            if (savedPincode && input) {
+                input.value = savedPincode;
+                checkDeliveryPincode();
+            }
+        });
+
+        // ==========================================================================
+        // Size Guide & Fit Finder Logic
+        // ==========================================================================
+        function openSizeGuide() {
+            const dialog = document.getElementById('sizeGuideDialog');
+            if (!dialog) return;
+            const cat = String(currentProductData?.category || '').toLowerCase();
+            switchSizeChartTab(cat.includes('shoe') ? 'shoes' : 'apparel');
+            dialog.showModal();
+        }
+
+        function closeSizeGuide() {
+            const dialog = document.getElementById('sizeGuideDialog');
+            if (dialog) dialog.close();
+        }
+
+        function switchSizeChartTab(tab) {
+            const isShoes = tab === 'shoes';
+            document.getElementById('sgTabApparel').classList.toggle('active', !isShoes);
+            document.getElementById('sgTabShoes').classList.toggle('active', isShoes);
+            document.getElementById('sgApparelChart').style.display = isShoes ? 'none' : 'block';
+            document.getElementById('sgShoesChart').style.display = isShoes ? 'block' : 'none';
+        }
+
+        function calculateRecommendedSize() {
+            const h = Number(document.getElementById('fitHeightInput')?.value || 175);
+            const w = Number(document.getElementById('fitWeightInput')?.value || 72);
+            const pref = document.getElementById('fitPrefSelect')?.value || 'regular';
+            const cat = String(currentProductData?.category || '').toLowerCase();
+
+            let rec = 'M';
+            if (cat.includes('shoe')) {
+                if (h < 165) rec = 'UK 7';
+                else if (h < 175) rec = 'UK 8';
+                else if (h < 183) rec = 'UK 9';
+                else rec = 'UK 10';
+            } else {
+                const bmiScore = w + (h - 170) * 0.45;
+                if (bmiScore < 58) rec = 'XS';
+                else if (bmiScore < 67) rec = 'S';
+                else if (bmiScore < 77) rec = 'M';
+                else if (bmiScore < 87) rec = 'L';
+                else if (bmiScore < 98) rec = 'XL';
+                else rec = 'XXL';
+
+                const order = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+                let idx = order.indexOf(rec);
+                if (pref === 'slim' && idx > 0) idx -= 1;
+                if (pref === 'relaxed' && idx < order.length - 1) idx += 1;
+                rec = order[idx];
+            }
+
+            const banner = document.getElementById('fitResultBanner');
+            if (banner) {
+                banner.style.display = 'flex';
+                banner.innerHTML = `
+                    <span>Recommended Size: <strong>${rec}</strong> (${pref} fit)</span>
+                    <button type="button" class="profile-btn" style="padding:6px 12px; font-size:11px;" onclick="applyRecommendedSize('${rec}')">Apply ${rec}</button>
+                `;
+            }
+        }
+
+        function applyRecommendedSize(size) {
+            const buttons = Array.from(document.querySelectorAll('.size-btn'));
+            const match = buttons.find(b => b.textContent.trim().toUpperCase() === size.toUpperCase());
+            if (match) {
+                selectSize(match, match.textContent.trim());
+            } else {
+                selectedSize = size;
+                const selEl = document.getElementById('selectedSize');
+                if (selEl) selEl.textContent = size;
+            }
+            closeSizeGuide();
+            if (typeof showToast === 'function') {
+                showToast(`Size ${size} selected based on your fit profile!`, 'success');
+            }
+        }
+
+        const sgDialog = document.getElementById('sizeGuideDialog');
+        if (sgDialog) {
+            sgDialog.addEventListener('click', (e) => {
+                if (e.target === sgDialog) closeSizeGuide();
+            });
+        }
+
     </script>
 </body>
 </html>

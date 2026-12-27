@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopping Cart | EPRIS Fashion Store</title>
     <link rel="stylesheet" href="style.css">
+    <script src="api-client.js"></script>
     <script src="interactive-features.js" defer></script>
 </head>
 
@@ -18,15 +19,14 @@
             </div>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="index.html#men">Men</a></li>
-                <li><a href="index.html#women">Women</a></li>
-                <li><a href="index.html#new">New Arrivals</a></li>
+                <li><a href="index.html#catalog">Collection</a></li>
+                <li><a href="wishlist.html">Wishlist</a></li>
+                <li><a href="profile.html">Orders</a></li>
                 <li><a href="index.html#contact">Contact</a></li>
             </ul>
             <div class="nav-icons">
-                <button onclick="searchProduct()">🔍</button>
-                <button onclick="window.location.href='wishlist.html'">❤️</button>
-                <button onclick="window.location.href='profile.html'">👤</button>
+                <button onclick="window.location.href='wishlist.html'" title="Wishlist">❤️</button>
+                <button onclick="window.location.href='profile.html'" title="Profile">👤</button>
             </div>
         </nav>
     </header>
@@ -34,167 +34,379 @@
     <!-- Shopping Cart Section -->
     <section class="cart-section">
         <div class="cart-container">
-            <h1>🛒 Shopping Cart</h1>
-            <p class="cart-subtitle">Review your items before checkout</p>
+            <h1>Shopping Cart</h1>
+            <p class="cart-subtitle">Review your luxury essentials before secure checkout</p>
 
             <div class="cart-content">
-                <div id="cartItems" class="cart-items">
-                    <!-- Cart items will be populated here -->
+                <!-- Left: Active Cart Items & Saved for Later Shelf -->
+                <div class="cart-left-col">
+                    <div id="cartItems" class="cart-items">
+                        <!-- Populated dynamically via loadCart() -->
+                    </div>
+
+                    <!-- Flipkart Feature: Saved for Later Section -->
+                    <div id="savedForLaterSection" class="saved-for-later-section" style="display: none;">
+                        <h2>Saved For Later (<span id="savedCountText">0</span>)</h2>
+                        <div id="savedItemsList" class="cart-items">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
                 </div>
 
-                <div class="cart-summary">
-                    <h3>Order Summary</h3>
-                    <div class="summary-item">
-                        <span>Subtotal:</span>
-                        <span id="subtotal">₹0</span>
+                <!-- Right: Flipkart-Style Price Details & Savings Breakdown in EPRIS Aesthetic -->
+                <div class="cart-summary epris-price-details">
+                    <h3>PRICE DETAILS</h3>
+
+                    <div class="summary-row">
+                        <span>Price (<span id="itemCountDisplay">0</span> items)</span>
+                        <span id="originalPriceSubtotal">₹0</span>
                     </div>
-                    <div class="summary-item">
-                        <span>Shipping:</span>
+
+                    <div class="summary-row discount">
+                        <span>Bag Discount / Savings</span>
+                        <span id="savingsDiscount">- ₹0</span>
+                    </div>
+
+                    <div class="summary-row" id="promoDiscountRow" style="display: none; color: #16a34a;">
+                        <span>Coupon Savings (<span id="appliedPromoLabel"></span>)</span>
+                        <span id="promoDiscountAmount">- ₹0</span>
+                    </div>
+
+                    <div class="summary-row delivery-free">
+                        <span>Delivery Charges</span>
                         <span id="shipping">FREE</span>
                     </div>
-                    <div class="summary-item">
-                        <span>Tax (10%):</span>
+
+                    <div class="summary-row">
+                        <span>Estimated Tax (GST 10%)</span>
                         <span id="tax">₹0</span>
                     </div>
-                    <hr style="border: none; border-top: 1px solid #ddd; margin: 15px 0;">
-                    <div class="summary-item total">
-                        <span>Total:</span>
+
+                    <div class="summary-row total-amount">
+                        <span>Total Payable</span>
                         <span id="total">₹0</span>
                     </div>
-                    <button class="profile-btn" style="width: 100%; margin-top: 20px;" onclick="checkout()">Proceed to Checkout</button>
-                    <button class="profile-btn-cancel" style="width: 100%; margin-top: 10px;" onclick="window.location.href='index.html'">Continue Shopping</button>
+
+                    <!-- Flipkart Feature: Savings Highlight Badge -->
+                    <div class="savings-notice" id="savingsNotice">
+                        ✨ You will save <strong id="totalSavedAmount">₹0</strong> on this order!
+                    </div>
+
+                    <!-- Promo Code Box -->
+                    <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #eee;">
+                        <label style="display: block; font-size: 12px; font-weight: 700; color: #555; text-transform: uppercase; margin-bottom: 6px;">Have a Promo Code?</label>
+                        <div style="display: flex; gap: 6px;">
+                            <input type="text" id="promoCodeInput" placeholder="Try EPRIS500" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 2px; font-size: 13px; text-transform: uppercase;">
+                            <button type="button" onclick="applyPromoCode()" style="padding: 10px 14px; background: #111; color: #fff; border: none; font-size: 12px; font-weight: 700; cursor: pointer; border-radius: 2px;">APPLY</button>
+                        </div>
+                        <p id="promoMessage" style="font-size: 12px; margin-top: 6px;"></p>
+                    </div>
+
+                    <button class="profile-btn" style="width: 100%; margin-top: 24px; padding: 14px; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;" onclick="proceedToCheckout()">
+                        Proceed to Checkout →
+                    </button>
+                    <button class="profile-btn-cancel" style="width: 100%; margin-top: 10px; padding: 12px; font-size: 13px;" onclick="window.location.href='index.html#catalog'">
+                        Continue Shopping
+                    </button>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- Recently Viewed Strip -->
+    <section class="epris-recently-viewed" id="recentlyViewedSection" style="display:none;">
+        <div class="rv-header">
+            <h2>Recently Viewed</h2>
+            <button type="button" class="rv-clear-btn" onclick="clearRecentlyViewed()">Clear History</button>
+        </div>
+        <div class="epris-rv-grid" id="recentlyViewedGrid"></div>
+    </section>
+
     <script src="script.js"></script>
     <script>
-        // Load cart on page load
+        let appliedPromo = null;
+        let promoDiscountValue = 0;
+
         window.addEventListener('load', function() {
             loadCart();
+            loadSavedForLater();
         });
 
         function loadCart() {
-            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
             const cartItems = document.getElementById('cartItems');
 
-            if (cart.length === 0) {
-                cartItems.innerHTML = '<p class="empty-cart-message">Your cart is empty. <a href="index.html">Continue shopping</a></p>';
-                updateCartTotal([]);
+            if (!cart || cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="empty-cart-message" style="padding: 60px 20px; text-align: center;">
+                        <div style="font-size: 48px; margin-bottom: 12px;">🛍️</div>
+                        <h2 style="font-size: 20px; margin-bottom: 8px;">Your Shopping Bag is Empty</h2>
+                        <p style="color: #777; margin-bottom: 20px;">Explore our new 2026 collection and curate your wardrobe.</p>
+                        <button onclick="window.location.href='index.html#catalog'" style="background: #111; color: #fff; border: none; padding: 12px 28px; font-size: 13px; font-weight: 700; cursor: pointer; border-radius: 2px; text-transform: uppercase;">Discover Collection</button>
+                    </div>
+                `;
+                updateCartBreakdown([]);
                 return;
             }
 
             let itemsHTML = '';
             cart.forEach((item, index) => {
                 const numericPrice = Number(String(item.price).replace(/[₹,]/g, '')) || 0;
+                const numericOrig = Number(String(item.originalPrice || Math.round(numericPrice * 1.35)).replace(/[₹,]/g, '')) || numericPrice;
                 const itemTotal = numericPrice * (item.quantity || 1);
+                const discountPct = numericOrig > numericPrice ? Math.round(((numericOrig - numericPrice) / numericOrig) * 100) : 0;
+
                 itemsHTML += `
                     <div class="cart-item">
                         <div class="cart-item-image">
                             <img src="${item.image || 'assets/images/placeholder.svg'}" alt="${item.name}">
                         </div>
                         <div class="cart-item-details">
-                            <h3>${item.name}</h3>
-                            ${item.color ? `<p class="item-detail">Color: ${item.color}</p>` : ''}
-                            ${item.size ? `<p class="item-detail">Size: ${item.size}</p>` : ''}
-                            <p class="item-price">₹${numericPrice}</p>
+                            <h3><a href="product-detail.html?id=${item.id || item.productId || 1}" style="text-decoration:none; color:inherit;">${item.name}</a></h3>
+                            ${item.color ? `<p class="item-detail">Color: <strong>${item.color}</strong></p>` : ''}
+                            ${item.size ? `<p class="item-detail">Size: <strong>${item.size}</strong></p>` : ''}
+                            <div style="display:flex; align-items:baseline; gap:8px; margin-top:6px;">
+                                <span class="item-price">₹${numericPrice.toLocaleString('en-IN')}</span>
+                                ${numericOrig > numericPrice ? `<span style="font-size:12px; color:#888; text-decoration:line-through;">₹${numericOrig.toLocaleString('en-IN')}</span>` : ''}
+                                ${discountPct > 0 ? `<span style="font-size:11px; color:#16a34a; font-weight:700;">${discountPct}% off</span>` : ''}
+                            </div>
+                            
+                            <!-- Item Action Row: Save for Later, Remove, Pay with QR -->
+                            <div class="cart-item-actions-row">
+                                <button type="button" class="cart-action-link" onclick="saveForLater(${index})">🔖 Save for Later</button>
+                                <button type="button" class="cart-action-link danger" onclick="removeFromCart(${index})">✕ Remove</button>
+                                <button type="button" onclick="checkoutSingleItem(${index})" style="background:#f0fdf4; color:#16a34a; border:1px solid #86efac; border-radius:3px; padding:4px 8px; font-size:11px; font-weight:700; cursor:pointer;">⚡ Instant UPI QR</button>
+                            </div>
                         </div>
                         <div class="cart-item-quantity">
-                            <button onclick="decrementQuantity(${index})">-</button>
+                            <button type="button" onclick="decrementQuantity(${index})">-</button>
                             <input type="number" value="${item.quantity || 1}" readonly>
-                            <button onclick="incrementQuantity(${index})">+</button>
+                            <button type="button" onclick="incrementQuantity(${index})">+</button>
                         </div>
                         <div class="cart-item-total">
-                            <p>₹${itemTotal}</p>
-                        </div>
-                        <div style="display:flex; flex-direction:column; gap:6px;">
-                            <button type="button" style="background:#f0fdf4; color:#16a34a; border:1px solid #86efac; border-radius:6px; padding:6px 10px; font-size:12px; font-weight:700; cursor:pointer;" onclick="checkoutSingleItem(${index})">⚡ Pay this with QR</button>
-                            <button class="delete-btn" onclick="removeFromCart(${index})">Remove</button>
+                            <p>₹${itemTotal.toLocaleString('en-IN')}</p>
                         </div>
                     </div>
                 `;
             });
 
             cartItems.innerHTML = itemsHTML;
-            updateCartTotal(cart);
+            updateCartBreakdown(cart);
         }
 
-        function updateCartTotal(cart) {
-            let subtotal = 0;
+        function updateCartBreakdown(cart) {
+            let originalSubtotal = 0;
+            let currentSubtotal = 0;
+            let totalItems = 0;
 
             cart.forEach(item => {
-                const numericPrice = Number(String(item.price).replace(/[₹,]/g, '')) || 0;
-                subtotal += numericPrice * (item.quantity || 1);
+                const qty = item.quantity || 1;
+                const price = Number(String(item.price).replace(/[₹,]/g, '')) || 0;
+                const orig = Number(String(item.originalPrice || Math.round(price * 1.35)).replace(/[₹,]/g, '')) || price;
+                currentSubtotal += price * qty;
+                originalSubtotal += orig * qty;
+                totalItems += qty;
             });
 
-            const tax = Math.floor(subtotal * 0.1);
-            const shipping = subtotal > 500 ? 0 : 100;
-            const total = subtotal + tax + shipping;
+            const retailDiscount = Math.max(0, originalSubtotal - currentSubtotal);
+            const shipping = currentSubtotal > 500 || currentSubtotal === 0 ? 0 : 100;
+            const tax = Math.floor(currentSubtotal * 0.1);
+            const finalPayable = Math.max(0, currentSubtotal + tax + shipping - promoDiscountValue);
+            const totalSaved = retailDiscount + promoDiscountValue;
 
-            document.getElementById('subtotal').textContent = '₹' + subtotal;
-            document.getElementById('tax').textContent = '₹' + tax;
+            document.getElementById('itemCountDisplay').textContent = totalItems;
+            document.getElementById('originalPriceSubtotal').textContent = '₹' + originalSubtotal.toLocaleString('en-IN');
+            document.getElementById('savingsDiscount').textContent = '- ₹' + retailDiscount.toLocaleString('en-IN');
             document.getElementById('shipping').textContent = shipping === 0 ? 'FREE' : '₹' + shipping;
-            document.getElementById('total').textContent = '₹' + total;
+            document.getElementById('shipping').style.color = shipping === 0 ? '#16a34a' : '#111';
+            document.getElementById('tax').textContent = '₹' + tax.toLocaleString('en-IN');
+            document.getElementById('total').textContent = '₹' + finalPayable.toLocaleString('en-IN');
+            document.getElementById('totalSavedAmount').textContent = '₹' + totalSaved.toLocaleString('en-IN');
+
+            const promoRow = document.getElementById('promoDiscountRow');
+            if (promoDiscountValue > 0) {
+                promoRow.style.display = 'flex';
+                document.getElementById('promoDiscountAmount').textContent = '- ₹' + promoDiscountValue.toLocaleString('en-IN');
+            } else {
+                promoRow.style.display = 'none';
+            }
         }
 
         function incrementQuantity(index) {
-            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
             if (cart[index]) {
                 cart[index].quantity = (cart[index].quantity || 1) + 1;
                 localStorage.setItem('cart', JSON.stringify(cart));
                 loadCart();
+                if (typeof updateNavCartCount === 'function') updateNavCartCount();
             }
         }
 
         function decrementQuantity(index) {
-            const cart = JSON.parse(localStorage.getItem('cart')) || [];
-            if (cart[index] && cart[index].quantity > 1) {
-                cart[index].quantity -= 1;
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (cart[index]) {
+                if (cart[index].quantity > 1) {
+                    cart[index].quantity -= 1;
+                } else {
+                    removeFromCart(index);
+                    return;
+                }
                 localStorage.setItem('cart', JSON.stringify(cart));
                 loadCart();
+                if (typeof updateNavCartCount === 'function') updateNavCartCount();
             }
         }
 
         function removeFromCart(index) {
-            const cart = JSON.parse(localStorage.getItem('cart')) || [];
-            cart.splice(index, 1);
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const removed = cart.splice(index, 1)[0];
             localStorage.setItem('cart', JSON.stringify(cart));
-            alert('Item removed from cart');
+            if (typeof showToast === 'function') {
+                showToast(`Removed ${removed ? removed.name : 'item'} from cart`, 'info');
+            }
             loadCart();
+            if (typeof updateNavCartCount === 'function') updateNavCartCount();
+        }
+
+        // Flipkart Feature: Save for Later & Move back to Cart
+        function saveForLater(index) {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const item = cart.splice(index, 1)[0];
+            if (!item) return;
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            let saved = JSON.parse(localStorage.getItem('savedForLater') || '[]');
+            saved.push(item);
+            localStorage.setItem('savedForLater', JSON.stringify(saved));
+
+            if (typeof showToast === 'function') {
+                showToast(`Moved ${item.name} to Saved for Later`, 'success');
+            }
+
+            loadCart();
+            loadSavedForLater();
+            if (typeof updateNavCartCount === 'function') updateNavCartCount();
+        }
+
+        function moveBackToCart(savedIndex) {
+            let saved = JSON.parse(localStorage.getItem('savedForLater') || '[]');
+            const item = saved.splice(savedIndex, 1)[0];
+            if (!item) return;
+
+            localStorage.setItem('savedForLater', JSON.stringify(saved));
+
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart.push(item);
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            if (typeof showToast === 'function') {
+                showToast(`Moved ${item.name} back to Cart`, 'success');
+            }
+
+            loadCart();
+            loadSavedForLater();
+            if (typeof updateNavCartCount === 'function') updateNavCartCount();
+        }
+
+        function removeSavedItem(savedIndex) {
+            let saved = JSON.parse(localStorage.getItem('savedForLater') || '[]');
+            saved.splice(savedIndex, 1);
+            localStorage.setItem('savedForLater', JSON.stringify(saved));
+            loadSavedForLater();
+        }
+
+        function loadSavedForLater() {
+            const saved = JSON.parse(localStorage.getItem('savedForLater') || '[]');
+            const container = document.getElementById('savedForLaterSection');
+            const list = document.getElementById('savedItemsList');
+            const countText = document.getElementById('savedCountText');
+            if (!container || !list) return;
+
+            if (saved.length === 0) {
+                container.style.display = 'none';
+                return;
+            }
+
+            container.style.display = 'block';
+            countText.textContent = saved.length;
+
+            list.innerHTML = saved.map((item, idx) => `
+                <div class="cart-item">
+                    <div class="cart-item-image">
+                        <img src="${item.image || 'assets/images/placeholder.svg'}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-details">
+                        <h3>${item.name}</h3>
+                        ${item.color ? `<p class="item-detail">Color: ${item.color}</p>` : ''}
+                        ${item.size ? `<p class="item-detail">Size: ${item.size}</p>` : ''}
+                        <p class="item-price">₹${Number(String(item.price).replace(/[₹,]/g, '')).toLocaleString('en-IN')}</p>
+                        <div class="cart-item-actions-row">
+                            <button type="button" class="cart-action-link" onclick="moveBackToCart(${idx})">🛒 Move to Cart</button>
+                            <button type="button" class="cart-action-link danger" onclick="removeSavedItem(${idx})">✕ Remove</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promoCodeInput');
+            const msg = document.getElementById('promoMessage');
+            if (!input || !msg) return;
+
+            const code = input.value.trim().toUpperCase();
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            let currentSubtotal = cart.reduce((s, i) => s + (Number(String(i.price).replace(/[₹,]/g, '')) * (i.quantity || 1)), 0);
+
+            if (code === 'EPRIS500') {
+                if (currentSubtotal < 1999) {
+                    msg.style.color = '#dc2626';
+                    msg.textContent = 'Coupon EPRIS500 is valid on orders above ₹1,999.';
+                    return;
+                }
+                promoDiscountValue = 500;
+                appliedPromo = code;
+                msg.style.color = '#16a34a';
+                msg.textContent = '✓ Coupon EPRIS500 applied! You save flat ₹500.';
+                document.getElementById('appliedPromoLabel').textContent = code;
+            } else if (code === 'WELCOME10') {
+                promoDiscountValue = Math.round(currentSubtotal * 0.1);
+                appliedPromo = code;
+                msg.style.color = '#16a34a';
+                msg.textContent = `✓ Coupon WELCOME10 applied! 10% off (₹${promoDiscountValue}).`;
+                document.getElementById('appliedPromoLabel').textContent = code;
+            } else if (code === 'FREESHIP') {
+                promoDiscountValue = 100;
+                appliedPromo = code;
+                msg.style.color = '#16a34a';
+                msg.textContent = '✓ Coupon FREESHIP applied! Free express delivery.';
+                document.getElementById('appliedPromoLabel').textContent = code;
+            } else {
+                msg.style.color = '#dc2626';
+                msg.textContent = 'Invalid promo code. Try EPRIS500 or WELCOME10.';
+                return;
+            }
+
+            localStorage.setItem('appliedPromoCode', appliedPromo);
+            localStorage.setItem('promoDiscountValue', promoDiscountValue);
+            updateCartBreakdown(cart);
         }
 
         function checkoutSingleItem(index) {
-            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
             if (!cart[index]) return;
-            // Set single item to checkout with dynamic QR code
             localStorage.setItem('cart', JSON.stringify([cart[index]]));
             window.location.href = 'checkout.html';
         }
 
         function proceedToCheckout() {
-            const cart = JSON.parse(localStorage.getItem('cart')) || [];
-            
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
             if (cart.length === 0) {
-                alert('Your cart is empty');
+                alert('Your shopping bag is empty.');
                 return;
             }
-
-            // Check if user is logged in
-            const userEmail = localStorage.getItem('userEmail');
-            if (!userEmail) {
-                alert('Please login to checkout');
-                window.location.href = 'login.html';
-                return;
-            }
-
-            // Redirect to checkout page
             window.location.href = 'checkout.html';
-        }
-
-        function checkout() {
-            // Legacy function - now calls proceedToCheckout
-            proceedToCheckout();
         }
     </script>
 </body>

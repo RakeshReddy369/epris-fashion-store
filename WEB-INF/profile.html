@@ -270,6 +270,52 @@
         </div>
     </section>
 
+    <!-- Return / Size Exchange Request Modal -->
+    <dialog id="returnExchangeDialog" class="size-guide-dialog" aria-labelledby="reDialogTitle">
+        <div class="size-guide-inner">
+            <div class="size-guide-head">
+                <div>
+                    <p style="font-size:11px; font-weight:700; letter-spacing:1.5px; color:#6b7280; text-transform:uppercase;">EPRIS POST-PURCHASE CARE</p>
+                    <h2 id="reDialogTitle" style="font-size:22px; margin:2px 0 0;">Request Size Exchange or Return</h2>
+                </div>
+                <button type="button" class="trial-close-btn" onclick="closeReturnExchangeModal()" aria-label="Close">&times;</button>
+            </div>
+            <form id="returnExchangeForm" onsubmit="submitReturnExchange(event)">
+                <input type="hidden" id="reOrderId">
+                <div class="form-group" style="margin-bottom:14px;">
+                    <label for="reTypeSelect" style="display:block; font-weight:700; font-size:13px; margin-bottom:6px;">Request Type *</label>
+                    <select id="reTypeSelect" onchange="toggleExchangeSizeField()" style="width:100%; padding:10px; border:1px solid #d1d5db; border-radius:4px;">
+                        <option value="exchange">🔄 7-Day Free Size Exchange</option>
+                        <option value="return">↩️ Return &amp; Full Refund</option>
+                    </select>
+                </div>
+                <div class="form-group" id="reSizeGroup" style="margin-bottom:14px;">
+                    <label for="reNewSizeSelect" style="display:block; font-weight:700; font-size:13px; margin-bottom:6px;">Replacement Size</label>
+                    <select id="reNewSizeSelect" style="width:100%; padding:10px; border:1px solid #d1d5db; border-radius:4px;">
+                        <option value="XS">XS</option>
+                        <option value="S">S</option>
+                        <option value="M" selected>M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                        <option value="UK 7">UK 7 (Shoes)</option>
+                        <option value="UK 8">UK 8 (Shoes)</option>
+                        <option value="UK 9">UK 9 (Shoes)</option>
+                        <option value="UK 10">UK 10 (Shoes)</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom:18px;">
+                    <label for="reReasonInput" style="display:block; font-weight:700; font-size:13px; margin-bottom:6px;">Reason *</label>
+                    <textarea id="reReasonInput" rows="3" placeholder="e.g. Size feels slightly tight, would like one size up..." required style="width:100%; padding:10px; border:1px solid #d1d5db; border-radius:4px; font-family:inherit;"></textarea>
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:10px;">
+                    <button type="button" class="profile-btn-cancel" onclick="closeReturnExchangeModal()">Cancel</button>
+                    <button type="submit" class="profile-btn">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
     <script src="api-client.js"></script>
     <script src="script.js"></script>
     <script src="invoice.js"></script>
@@ -304,7 +350,6 @@
             document.getElementById('phone').value = localStorage.getItem('userPhone') || '';
             
             // Check Google & Facebook link state
-            const userEmail = localStorage.getItem('userEmail') || '';
             const isGoogle = localStorage.getItem('isGoogleUser') === 'true' || userEmail.endsWith('@gmail.com');
             const isFacebook = localStorage.getItem('isFacebookUser') === 'true' || userEmail.includes('facebook') || userEmail.startsWith('fb_');
 
@@ -386,6 +431,24 @@
                     year: 'numeric'
                 });
 
+                const items = Array.isArray(order.items) ? order.items : [];
+                const itemsPreview = items.length ? `
+                    <div style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0;">
+                        ${items.map(it => `
+                            <div style="display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #e5e7eb; border-radius:4px; padding:5px 8px; font-size:12px;">
+                                <img src="${it.image || 'assets/images/placeholder.svg'}" alt="${it.name}" style="width:30px; height:36px; object-fit:cover; border-radius:2px;">
+                                <span><strong>${it.name}</strong> × ${it.quantity || 1}${it.size ? ` (${it.size})` : ''}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : '';
+
+                const canCancel = ['Pending', 'Confirmed', 'Processing', 'Payment Verification Pending'].includes(status);
+                const canReturnExchange = status === 'Delivered';
+                const requestNote = order.returnRequest && order.returnRequest.type
+                    ? `<p style="font-size:12px; color:#92400e; background:#fffbeb; border:1px solid #fde68a; padding:6px 10px; border-radius:4px; margin:8px 0;">🔄 ${order.returnRequest.type === 'exchange' ? `Size Exchange (${order.returnRequest.newSize || 'Standard'})` : 'Return'} Requested: ${order.returnRequest.reason}</p>`
+                    : (status === 'Cancelled' && order.cancelReason ? `<p style="font-size:12px; color:#991b1b; background:#fef2f2; border:1px solid #fecaca; padding:6px 10px; border-radius:4px; margin:8px 0;">✕ Cancelled: ${order.cancelReason}</p>` : '');
+
                 const orderHTML = `
                     <div class="order-card">
                         <div class="order-header">
@@ -393,8 +456,11 @@
                             <span class="order-status ${statusClass}">${status}</span>
                         </div>
                         <p class="order-date">📅 Ordered on: <strong>${formattedDate}</strong></p>
-                        <p class="order-total">Total: <strong>₹${order.total || 0}</strong></p>
+                        <p class="order-total">Total: <strong>₹${Number(order.total || 0).toLocaleString('en-IN')}</strong></p>
+                        ${itemsPreview}
+                        ${requestNote}
                         
+                        ${status !== 'Cancelled' ? `
                         <div class="order-progress-bar">
                             <span class="order-progress-step ${step1}">1. Placed</span>
                             <span class="order-progress-line ${lvl > 1 ? 'done' : ''}"></span>
@@ -403,10 +469,12 @@
                             <span class="order-progress-step ${step3}">3. Shipped</span>
                             <span class="order-progress-line ${lvl >= 4 ? 'done' : ''}"></span>
                             <span class="order-progress-step ${step4}">4. Delivered</span>
-                        </div>
+                        </div>` : ''}
 
-                        <div class="order-card-actions">
+                        <div class="order-card-actions" style="flex-wrap:wrap; gap:8px;">
                             <button type="button" class="order-invoice-btn" onclick="EprisInvoice.openInvoiceModal('${order.id}')">🖨️ Print Invoice</button>
+                            ${canCancel ? `<button type="button" class="order-action-btn danger" onclick="cancelCustomerOrder('${order.id}')">✕ Cancel Order</button>` : ''}
+                            ${canReturnExchange ? `<button type="button" class="order-action-btn" onclick="openReturnExchangeModal('${order.id}')">🔄 Size Exchange / Return</button>` : ''}
                             <a class="order-track-link" href="order-confirmation.html?orderId=${order.id}">View Details & Receipt →</a>
                         </div>
                     </div>
@@ -571,6 +639,60 @@
             window.location.href = 'login.html';
         }
     
+        async function cancelCustomerOrder(orderId) {
+            const reason = prompt('Please enter a short reason for cancelling this order:', 'Changed my mind');
+            if (reason === null) return;
+            try {
+                await apiRequest(`/orders/${encodeURIComponent(orderId)}/cancel`, {
+                    method: 'POST',
+                    body: JSON.stringify({ reason: reason.trim() || 'Cancelled by customer' })
+                });
+                alert('Order cancelled successfully.');
+                await loadUserOrders();
+            } catch (err) {
+                alert(err.message || 'Could not cancel order');
+            }
+        }
+
+        function openReturnExchangeModal(orderId) {
+            document.getElementById('reOrderId').value = orderId;
+            document.getElementById('reTypeSelect').value = 'exchange';
+            document.getElementById('reReasonInput').value = '';
+            toggleExchangeSizeField();
+            const dialog = document.getElementById('returnExchangeDialog');
+            if (dialog) dialog.showModal();
+        }
+
+        function closeReturnExchangeModal() {
+            const dialog = document.getElementById('returnExchangeDialog');
+            if (dialog) dialog.close();
+        }
+
+        function toggleExchangeSizeField() {
+            const type = document.getElementById('reTypeSelect').value;
+            const sizeGroup = document.getElementById('reSizeGroup');
+            if (sizeGroup) sizeGroup.style.display = type === 'exchange' ? 'block' : 'none';
+        }
+
+        async function submitReturnExchange(event) {
+            event.preventDefault();
+            const orderId = document.getElementById('reOrderId').value;
+            const type = document.getElementById('reTypeSelect').value;
+            const newSize = type === 'exchange' ? document.getElementById('reNewSizeSelect').value : '';
+            const reason = document.getElementById('reReasonInput').value.trim();
+            try {
+                await apiRequest(`/orders/${encodeURIComponent(orderId)}/return-exchange`, {
+                    method: 'POST',
+                    body: JSON.stringify({ type, newSize, reason })
+                });
+                closeReturnExchangeModal();
+                alert(type === 'exchange' ? 'Size exchange request submitted!' : 'Return request submitted!');
+                await loadUserOrders();
+            } catch (err) {
+                alert(err.message || 'Could not submit request');
+            }
+        }
+
         function logout() {
             if (confirm('Are you sure you want to logout?')) {
                 logoutUser();

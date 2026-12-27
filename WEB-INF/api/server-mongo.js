@@ -86,7 +86,17 @@ app.all('/api/admin/seed', async (req, res) => {
 });
 
 const frontendDir = path.join(__dirname, '..');
-app.use(express.static(frontendDir));
+app.use(express.static(frontendDir, {
+    etag: false,
+    lastModified: false,
+    setHeaders: (res, filePath) => {
+        if (/\.(html|js|css)$/i.test(filePath)) {
+            res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+            res.setHeader('Pragma', 'no-cache');
+            res.setHeader('Expires', '0');
+        }
+    }
+}));
 app.use('/assets', express.static(path.join(__dirname, '../assets')));
 
 app.get('/', (req, res) => {
@@ -616,7 +626,7 @@ app.get('/api/admin/orders', authenticate, requireAdmin, async (req, res, next) 
 
 app.patch('/api/admin/orders/:id/status', authenticate, requireAdmin, async (req, res, next) => {
     try {
-        const allowedStatuses = ['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled', 'Refunded', 'Payment Failed', 'Payment Verification Pending'];
+        const allowedStatuses = ['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled', 'Refunded', 'Payment Failed', 'Payment Verification Pending', 'Exchange Requested', 'Return Requested'];
         if (!allowedStatuses.includes(req.body.status)) return res.status(400).json({ message: 'Invalid order status' });
         const updateFields = { status: req.body.status };
         if (req.body.status === 'Confirmed') {
@@ -1058,6 +1068,54 @@ app.get('/api/orders/:id', authenticate, async (req, res, next) => {
         }
         const order = await Order.findOne(query).lean();
         if (!order) return res.status(404).json({ message: 'Order not found' });
+        res.json({ order });
+    } catch (error) {
+        next(error);
+    }
+});
+
+app.post('/api/orders/:id/cancel', authenticate, async (req, res, next) => {
+    try {
+        const order = await Order.findOne({ id: req.params.id, userId: req.user.id });
+        if (!order) return res.status(404).json({ message: 'Order not found' });
+        const cancellable = ['Pending', 'Confirmed', 'Processing', 'Payment Verification Pending'];
+        if (!cancellable.includes(order.status)) {
+            return res.status(400).json({ message: `Order cannot be cancelled once ${order.status}` });
+        }
+        order.status = 'Cancelled';
+        order.cancelReason = String(req.body?.reason || 'Cancelled by customer').trim();
+        await order.save();
+        sendOrderStatusUpdate(req.user, order).catch(() => {});
+        res.json({ order });
+    } catch (error) {
+        next(error);
+    }
+});
+
+app.post('/api/orders/:id/return-exchange', authenticate, async (req, res, next) => {
+    try {
+        const { type = 'exchange', reason = '', newSize = '' } = req.body || {};
+        if (!['exchange', 'return'].includes(type)) {
+            return res.status(400).json({ message: 'Request type must be exchange or return' });
+        }
+        if (!String(reason).trim()) {
+            return res.status(400).json({ message: 'Please provide a reason for your request' });
+        }
+        const order = await Order.findOne({ id: req.params.id, userId: req.user.id });
+        if (!order) return res.status(404).json({ message: 'Order not found' });
+        if (order.status !== 'Delivered') {
+            return res.status(400).json({ message: 'Return or exchange can only be requested after delivery' });
+        }
+        order.status = type === 'exchange' ? 'Exchange Requested' : 'Return Requested';
+        order.returnRequest = {
+            type,
+            reason: String(reason).trim(),
+            newSize: String(newSize || '').trim(),
+            status: 'Requested',
+            requestedAt: new Date()
+        };
+        await order.save();
+        sendOrderStatusUpdate(req.user, order).catch(() => {});
         res.json({ order });
     } catch (error) {
         next(error);

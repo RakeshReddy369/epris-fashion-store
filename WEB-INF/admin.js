@@ -311,10 +311,12 @@ async function loadOrders() {
                     </td>
                     <td>
                         <select onchange="updateOrderStatus('${order.id}', this.value)" style="font-weight:600;">
-                            ${['Pending', 'Payment Verification Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled', 'Refunded', 'Payment Failed'].map(st => `
+                            ${['Pending', 'Payment Verification Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Exchange Requested', 'Return Requested', 'Cancelled', 'Refunded', 'Payment Failed'].map(st => `
                                 <option value="${st}" ${st === order.status ? 'selected' : ''}>${st}</option>
                             `).join('')}
                         </select>
+                        ${order.returnRequest && order.returnRequest.type ? `<small style="color:#92400e;font-weight:600;">🔄 ${order.returnRequest.type.toUpperCase()}${order.returnRequest.newSize ? ' → ' + order.returnRequest.newSize : ''}: ${order.returnRequest.reason}</small>` : ''}
+                        ${order.status === 'Cancelled' && order.cancelReason ? `<small style="color:#b83d35;">Reason: ${order.cancelReason}</small>` : ''}
                         ${order.status === 'Payment Verification Pending' ? `<button type="button" onclick="updateOrderStatus('${order.id}', 'Confirmed')" style="display:block; margin-top:4px; width:100%; background:#16a34a; color:#fff; border:none; padding:4px 6px; border-radius:4px; font-size:11px; font-weight:700; cursor:pointer;" title="Confirm payment received in Google Pay / Bank">✓ Confirm Paid</button>` : ''}
                     </td>
                     <td>
@@ -651,7 +653,105 @@ async function deleteCoupon(code) {
 }
 
 async function logoutAdmin() {
-    await logoutUser();
+    clearAuthentication();
+    showAdminLoginGate('Signed out of Admin Dashboard.');
+}
+
+function showAdminLoginGate(message = '', isInfo = false) {
+    const gate = document.getElementById('adminLoginGate');
+    const shell = document.getElementById('adminMainShell');
+    const logoutBtn = document.getElementById('adminLogoutBtn');
+    const status = document.getElementById('adminLoginStatus');
+
+    if (shell) shell.style.display = 'none';
+    if (logoutBtn) logoutBtn.style.display = 'none';
+    if (gate) gate.style.display = 'flex';
+    if (status) {
+        status.textContent = message;
+        status.className = isInfo ? 'admin-login-status info' : 'admin-login-status';
+    }
+}
+
+function fillDefaultAdminLogin() {
+    const emailInput = document.getElementById('adminLoginEmail');
+    const passInput = document.getElementById('adminLoginPassword');
+    const status = document.getElementById('adminLoginStatus');
+    if (emailInput) emailInput.value = 'admin@epris.com';
+    if (passInput) passInput.value = 'ChangeMe!2026';
+    if (status) {
+        status.textContent = 'Default admin credentials filled. Click "Sign In to Dashboard".';
+        status.className = 'admin-login-status info';
+    }
+}
+
+async function handleAdminLogin(event) {
+    event.preventDefault();
+    const email = (document.getElementById('adminLoginEmail')?.value || '').trim();
+    const password = document.getElementById('adminLoginPassword')?.value || '';
+    const status = document.getElementById('adminLoginStatus');
+    const btn = document.getElementById('adminLoginSubmitBtn');
+
+    if (status) {
+        status.textContent = 'Verifying administrator credentials...';
+        status.className = 'admin-login-status info';
+    }
+    if (btn) btn.disabled = true;
+
+    try {
+        const data = await apiRequest('/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({ email, password })
+        });
+
+        if (!data || !data.user || data.user.role !== 'admin') {
+            if (status) {
+                status.textContent = 'This account does not have administrator privileges.';
+                status.className = 'admin-login-status';
+            }
+            if (btn) btn.disabled = false;
+            return;
+        }
+
+        saveAuthenticatedUser(data);
+        await enterAdminDashboard();
+    } catch (error) {
+        if (status) {
+            status.textContent = error.message || 'Invalid email or password.';
+            status.className = 'admin-login-status';
+        }
+    } finally {
+        if (btn) btn.disabled = false;
+    }
+}
+
+let adminTabsBound = false;
+async function enterAdminDashboard() {
+    const gate = document.getElementById('adminLoginGate');
+    const shell = document.getElementById('adminMainShell');
+    const logoutBtn = document.getElementById('adminLogoutBtn');
+
+    if (gate) gate.style.display = 'none';
+    if (shell) shell.style.display = 'block';
+    if (logoutBtn) logoutBtn.style.display = 'inline-block';
+
+    if (!adminTabsBound) {
+        document.querySelectorAll('.admin-tabs button').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.admin-tabs button, .admin-panel').forEach(element => element.classList.remove('active'));
+                button.classList.add('active');
+                const targetPanel = document.getElementById(button.dataset.panel);
+                if (targetPanel) targetPanel.classList.add('active');
+            });
+        });
+        adminTabsBound = true;
+    }
+
+    await Promise.all([
+        loadProducts(),
+        loadOrders(),
+        loadCustomers(),
+        loadCoupons()
+    ]);
 }
 
 /* ==========================================================================
@@ -685,6 +785,8 @@ window.toggleCoupon = toggleCoupon;
 window.deleteCoupon = deleteCoupon;
 
 window.logoutAdmin = logoutAdmin;
+window.handleAdminLogin = handleAdminLogin;
+window.fillDefaultAdminLogin = fillDefaultAdminLogin;
 
 /* ==========================================================================
    6. DOM INITIALIZATION & MODAL BACKDROP HANDLING
@@ -704,32 +806,28 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
+    const token = typeof getAuthToken === 'function' ? getAuthToken() : null;
+    if (!token) {
+        showAdminLoginGate('');
+        return;
+    }
+
     try {
-        const user = await requireAuthentication('login.html');
-        if (!user || user.role !== 'admin') {
-            alert('Administrator access required');
-            window.location.href = 'index.html';
+        const data = await apiRequest('/auth/me');
+        const user = data && data.user;
+        if (!user) {
+            clearAuthentication();
+            showAdminLoginGate('Session expired. Please sign in as Administrator.');
             return;
         }
-
-        // Setup tab buttons
-        document.querySelectorAll('.admin-tabs button').forEach(button => {
-            button.addEventListener('click', () => {
-                document.querySelectorAll('.admin-tabs button, .admin-panel').forEach(element => element.classList.remove('active'));
-                button.classList.add('active');
-                const targetPanel = document.getElementById(button.dataset.panel);
-                if (targetPanel) targetPanel.classList.add('active');
-            });
-        });
-
-        // Load all dashboard sections in parallel
-        await Promise.all([
-            loadProducts(),
-            loadOrders(),
-            loadCustomers(),
-            loadCoupons()
-        ]);
+        saveAuthenticatedUser({ ...data, token });
+        if (user.role !== 'admin') {
+            showAdminLoginGate(`Currently signed in as ${user.email} (customer). Sign in below with an administrator account.`);
+            return;
+        }
+        await enterAdminDashboard();
     } catch (error) {
-        showAdminMessage(error.message, true);
+        clearAuthentication();
+        showAdminLoginGate('Please sign in with your administrator credentials.');
     }
 });

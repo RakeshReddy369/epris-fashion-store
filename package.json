@@ -12,4 +12,3 @@
     "build:minify": "npm --prefix WEB-INF/api run build:minify"
   }
 }
-

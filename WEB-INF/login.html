@@ -98,6 +98,7 @@
                 <p class="login-google-status" id="googleSignInStatus" role="status" aria-live="polite"></p>
 
                 <p class="concept-login">New to EPRIS? <a href="signup.html">Create an account</a></p>
+                <p class="concept-login" style="margin-top:8px;font-size:12px;">Store Admin? <a href="javascript:void(0)" onclick="fillAdminCredentials()">Fill Admin Credentials</a> · <a href="admin.html">Admin Portal</a></p>
             </div>
         </section>
 
@@ -323,7 +324,7 @@
             document.getElementById('email').value = 'admin@epris.com';
             document.getElementById('password').value = 'ChangeMe!2026';
             const status = document.getElementById('googleSignInStatus');
-            if (status) status.innerHTML = '<span style="color:#d4fa42;">Admin credentials filled! Click <b>Sign in ↗</b></span>';
+            if (status) status.innerHTML = '<span style="color:#15803d;font-weight:600;">Admin credentials filled! Click <b>Sign in ↗</b></span>';
         }
 
         initializeGoogleSignIn();

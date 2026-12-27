@@ -16,12 +16,39 @@
             <div class="logo">EPRIS <span class="admin-mark">ADMIN</span></div>
             <div class="admin-nav-actions">
                 <a href="index.html">View Store</a>
-                <button type="button" onclick="logoutAdmin()">Logout</button>
+                <button type="button" id="adminLogoutBtn" style="display:none;" onclick="logoutAdmin()">Logout</button>
             </div>
         </nav>
     </header>
 
-    <main class="admin-shell">
+    <!-- Inline Admin Sign-In Gate (shown if not signed in as admin) -->
+    <section id="adminLoginGate" class="admin-login-gate" style="display:none;">
+        <div class="admin-login-card">
+            <p class="admin-kicker">EPRIS OPERATIONS CENTER</p>
+            <h1>Admin Sign In</h1>
+            <p class="admin-login-sub">Sign in with your administrator credentials to manage products, orders, customers, and coupons.</p>
+
+            <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                <div class="admin-field">
+                    <label for="adminLoginEmail">Admin Email</label>
+                    <input id="adminLoginEmail" type="email" placeholder="admin@epris.com" autocomplete="email" required>
+                </div>
+                <div class="admin-field">
+                    <label for="adminLoginPassword">Password</label>
+                    <input id="adminLoginPassword" type="password" placeholder="Enter admin password" autocomplete="current-password" required>
+                </div>
+                <div id="adminLoginStatus" class="admin-login-status" role="status" aria-live="polite"></div>
+                <button type="submit" id="adminLoginSubmitBtn" class="admin-primary" style="width:100%;">Sign In to Dashboard →</button>
+            </form>
+
+            <div class="admin-login-footer">
+                <button type="button" onclick="fillDefaultAdminLogin()">Fill Demo Admin Credentials</button>
+                <a href="index.html">← Back to Store</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="admin-shell" id="adminMainShell" style="display:none;">
         <section class="admin-heading">
             <div>
                 <p class="admin-kicker">OPERATIONS CENTER</p>

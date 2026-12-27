@@ -441,7 +441,7 @@
                 <div class="inv-header">
                     <div class="inv-brand-block">
                         <div class="inv-logo">E P R I S</div>
-                        <div class="inv-tagline">HAUTE COUTURE & LUXURY APPAREL</div>
+                        <div class="inv-tagline">HAUTE COUTURE &amp; LUXURY APPAREL</div>
                         <div class="inv-seller-info">
                             <strong>EPRIS Retail Private Limited</strong><br>
                             108 Fashion Avenue, Indiranagar, Stage II<br>

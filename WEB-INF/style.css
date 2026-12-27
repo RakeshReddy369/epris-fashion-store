@@ -4083,3 +4083,1277 @@ footer {
     background: #15803d;
     transform: translateY(-1px);
 }
+
+/* ==========================================================================
+   EPRIS LUXURY THEME - FLIPKART E-COMMERCE UX FEATURES
+   Design: EPRIS Luxury Minimalist (Black, White, Neutral Grays, Gold Accent)
+   Features: Deals Timer, Pincode Delivery Check, Offers Card, Specifications
+             Table, Rating Breakdown, Price Details Breakdown, Save for Later,
+             Visual Order Tracking Timeline
+   ========================================================================== */
+
+/* 1. FLASH DEALS / LIMITED TIME DEALS TICKER */
+.epris-deals-strip {
+    background: #111111;
+    color: #ffffff;
+    padding: 12px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.epris-deals-strip .deal-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.epris-deals-strip .deal-badge {
+    background: #ffffff;
+    color: #111111;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.epris-deals-strip .deal-title {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.epris-deals-strip .deal-timer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.epris-deals-strip .timer-box {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 3px 6px;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.epris-deals-strip .deal-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.epris-deals-strip .deal-links a {
+    color: #f3f4f6;
+    text-decoration: underline;
+    font-size: 12px;
+    transition: color 0.2s;
+}
+
+.epris-deals-strip .deal-links a:hover {
+    color: #ffffff;
+}
+
+/* 2. PRODUCT CARD FLIPKART UX ENHANCEMENTS IN EPRIS STYLE */
+.product-card {
+    position: relative;
+}
+
+.product-card .card-badge-row {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.product-card .discount-pill {
+    background: #111111;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+}
+
+.product-card .card-wishlist-toggle {
+    pointer-events: auto;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.product-card .card-wishlist-toggle:hover {
+    transform: scale(1.1);
+}
+
+.product-card .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 0;
+    font-size: 12px;
+}
+
+.product-card .rating-pill {
+    background: #111111;
+    color: #ffffff;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.product-card .rating-count {
+    color: #777777;
+    font-size: 11px;
+}
+
+.product-card .delivery-tag {
+    font-size: 11px;
+    color: #16a34a;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.product-card .card-cta-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.product-card .btn-quick-add {
+    flex: 1;
+    background: #111111;
+    color: #ffffff;
+    border: none;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background-color 0.2s;
+}
+
+.product-card .btn-quick-add:hover {
+    background: #333333;
+}
+
+.product-card .btn-quick-view {
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #111111;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-card .btn-quick-view:hover {
+    background: #f8f9fa;
+}
+
+/* 3. PINCODE DELIVERY CHECKER */
+.epris-pincode-checker {
+    margin: 20px 0;
+    padding: 16px;
+    background: #fafafa;
+    border: 1px solid #eeeeee;
+    border-radius: 4px;
+}
+
+.epris-pincode-checker .pincode-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #111111;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.epris-pincode-checker .pincode-input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.epris-pincode-checker input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 2px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.epris-pincode-checker input:focus {
+    border-color: #111111;
+}
+
+.epris-pincode-checker button {
+    padding: 10px 20px;
+    background: #111111;
+    color: #ffffff;
+    border: none;
+    border-radius: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s;
+}
+
+.epris-pincode-checker button:hover {
+    background: #333333;
+}
+
+.epris-pincode-checker .pincode-status-message {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.epris-pincode-checker .pincode-status-message.success {
+    color: #16a34a;
+    font-weight: 500;
+}
+
+.epris-pincode-checker .pincode-status-message.error {
+    color: #dc2626;
+}
+
+/* 4. FLIPKART AVAILABLE OFFERS CARD (EPRIS MONOCHROME & GOLD BORDER) */
+.epris-offers-box {
+    margin: 20px 0;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-left: 3px solid #111111;
+    border-radius: 2px;
+}
+
+.epris-offers-box .offers-box-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #111111;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.epris-offers-box .offers-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.epris-offers-box .offers-list li {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #333333;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.epris-offers-box .offers-list li::before {
+    content: "🏷️";
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.epris-offers-box .offers-list li strong {
+    color: #111111;
+}
+
+.epris-offers-box .offers-list li code {
+    background: #f3f4f6;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.epris-offers-box .offers-list li a {
+    color: #111111;
+    font-weight: 600;
+    text-decoration: underline;
+    margin-left: 4px;
+}
+
+/* 5. PRODUCT SPECIFICATIONS TABLE */
+.epris-specs-card {
+    margin: 30px 0;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 4px;
+    padding: 24px;
+}
+
+.epris-specs-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    color: #111111;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.epris-specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.epris-specs-table tr {
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.epris-specs-table tr:last-child {
+    border-bottom: none;
+}
+
+.epris-specs-table td {
+    padding: 12px 14px;
+    vertical-align: top;
+}
+
+.epris-specs-table .spec-label {
+    width: 35%;
+    color: #777777;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.epris-specs-table .spec-value {
+    width: 65%;
+    color: #111111;
+    font-weight: 600;
+}
+
+/* 6. RATINGS & REVIEWS BREAKDOWN BARS */
+.epris-rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 20px 0;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #eeeeee;
+    flex-wrap: wrap;
+}
+
+.epris-rating-summary .big-score-box {
+    text-align: center;
+    min-width: 140px;
+}
+
+.epris-rating-summary .big-score-box .score {
+    font-size: 44px;
+    font-weight: 800;
+    color: #111111;
+    line-height: 1;
+}
+
+.epris-rating-summary .big-score-box .stars {
+    font-size: 18px;
+    color: #f59e0b;
+    margin: 6px 0;
+}
+
+.epris-rating-summary .big-score-box .count-sub {
+    font-size: 12px;
+    color: #777777;
+}
+
+.epris-rating-bars {
+    flex: 1;
+    min-width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.epris-rating-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #555555;
+}
+
+.epris-rating-bar-row .star-label {
+    width: 32px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.epris-rating-bar-row .bar-track {
+    flex: 1;
+    height: 6px;
+    background: #eeeeee;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.epris-rating-bar-row .bar-fill {
+    height: 100%;
+    background: #111111;
+    border-radius: 3px;
+}
+
+.epris-rating-bar-row .bar-pct {
+    width: 36px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+.verified-buyer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #16a34a;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.helpful-btn {
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 14px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: #555555;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.helpful-btn:hover {
+    background: #f8f9fa;
+    border-color: #111111;
+    color: #111111;
+}
+
+/* 7. PRICE DETAILS BREAKDOWN IN CART & CHECKOUT */
+.epris-price-details {
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.epris-price-details h3 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #777777;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.epris-price-details .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #333333;
+}
+
+.epris-price-details .summary-row.discount {
+    color: #16a34a;
+}
+
+.epris-price-details .summary-row.delivery-free {
+    color: #16a34a;
+}
+
+.epris-price-details .summary-row.total-amount {
+    font-size: 18px;
+    font-weight: 800;
+    color: #111111;
+    padding-top: 14px;
+    margin-top: 14px;
+    border-top: 1px dashed #dddddd;
+}
+
+.epris-price-details .savings-notice {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 3px;
+    color: #15803d;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* 8. CART ITEM ACTIONS: SAVE FOR LATER & QUANTITY STEPPER */
+.cart-item-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.cart-action-link {
+    background: none;
+    border: none;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #111111;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+}
+
+.cart-action-link:hover {
+    color: #555555;
+}
+
+.cart-action-link.danger {
+    color: #dc2626;
+}
+
+.cart-action-link.danger:hover {
+    color: #b91c1c;
+}
+
+/* Saved for Later Section */
+.saved-for-later-section {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 2px solid #eeeeee;
+}
+
+.saved-for-later-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #111111;
+    letter-spacing: 0.5px;
+}
+
+/* 9. VISUAL ORDER TRACKING TIMELINE */
+.order-tracking-timeline {
+    margin: 30px 0;
+    padding: 24px;
+    background: #fafafa;
+    border: 1px solid #eeeeee;
+    border-radius: 4px;
+}
+
+.order-tracking-timeline h3 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    color: #111111;
+}
+
+.timeline-steps {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.timeline-steps::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    right: 20px;
+    height: 3px;
+    background: #e5e7eb;
+    z-index: 1;
+}
+
+.timeline-step {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+}
+
+.timeline-step .step-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #d1d5db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #6b7280;
+    margin-bottom: 8px;
+    transition: all 0.3s;
+}
+
+.timeline-step.completed .step-circle {
+    background: #111111;
+    border-color: #111111;
+    color: #ffffff;
+}
+
+.timeline-step.active .step-circle {
+    background: #ffffff;
+    border-color: #111111;
+    color: #111111;
+    box-shadow: 0 0 0 4px rgba(17, 17, 17, 0.15);
+}
+
+.timeline-step .step-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+    letter-spacing: 0.3px;
+}
+
+.timeline-step .step-date {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-top: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .epris-deals-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 10px 4%;
+    }
+
+    .epris-rating-summary {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .timeline-steps {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .timeline-steps::before {
+        display: none;
+    }
+
+    .timeline-step {
+        flex-direction: row;
+        text-align: left;
+        gap: 12px;
+    }
+}
+
+/* ==========================================================================
+   EPRIS PHASE 2: SMART SEARCH, PRICE FILTER, RECENTLY VIEWED,
+   SIZE GUIDE MODAL, STOCK URGENCY, BUNDLE CARD & PROFILE TRACKING
+   ========================================================================== */
+
+/* Live Search Autocomplete Dropdown */
+.catalog-search-wrap {
+    position: relative;
+}
+
+.epris-search-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    z-index: 500;
+    max-height: 360px;
+    overflow-y: auto;
+    text-align: left;
+    display: none;
+}
+
+.epris-search-dropdown.open {
+    display: block;
+}
+
+.search-suggest-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f3f4f6;
+    cursor: pointer;
+    text-decoration: none;
+    color: #111111;
+    transition: background 0.15s;
+}
+
+.search-suggest-item:last-child {
+    border-bottom: none;
+}
+
+.search-suggest-item:hover {
+    background: #f9fafb;
+}
+
+.search-suggest-thumb {
+    width: 42px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 3px;
+    background: #f3f4f6;
+    flex-shrink: 0;
+}
+
+.search-suggest-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-suggest-name {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-suggest-cat {
+    font-size: 11px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.search-suggest-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111111;
+    white-space: nowrap;
+}
+
+/* Price Range Quick Filter Strip */
+.epris-price-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.epris-price-filter-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #555555;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 4px;
+}
+
+.price-chip {
+    padding: 6px 14px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #334155;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.price-chip:hover {
+    border-color: #111111;
+    color: #111111;
+}
+
+.price-chip.active {
+    background: #111111;
+    color: #ffffff;
+    border-color: #111111;
+}
+
+/* Recently Viewed Shelf */
+.epris-recently-viewed {
+    padding: 48px 6%;
+    background: #ffffff;
+    border-top: 1px solid #eeeeee;
+}
+
+.epris-recently-viewed .rv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+}
+
+.epris-recently-viewed h2 {
+    font-size: 22px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #111111;
+}
+
+.epris-recently-viewed .rv-clear-btn {
+    background: none;
+    border: none;
+    font-size: 12px;
+    color: #6b7280;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.epris-rv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+.epris-rv-card {
+    background: #fafafa;
+    border: 1px solid #eeeeee;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: left;
+}
+
+.epris-rv-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.epris-rv-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.epris-rv-card .rv-body {
+    padding: 12px;
+}
+
+.epris-rv-card .rv-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111111;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.epris-rv-card .rv-price {
+    font-size: 13px;
+    font-weight: 800;
+    color: #111111;
+    margin-top: 4px;
+}
+
+/* Stock Urgency Banner on Product Detail */
+.epris-stock-urgency {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-top: 4px;
+}
+
+.epris-stock-urgency.low {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.epris-stock-urgency.healthy {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.epris-stock-urgency.out {
+    background: #f3f4f6;
+    color: #4b5563;
+    border: 1px solid #d1d5db;
+}
+
+/* Size Guide Link & Modal */
+.size-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.size-guide-trigger {
+    background: none;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: #111111;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+}
+
+.size-guide-dialog {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 0;
+    width: min(640px, 94vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #111111;
+    margin: auto;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.size-guide-dialog::backdrop {
+    background: rgba(17, 17, 17, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.size-guide-inner {
+    padding: 28px;
+}
+
+.size-guide-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #eeeeee;
+    margin-bottom: 18px;
+}
+
+.size-guide-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.size-guide-tab {
+    padding: 8px 16px;
+    border: 1px solid #dddddd;
+    background: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.size-guide-tab.active {
+    background: #111111;
+    color: #ffffff;
+    border-color: #111111;
+}
+
+.size-chart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.size-chart-table th {
+    background: #111111;
+    color: #ffffff;
+    padding: 10px;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.size-chart-table td {
+    padding: 10px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.fit-finder-box {
+    background: #fafafa;
+    border: 1px solid #eeeeee;
+    padding: 18px;
+    border-radius: 4px;
+}
+
+.fit-finder-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.fit-finder-grid label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #555555;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fit-finder-grid input,
+.fit-finder-grid select {
+    padding: 8px;
+    border: 1px solid #cccccc;
+    border-radius: 2px;
+    font-size: 13px;
+}
+
+.fit-result-banner {
+    margin-top: 12px;
+    padding: 12px;
+    background: #ffffff;
+    border-left: 3px solid #111111;
+    font-size: 13px;
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Frequently Bought Together Bundle Card */
+.epris-bundle-section {
+    padding: 36px 6%;
+    background: #fafafa;
+    border-top: 1px solid #eeeeee;
+}
+
+.epris-bundle-card {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 24px;
+}
+
+.epris-bundle-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.epris-bundle-head h3 {
+    font-size: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.epris-bundle-badge {
+    background: #111111;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 2px;
+}
+
+.epris-bundle-layout {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.epris-bundle-items {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.bundle-item-mini {
+    width: 150px;
+    border: 1px solid #eeeeee;
+    border-radius: 4px;
+    padding: 10px;
+    background: #ffffff;
+    text-align: left;
+    position: relative;
+}
+
+.bundle-item-mini img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 2px;
+    margin-bottom: 8px;
+}
+
+.bundle-item-mini .b-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #111111;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bundle-item-mini .b-price {
+    font-size: 12px;
+    font-weight: 800;
+    color: #111111;
+    margin-top: 3px;
+}
+
+.bundle-plus {
+    font-size: 20px;
+    font-weight: 700;
+    color: #9ca3af;
+}
+
+.epris-bundle-summary {
+    min-width: 240px;
+    padding: 18px;
+    background: #fafafa;
+    border: 1px solid #eeeeee;
+    border-radius: 4px;
+}
+
+.epris-bundle-summary .b-total-row {
+    font-size: 20px;
+    font-weight: 800;
+    color: #111111;
+    margin: 6px 0;
+}
+
+.epris-bundle-summary .b-save-text {
+    font-size: 12px;
+    color: #16a34a;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+/* Profile Order Actions (Cancel / Exchange) */
+.order-status.cancelled,
+.order-status.return-requested,
+.order-status.exchange-requested {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.order-status.exchange-requested,
+.order-status.return-requested {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.order-action-btn {
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #111111;
+    transition: all 0.2s;
+}
+
+.order-action-btn:hover {
+    background: #111111;
+    color: #ffffff;
+    border-color: #111111;
+}
+
+.order-action-btn.danger {
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.order-action-btn.danger:hover {
+    background: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+}
+
+@media (max-width: 768px) {
+    .fit-finder-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .epris-bundle-summary {
+        width: 100%;
+    }
+}

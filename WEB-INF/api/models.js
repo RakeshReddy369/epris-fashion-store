@@ -85,6 +85,14 @@ const orderSchema = new mongoose.Schema({
     couponCode: { type: String, default: '' },
     total: { type: Number, required: true, min: 0 },
     status: { type: String, default: 'Pending' },
+    cancelReason: { type: String, default: '' },
+    returnRequest: {
+        type: { type: String, default: '' },
+        reason: { type: String, default: '' },
+        newSize: { type: String, default: '' },
+        status: { type: String, default: '' },
+        requestedAt: { type: Date }
+    },
     createdAt: { type: Date, default: Date.now }
 });
 

@@ -4,35 +4,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>EPRIS | Fashion Store</title>
-
-    <link rel="stylesheet" href="style.css">
-    <script src="interactive-features.js" defer></script>
+    <title>EPRIS | Luxury Fashion Store</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <script src="api-client.js?v=3"></script>
+    <script src="interactive-features.js?v=3" defer></script>
 </head>
 
 <body>
+
+    <!-- Top Announcement & Flash Deals Ticker (Flipkart Deal of the Day in EPRIS Style) -->
+    <div class="epris-deals-strip" id="dealsTicker">
+        <div class="deal-left">
+            <span class="deal-badge">⚡ FLASH DEALS</span>
+            <span class="deal-title">Deal of the Day — Ends in:</span>
+            <div class="deal-timer" id="dealCountdown">
+                <span class="timer-box" id="dealHours">14</span> :
+                <span class="timer-box" id="dealMins">32</span> :
+                <span class="timer-box" id="dealSecs">48</span>
+            </div>
+        </div>
+        <div class="deal-links">
+            <a href="#catalog" onclick="filterByDiscount()">🔥 Flat 35%+ Off</a>
+            <a href="#catalog" onclick="filterUnder1000()">✨ Essentials Under ₹1,000</a>
+            <a href="#catalog" onclick="filterCategory('new')">✨ New Season 2026</a>
+        </div>
+    </div>
 
     <!-- Navigation Bar -->
     <header>
         <nav class="navbar">
 
             <div class="logo">
-                EPRIS
+                <a href="index.html" style="text-decoration:none; color:inherit;">EPRIS</a>
             </div>
 
             <ul class="nav-links">
-                <li><a href="#">Home</a></li>
-                <li><a href="#men">Men</a></li>
-                <li><a href="#women">Women</a></li>
-                <li><a href="#new">New Arrivals</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#catalog" onclick="filterCategory('Men')">Men</a></li>
+                <li><a href="#catalog" onclick="filterCategory('Women')">Women</a></li>
+                <li><a href="#catalog" onclick="filterCategory('Shoes')">Shoes</a></li>
+                <li><a href="#catalog" onclick="filterCategory('new')">New Arrivals</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
             <div class="nav-icons">
                 <button onclick="focusCatalogSearch()" title="Search catalog">🔍</button>
-                <button onclick="showCart()">🛒</button>
-                <button onclick="login()">👤</button>
+                <button onclick="window.location.href='wishlist.html'" title="Wishlist">❤️</button>
+                <button onclick="showCart()" title="Shopping Cart" style="position:relative;">
+                    🛒
+                    <span id="navCartCount" style="position:absolute; top:-6px; right:-8px; background:#111; color:#fff; font-size:10px; font-weight:800; border-radius:50%; width:18px; height:18px; display:none; align-items:center; justify-content:center;">0</span>
+                </button>
+                <button onclick="login()" title="Account / Profile">👤</button>
             </div>
 
         </nav>
@@ -83,19 +105,19 @@
             <div class="category-card">
                 <div class="category-image men-image"></div>
                 <h3>MEN</h3>
-                <button>SHOP NOW</button>
+                <button onclick="shopMen()">SHOP NOW</button>
             </div>
 
             <div class="category-card">
                 <div class="category-image women-image"></div>
                 <h3>WOMEN</h3>
-                <button>SHOP NOW</button>
+                <button onclick="shopWomen()">SHOP NOW</button>
             </div>
 
             <div class="category-card">
                 <div class="category-image shoes-image"></div>
                 <h3>SHOES</h3>
-                <button>SHOP NOW</button>
+                <button onclick="shopShoes()">SHOP NOW</button>
             </div>
 
         </div>
@@ -103,7 +125,7 @@
     </section>
 
 
-    <!-- Storefront Catalog Section with Live Search & Filters -->
+    <!-- Storefront Catalog Section with Live Search, Sorting & Filters -->
     <section class="products" id="catalog">
         <div class="catalog-header">
             <p class="section-kicker">CURATED COLLECTION 2026</p>
@@ -113,8 +135,9 @@
             <div class="catalog-controls">
                 <div class="catalog-search-wrap">
                     <span class="search-icon">🔍</span>
-                    <input type="text" id="catalogSearchInput" placeholder="Search jackets, t-shirts, sneakers..." oninput="handleSearchInput(event)">
+                    <input type="text" id="catalogSearchInput" placeholder="Search jackets, shirts, sneakers, dresses..." autocomplete="off" oninput="handleSearchInput(event)" onfocus="handleSearchFocus()">
                     <button type="button" id="clearSearchBtn" class="clear-btn" onclick="clearCatalogSearch()" style="display:none;" title="Clear search">&times;</button>
+                    <div id="searchSuggestionsDropdown" class="epris-search-dropdown" role="listbox" aria-label="Search suggestions"></div>
                 </div>
 
                 <div class="catalog-sort-wrap">
@@ -124,18 +147,29 @@
                         <option value="price-asc">Price: Low to High</option>
                         <option value="price-desc">Price: High to Low</option>
                         <option value="rating">Highest Rated ★</option>
+                        <option value="discount">Biggest Discount %</option>
                         <option value="newest">Newest Arrivals</option>
                     </select>
                 </div>
             </div>
 
-            <!-- Category Filter Tabs -->
+            <!-- Category Filter Tabs (Flipkart-style quick filter chips in EPRIS monochrome) -->
             <div class="catalog-category-tabs">
                 <button class="cat-pill active" data-category="all" onclick="filterCategory('all')">All Products</button>
                 <button class="cat-pill" data-category="Men" onclick="filterCategory('Men')">Men</button>
                 <button class="cat-pill" data-category="Women" onclick="filterCategory('Women')">Women</button>
                 <button class="cat-pill" data-category="Shoes" onclick="filterCategory('Shoes')">Shoes & Footwear</button>
                 <button class="cat-pill" data-category="new" onclick="filterCategory('new')">✨ New Arrivals</button>
+                <button class="cat-pill" data-category="deals" onclick="filterByDiscount()">🏷️ Top Deals (30%+ Off)</button>
+            </div>
+
+            <!-- Price Range Quick Filter Chips -->
+            <div class="epris-price-filter-row" id="priceFilterRow">
+                <span class="epris-price-filter-label">Price:</span>
+                <button type="button" class="price-chip active" data-price="all" onclick="filterPriceRange('all')">All Prices</button>
+                <button type="button" class="price-chip" data-price="under1000" onclick="filterPriceRange('under1000')">Under ₹1,000</button>
+                <button type="button" class="price-chip" data-price="1000-2000" onclick="filterPriceRange('1000-2000')">₹1,000 – ₹2,000</button>
+                <button type="button" class="price-chip" data-price="2000plus" onclick="filterPriceRange('2000plus')">₹2,000+</button>
             </div>
 
             <div class="catalog-results-info">
@@ -158,6 +192,15 @@
         </div>
     </section>
 
+
+    <!-- Recently Viewed Strip (Populated when user views products) -->
+    <section class="epris-recently-viewed" id="recentlyViewedSection" style="display:none;">
+        <div class="rv-header">
+            <h2>Recently Viewed</h2>
+            <button type="button" class="rv-clear-btn" onclick="clearRecentlyViewed()">Clear History</button>
+        </div>
+        <div class="epris-rv-grid" id="recentlyViewedGrid"></div>
+    </section>
 
     <!-- Offer Section -->
     <section class="offer">
@@ -189,22 +232,23 @@
             <div>
                 <h2>EPRIS</h2>
                 <p>
-                    Fashion that defines you.
+                    Fashion that defines you. Simple, modern, and confident luxury essentials.
                 </p>
             </div>
 
             <div>
                 <h3>QUICK LINKS</h3>
-                <p>Home</p>
-                <p>Men</p>
-                <p>Women</p>
-                <p>New Arrivals</p>
+                <p><a href="index.html" style="color:#aaa; text-decoration:none;">Home</a></p>
+                <p><a href="#catalog" onclick="filterCategory('Men')" style="color:#aaa; text-decoration:none;">Men</a></p>
+                <p><a href="#catalog" onclick="filterCategory('Women')" style="color:#aaa; text-decoration:none;">Women</a></p>
+                <p><a href="#catalog" onclick="filterCategory('new')" style="color:#aaa; text-decoration:none;">New Arrivals</a></p>
             </div>
 
             <div>
                 <h3>CONTACT</h3>
                 <p>Email: support@epris.com</p>
                 <p>Phone: +91 7981512162</p>
+                <p>Corporate: EPRIS Retail Private Limited</p>
             </div>
 
         </div>
@@ -216,8 +260,7 @@
     </footer>
 
 
-    <script src="api-client.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 
 </body>
 

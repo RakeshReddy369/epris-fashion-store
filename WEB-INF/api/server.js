@@ -39,7 +39,17 @@ app.use(cors({ origin: corsOrigin }));
 app.use(express.json({ limit: "15mb" }));
 app.use(express.urlencoded({ extended: true, limit: "15mb" }));
 const frontendDir = path.join(__dirname, '..');
-app.use(express.static(frontendDir));
+app.use(express.static(frontendDir, {
+    etag: false,
+    lastModified: false,
+    setHeaders: (res, filePath) => {
+        if (/\.(html|js|css)$/i.test(filePath)) {
+            res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+            res.setHeader('Pragma', 'no-cache');
+            res.setHeader('Expires', '0');
+        }
+    }
+}));
 app.use('/assets', express.static(path.join(__dirname, '../assets')));
 
 app.get('/', (req, res) => {
@@ -322,7 +332,7 @@ app.post('/api/auth/facebook', async (req, res) => {
                 createdAt: new Date().toISOString()
             };
             database.users.push(user);
-            sendWelcomeEmail(user).catch(() => {});
+            sendWelcomeEmail(user).catch(() => { });
         }
         writeDatabase(database);
     }
@@ -358,7 +368,7 @@ app.post('/api/auth/register', async (req, res) => {
     writeDatabase(database);
 
     // Send welcome email (non-blocking)
-    sendWelcomeEmail(user).catch(() => {});
+    sendWelcomeEmail(user).catch(() => { });
 
     res.status(201).json({ user: publicUser(user), token: createToken(user) });
 });
@@ -968,7 +978,7 @@ app.post('/api/orders', authenticate, (req, res) => {
 
     // Send order confirmation email (non-blocking)
     const buyer = database.users.find(u => u.id === req.userId);
-    if (buyer) sendOrderConfirmation(buyer, order).catch(() => {});
+    if (buyer) sendOrderConfirmation(buyer, order).catch(() => { });
 
     res.status(201).json({ order });
 });
@@ -985,6 +995,50 @@ app.get('/api/orders/:id', authenticate, (req, res) => {
     const isAdmin = currentUser && currentUser.role === 'admin';
     const order = database.orders.find(candidate => candidate.id === req.params.id && (isAdmin || candidate.userId === req.userId));
     if (!order) return res.status(404).json({ message: 'Order not found' });
+    res.json({ order });
+});
+
+app.post('/api/orders/:id/cancel', authenticate, (req, res) => {
+    const database = readDatabase();
+    const order = database.orders.find(o => o.id === req.params.id && o.userId === req.userId);
+    if (!order) return res.status(404).json({ message: 'Order not found' });
+    const cancellable = ['Pending', 'Confirmed', 'Processing', 'Payment Verification Pending'];
+    if (!cancellable.includes(order.status)) {
+        return res.status(400).json({ message: `Order cannot be cancelled once ${order.status}` });
+    }
+    order.status = 'Cancelled';
+    order.cancelReason = String(req.body?.reason || 'Cancelled by customer').trim();
+    writeDatabase(database);
+    const customer = database.users.find(u => u.id === req.userId);
+    if (customer) sendOrderStatusUpdate(customer, order).catch(() => { });
+    res.json({ order });
+});
+
+app.post('/api/orders/:id/return-exchange', authenticate, (req, res) => {
+    const { type = 'exchange', reason = '', newSize = '' } = req.body || {};
+    if (!['exchange', 'return'].includes(type)) {
+        return res.status(400).json({ message: 'Request type must be exchange or return' });
+    }
+    if (!String(reason).trim()) {
+        return res.status(400).json({ message: 'Please provide a reason for your request' });
+    }
+    const database = readDatabase();
+    const order = database.orders.find(o => o.id === req.params.id && o.userId === req.userId);
+    if (!order) return res.status(404).json({ message: 'Order not found' });
+    if (order.status !== 'Delivered') {
+        return res.status(400).json({ message: 'Return or exchange can only be requested after delivery' });
+    }
+    order.status = type === 'exchange' ? 'Exchange Requested' : 'Return Requested';
+    order.returnRequest = {
+        type,
+        reason: String(reason).trim(),
+        newSize: String(newSize || '').trim(),
+        status: 'Requested',
+        requestedAt: new Date().toISOString()
+    };
+    writeDatabase(database);
+    const customer = database.users.find(u => u.id === req.userId);
+    if (customer) sendOrderStatusUpdate(customer, order).catch(() => { });
     res.json({ order });
 });
 
@@ -1122,7 +1176,7 @@ app.get('/api/admin/orders', authenticate, requireAdmin, (req, res) => {
 
 app.patch('/api/admin/orders/:id/status', authenticate, requireAdmin, (req, res) => {
     const { status } = req.body;
-    const validStatuses = ['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled', 'Refunded', 'Payment Failed', 'Payment Verification Pending'];
+    const validStatuses = ['Pending', 'Confirmed', 'Processing', 'Shipped', 'Delivered', 'Cancelled', 'Refunded', 'Payment Failed', 'Payment Verification Pending', 'Exchange Requested', 'Return Requested'];
     if (!status || !validStatuses.includes(status)) {
         return res.status(400).json({ message: `Status must be one of: ${validStatuses.join(', ')}` });
     }
@@ -1138,7 +1192,7 @@ app.patch('/api/admin/orders/:id/status', authenticate, requireAdmin, (req, res)
 
     // Send status update email (non-blocking)
     const customer = database.users.find(u => u.id === order.userId);
-    if (customer) sendOrderStatusUpdate(customer, order).catch(() => {});
+    if (customer) sendOrderStatusUpdate(customer, order).catch(() => { });
 
     res.json({ order });
 });
@@ -1230,7 +1284,7 @@ app.post('/api/payment/verify', authenticate, async (req, res) => {
 
             // Send confirmation email
             const user = database.users.find(u => u.id === req.userId);
-            if (user) sendOrderConfirmation(user, order).catch(() => {});
+            if (user) sendOrderConfirmation(user, order).catch(() => { });
         }
     }
 
@@ -1267,7 +1321,7 @@ app.post('/api/payment/upi/confirm', authenticate, (req, res) => {
     writeDatabase(database);
 
     const buyer = database.users.find(u => u.id === req.userId);
-    if (buyer) sendOrderConfirmation(buyer, order).catch(() => {});
+    if (buyer) sendOrderConfirmation(buyer, order).catch(() => { });
 
     res.json({ success: true, order });
 });
