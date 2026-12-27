@@ -56,9 +56,12 @@
                 <p class="product-overline"><span></span> A considered essential</p>
                 <h1 id="productName">Loading product...</h1>
                 
-                <div class="product-rating">
-                    <span class="stars" id="headerProductStars">★★★★★</span>
-                    <span class="rating-text">Loading rating...</span>
+                <div class="product-rating" style="justify-content:space-between; flex-wrap:wrap;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="stars" id="headerProductStars">★★★★★</span>
+                        <span class="rating-text">Loading rating...</span>
+                    </div>
+                    <button type="button" class="share-product-btn" onclick="shareCurrentProduct()" title="Share this product">📤 Share</button>
                 </div>
 
                 <div class="product-price">
@@ -134,6 +137,16 @@
                         <input type="number" id="quantity" value="1" min="1" max="10">
                         <button onclick="increaseQuantity()">+</button>
                     </div>
+                </div>
+
+                <!-- Out-of-Stock Notify Me Alert Box -->
+                <div id="notifyStockBox" class="epris-notify-box">
+                    <h4>🔔 Currently Out of Stock — Get Notified When Restocked</h4>
+                    <div class="epris-notify-row">
+                        <input type="email" id="notifyEmailInput" placeholder="Enter your email address">
+                        <button type="button" onclick="submitNotifyMe()">Notify Me</button>
+                    </div>
+                    <p id="notifyStatusMsg" style="font-size:12px; margin-top:6px;"></p>
                 </div>
 
                 <!-- Add to Cart & Wishlist -->
@@ -311,27 +324,35 @@
             </div>
 
             <div class="reviews-list">
-                <h3>All Reviews</h3>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+                    <h3 style="margin:0;">All Reviews</h3>
+                    <div class="review-filter-pills" style="margin-bottom:0;">
+                        <button type="button" class="review-filter-pill active" onclick="filterProductReviews('all', this)">All</button>
+                        <button type="button" class="review-filter-pill" onclick="filterProductReviews('5', this)">5 ★</button>
+                        <button type="button" class="review-filter-pill" onclick="filterProductReviews('4', this)">4 ★</button>
+                        <button type="button" class="review-filter-pill" onclick="filterProductReviews('low', this)">3 ★ &amp; Below</button>
+                        <button type="button" class="review-filter-pill" onclick="filterProductReviews('verified', this)">✓ Verified</button>
+                    </div>
+                </div>
                 <div id="reviewsList">
-                    <div class="review-item">
-                        <div class="review-header">
-                            <p class="reviewer-name">Raj Kumar</p>
-                            <p class="review-date">2 days ago</p>
-                        </div>
-                        <p class="review-rating">⭐⭐⭐⭐⭐</p>
-                        <p class="review-title">Amazing quality and fit!</p>
-                        <p class="review-text">This t-shirt is incredibly comfortable and the quality is excellent. The fit is perfect and it washes well. Highly recommend!</p>
-                    </div>
+                    <p style="color:#666;font-style:italic;padding:16px 0;">Loading reviews...</p>
+                </div>
+            </div>
 
-                    <div class="review-item">
-                        <div class="review-header">
-                            <p class="reviewer-name">Priya Singh</p>
-                            <p class="review-date">1 week ago</p>
-                        </div>
-                        <p class="review-rating">⭐⭐⭐⭐</p>
-                        <p class="review-title">Great value for money</p>
-                        <p class="review-text">Good quality material and the price is very reasonable. Fits well and comfortable to wear all day. Worth buying!</p>
+            <!-- Customer Questions & Answers (Q&A) -->
+            <div class="epris-qna-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                    <div>
+                        <h3 style="margin:0; font-size:20px;">Questions &amp; Answers</h3>
+                        <p style="margin:4px 0 0; font-size:13px; color:#6b7280;">Ask about fabric, sizing, wash care, or delivery</p>
                     </div>
+                </div>
+                <form id="qnaForm" onsubmit="submitProductQuestion(event)" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+                    <input type="text" id="qnaInput" placeholder="Have a question? e.g. Is the fabric breathable for summer?" required style="flex:1; min-width:220px; padding:11px 14px; border:1px solid #d1d5db; border-radius:4px; font-size:13px;">
+                    <button type="submit" class="profile-btn" style="padding:11px 22px; font-size:13px;">Ask Question</button>
+                </form>
+                <div id="qnaList">
+                    <p style="color:#6b7280; font-size:13px;">Loading questions...</p>
                 </div>
             </div>
         </div>
@@ -728,10 +749,14 @@
 
             const availEl = document.getElementById('productAvailability');
             const urgencyEl = document.getElementById('stockUrgencyBadge');
+            const notifyBox = document.getElementById('notifyStockBox');
             const qty = Number(product.inventory ?? 10);
             if (availEl) {
                 availEl.textContent = qty > 0 ? `${qty} in stock (Ready to dispatch)` : 'Currently out of stock';
                 availEl.style.color = qty > 0 ? '#16a34a' : '#dc2626';
+            }
+            if (notifyBox) {
+                notifyBox.style.display = qty <= 0 ? 'block' : 'none';
             }
             if (urgencyEl) {
                 urgencyEl.style.display = 'inline-flex';
@@ -1547,11 +1572,148 @@
             });
         }
 
-        // Initial catalog & reviews load
+        // Initial catalog, reviews & Q&A load
         (async function initProductPage() {
             await loadProductDetails();
             await loadProductReviews();
+            await loadProductQuestions();
         })();
+
+        let allLoadedReviews = [];
+        let activeReviewFilter = 'all';
+
+        function renderFilteredReviews() {
+            const listEl = document.getElementById('reviewsList');
+            if (!listEl) return;
+
+            let filtered = [...allLoadedReviews];
+            if (activeReviewFilter === '5') filtered = filtered.filter(r => Math.round(Number(r.rating)) === 5);
+            else if (activeReviewFilter === '4') filtered = filtered.filter(r => Math.round(Number(r.rating)) === 4);
+            else if (activeReviewFilter === 'low') filtered = filtered.filter(r => Math.round(Number(r.rating)) <= 3);
+            else if (activeReviewFilter === 'verified') filtered = filtered.filter(r => r.verifiedPurchase);
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = '<p style="color:#666;font-style:italic;padding:16px 0;">No reviews match this filter yet.</p>';
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(r => `
+                <div class="review-item" style="border-bottom:1px solid #eef0f2;padding:16px 0;">
+                    <div class="review-header" style="display:flex;justify-content:space-between;align-items:center;">
+                        <p class="reviewer-name" style="font-weight:700;margin:0;">${escapeHTML(r.userName || 'Customer')} ${r.verifiedPurchase ? '<span class="verified-buyer-badge" style="margin-left:6px;">✓ Verified Buyer</span>' : ''}</p>
+                        <small class="review-date" style="color:#888;">${new Date(r.createdAt || Date.now()).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })}</small>
+                    </div>
+                    <p class="review-rating" style="margin:4px 0 6px 0;">${'⭐'.repeat(Number(r.rating || 5))}</p>
+                    ${r.title ? `<p class="review-title" style="font-weight:600;margin:0 0 4px 0;">${escapeHTML(r.title)}</p>` : ''}
+                    <p class="review-text" style="color:#444;line-height:1.6;margin:0 0 10px 0;">${escapeHTML(r.comment || '')}</p>
+                    <button type="button" class="helpful-btn" onclick="markReviewHelpful('${escapeHTML(r.id)}', this)">👍 Helpful (${Number(r.helpfulCount || 0)})</button>
+                </div>
+            `).join('');
+        }
+
+        function filterProductReviews(mode, btn) {
+            activeReviewFilter = mode;
+            document.querySelectorAll('.review-filter-pill').forEach(p => p.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderFilteredReviews();
+        }
+
+        async function markReviewHelpful(reviewId, btn) {
+            const productId = getProductIdFromURL();
+            try {
+                const res = await apiRequest(`/products/${productId}/reviews/${encodeURIComponent(reviewId)}/helpful`, { method: 'POST' });
+                const newCount = res?.review?.helpfulCount;
+                if (btn && newCount !== undefined) {
+                    btn.textContent = `👍 Helpful (${newCount})`;
+                    btn.disabled = true;
+                    btn.style.borderColor = '#111';
+                }
+            } catch (e) {
+                console.warn('Helpful vote error:', e.message);
+            }
+        }
+
+        async function loadProductQuestions() {
+            const productId = getProductIdFromURL();
+            const listEl = document.getElementById('qnaList');
+            if (!listEl) return;
+            try {
+                const data = await apiRequest(`/products/${productId}/questions`);
+                const qs = Array.isArray(data?.questions) ? data.questions : [];
+                if (qs.length === 0) {
+                    listEl.innerHTML = '<p style="color:#6b7280; font-size:13px; font-style:italic;">No questions asked yet. Be the first to ask about this product!</p>';
+                    return;
+                }
+                listEl.innerHTML = qs.map(q => `
+                    <div class="epris-qna-item">
+                        <div class="epris-qna-q">Q: ${escapeHTML(q.question)}</div>
+                        ${q.answer
+                            ? `<div class="epris-qna-a"><strong>A:</strong> ${escapeHTML(q.answer)} <span style="font-size:11px; color:#6b7280;">— ${escapeHTML(q.answeredBy || 'EPRIS Specialist')}</span></div>`
+                            : `<div class="epris-qna-meta">Asked by ${escapeHTML(q.userName || 'Shopper')} · Awaiting specialist reply</div>`}
+                    </div>
+                `).join('');
+            } catch (err) {
+                listEl.innerHTML = '<p style="color:#6b7280; font-size:13px;">Could not load questions right now.</p>';
+            }
+        }
+
+        async function submitProductQuestion(event) {
+            event.preventDefault();
+            const input = document.getElementById('qnaInput');
+            const question = input ? input.value.trim() : '';
+            if (question.length < 4) return;
+            const productId = getProductIdFromURL();
+            const userName = localStorage.getItem('userName') || 'Shopper';
+            try {
+                await apiRequest(`/products/${productId}/questions`, {
+                    method: 'POST',
+                    body: JSON.stringify({ question, userName })
+                });
+                if (input) input.value = '';
+                if (typeof showToast === 'function') showToast('Question submitted!', 'success');
+                await loadProductQuestions();
+            } catch (err) {
+                alert(err.message || 'Could not submit question');
+            }
+        }
+
+        async function shareCurrentProduct() {
+            const url = window.location.href;
+            const title = currentProductData ? currentProductData.name : 'EPRIS Fashion Essential';
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: `${title} | EPRIS`, url });
+                    return;
+                } catch (e) {}
+            }
+            try {
+                await navigator.clipboard.writeText(url);
+                if (typeof showToast === 'function') showToast('Product link copied to clipboard!', 'success');
+                else alert('Link copied: ' + url);
+            } catch (e) {
+                prompt('Copy product link:', url);
+            }
+        }
+
+        async function submitNotifyMe() {
+            const input = document.getElementById('notifyEmailInput');
+            const msg = document.getElementById('notifyStatusMsg');
+            const email = (input?.value || localStorage.getItem('userEmail') || '').trim();
+            if (!email || !email.includes('@')) {
+                if (msg) { msg.style.color = '#dc2626'; msg.textContent = 'Please enter a valid email address.'; }
+                return;
+            }
+            try {
+                const res = await apiRequest(`/products/${getProductIdFromURL()}/notify`, {
+                    method: 'POST',
+                    body: JSON.stringify({ email })
+                });
+                if (msg) { msg.style.color = '#16a34a'; msg.textContent = '✓ ' + (res.message || 'Alert registered!'); }
+                if (input) input.value = '';
+            } catch (err) {
+                if (msg) { msg.style.color = '#dc2626'; msg.textContent = err.message; }
+            }
+        }
 
         async function loadProductReviews() {
             const productId = getProductIdFromURL();
@@ -1604,25 +1766,8 @@
                     }).join('');
                 }
 
-                const listEl = document.getElementById('reviewsList');
-                if (!listEl) return;
-
-                if (!data.reviews || data.reviews.length === 0) {
-                    listEl.innerHTML = '<p style="color:#666;font-style:italic;padding:16px 0;">No reviews yet. Be the first to share your thoughts!</p>';
-                    return;
-                }
-
-                listEl.innerHTML = data.reviews.map(r => `
-                    <div class="review-item" style="border-bottom:1px solid #eef0f2;padding:16px 0;">
-                        <div class="review-header" style="display:flex;justify-content:space-between;align-items:center;">
-                            <p class="reviewer-name" style="font-weight:700;margin:0;">${escapeHTML(r.userName || 'Customer')} ${r.verifiedPurchase ? '<span style="color:#16a34a;font-size:11px;font-weight:600;margin-left:6px;">✓ Verified Buyer</span>' : ''}</p>
-                            <small class="review-date" style="color:#888;">${new Date(r.createdAt || Date.now()).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })}</small>
-                        </div>
-                        <p class="review-rating" style="margin:4px 0 6px 0;">${'⭐'.repeat(Number(r.rating || 5))}</p>
-                        ${r.title ? `<p class="review-title" style="font-weight:600;margin:0 0 4px 0;">${escapeHTML(r.title)}</p>` : ''}
-                        <p class="review-text" style="color:#444;line-height:1.6;margin:0;">${escapeHTML(r.comment || '')}</p>
-                    </div>
-                `).join('');
+                allLoadedReviews = reviewsListArr;
+                renderFilteredReviews();
 
                 // Pre-fill user name if logged in
                 const userName = localStorage.getItem('userName');

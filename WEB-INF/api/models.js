@@ -20,6 +20,7 @@ const userSchema = new mongoose.Schema({
     googleId: { type: String, unique: true, sparse: true },
     facebookId: { type: String, unique: true, sparse: true },
     role: { type: String, enum: ['customer', 'admin'], default: 'customer', index: true },
+    rewardPoints: { type: Number, default: 0, min: 0 },
     addresses: { type: [addressSchema], default: [] },
     createdAt: { type: Date, default: Date.now }
 });
@@ -83,6 +84,8 @@ const orderSchema = new mongoose.Schema({
     shipping: { type: Number, required: true, min: 0 },
     discount: { type: Number, default: 0 },
     couponCode: { type: String, default: '' },
+    pointsRedeemed: { type: Number, default: 0 },
+    pointsEarned: { type: Number, default: 0 },
     total: { type: Number, required: true, min: 0 },
     status: { type: String, default: 'Pending' },
     cancelReason: { type: String, default: '' },
@@ -106,6 +109,24 @@ const reviewSchema = new mongoose.Schema({
     title: { type: String, required: true, trim: true },
     comment: { type: String, required: true, trim: true },
     verifiedPurchase: { type: Boolean, default: false },
+    helpfulCount: { type: Number, default: 0 },
+    createdAt: { type: Date, default: Date.now }
+});
+
+const questionSchema = new mongoose.Schema({
+    id: { type: String, required: true, unique: true, index: true },
+    productId: { type: Number, required: true, index: true },
+    userName: { type: String, required: true, trim: true },
+    question: { type: String, required: true, trim: true },
+    answer: { type: String, default: '', trim: true },
+    answeredBy: { type: String, default: '' },
+    createdAt: { type: Date, default: Date.now }
+});
+
+const stockAlertSchema = new mongoose.Schema({
+    id: { type: String, required: true, unique: true, index: true },
+    productId: { type: Number, required: true, index: true },
+    email: { type: String, required: true, lowercase: true, trim: true },
     createdAt: { type: Date, default: Date.now }
 });
 
@@ -128,5 +149,7 @@ module.exports = {
     Cart: mongoose.model('Cart', cartSchema),
     Wishlist: mongoose.model('Wishlist', wishlistSchema),
     Order: mongoose.model('Order', orderSchema),
-    Review: mongoose.model('Review', reviewSchema)
+    Review: mongoose.model('Review', reviewSchema),
+    Question: mongoose.model('Question', questionSchema),
+    StockAlert: mongoose.model('StockAlert', stockAlertSchema)
 };

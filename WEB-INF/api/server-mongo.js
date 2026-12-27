@@ -10,7 +10,7 @@ const mongoose = require('mongoose');
 const { OAuth2Client } = require('google-auth-library');
 const Razorpay = require('razorpay');
 const seedProducts = require('./products');
-const { User, Product, Cart, Wishlist, Order, Review, Coupon } = require('./models');
+const { User, Product, Cart, Wishlist, Order, Review, Coupon, Question, StockAlert } = require('./models');
 const { sendOrderConfirmation, sendOrderStatusUpdate, sendWelcomeEmail } = require('./email');
 const { createRazorpayOrder, verifyRazorpaySignature, keyId: razorpayKeyId } = require('./payment');
 
@@ -114,6 +114,7 @@ function publicUser(user) {
         email: user.email,
         phone: user.phone || '',
         role: user.role,
+        rewardPoints: user.rewardPoints || 0,
         addresses: user.addresses || [],
         googleLinked: !!user.googleId,
         facebookLinked: !!user.facebookId
@@ -797,7 +798,7 @@ app.post('/api/payments/razorpay/verify', authenticate, async (req, res, next) =
             type: 'razorpay', status: 'paid', providerOrderId: razorpay_order_id,
             providerPaymentId: razorpay_payment_id, providerSignature: razorpay_signature
         });
-        res.status(201).json({ order });
+        res.status(201).json({ order, userRewardPoints: req.user.rewardPoints });
     } catch (error) {
         next(error);
     }
@@ -911,7 +912,7 @@ app.delete('/api/admin/coupons/:code', authenticate, requireAdmin, async (req, r
 
 app.post('/api/orders', authenticate, async (req, res, next) => {
     try {
-        const { address, delivery = { type: 'standard', cost: 100 }, payment = { type: 'cod' }, couponCode = '', items: customItems } = req.body;
+        const { address, delivery = { type: 'standard', cost: 100 }, payment = { type: 'cod' }, couponCode = '', redeemPoints = 0, items: customItems } = req.body;
         const cart = await getOrCreateCart(req.user.id);
         const orderItems = (Array.isArray(customItems) && customItems.length > 0) ? customItems : cart.items;
         if (!orderItems.length) return res.status(400).json({ message: 'Cannot place an order with an empty cart' });
@@ -942,7 +943,12 @@ app.post('/api/orders', authenticate, async (req, res, next) => {
             }
         }
 
-        const total = Math.max(0, subtotal - discount + tax + shipping);
+        const availablePts = Number(req.user.rewardPoints || 0);
+        const requestedPts = Math.max(0, Math.floor(Number(redeemPoints) || 0));
+        const maxRedeemable = Math.max(0, subtotal - discount);
+        const pointsRedeemed = Math.min(availablePts, requestedPts, maxRedeemable);
+        const total = Math.max(0, subtotal - discount - pointsRedeemed + tax + shipping);
+        const pointsEarned = Math.max(1, Math.floor(total * 0.02));
         const paymentType = payment && payment.type ? payment.type : 'cod';
         const isCod = paymentType === 'cod';
         const isUpi = paymentType === 'upi';
@@ -1028,9 +1034,15 @@ app.post('/api/orders', authenticate, async (req, res, next) => {
             shipping,
             discount,
             couponCode: appliedCode,
+            pointsRedeemed,
+            pointsEarned,
             total,
             status: orderStatus
         });
+
+        // Update user Privilege Points balance
+        req.user.rewardPoints = Math.max(0, availablePts - pointsRedeemed + pointsEarned);
+        await req.user.save();
 
         if (Array.isArray(customItems) && customItems.length > 0) {
             const purchasedIds = new Set(customItems.map(i => String(i.productId || i.id)));
@@ -1046,7 +1058,7 @@ app.post('/api/orders', authenticate, async (req, res, next) => {
             sendOrderConfirmation(customer, order).catch(() => {});
         }
 
-        res.status(201).json({ order });
+        res.status(201).json({ order, userRewardPoints: req.user.rewardPoints });
     } catch (error) {
         next(error);
     }
@@ -1274,6 +1286,102 @@ app.post('/api/products/:id/reviews', async (req, res, next) => {
         const avg = Number((allReviews.reduce((sum, r) => sum + r.rating, 0) / total).toFixed(1));
 
         res.status(201).json({ review: newReview, averageRating: avg, totalReviews: total });
+    } catch (err) {
+        next(err);
+    }
+});
+
+// Helpful vote on a review
+app.post('/api/products/:id/reviews/:reviewId/helpful', async (req, res, next) => {
+    try {
+        const review = await Review.findOneAndUpdate(
+            { id: req.params.reviewId, productId: Number(req.params.id) },
+            { $inc: { helpfulCount: 1 } },
+            { new: true }
+        ).lean();
+        if (!review) return res.status(404).json({ message: 'Review not found' });
+        res.json({ review });
+    } catch (err) {
+        next(err);
+    }
+});
+
+// Product Questions & Answers (Q&A)
+app.get('/api/products/:id/questions', async (req, res, next) => {
+    try {
+        const questions = await Question.find({ productId: Number(req.params.id) }).sort({ createdAt: -1 }).lean();
+        res.json({ questions });
+    } catch (err) {
+        next(err);
+    }
+});
+
+app.post('/api/products/:id/questions', async (req, res, next) => {
+    try {
+        const productId = Number(req.params.id);
+        const questionText = String(req.body?.question || '').trim();
+        let userName = String(req.body?.userName || '').trim() || 'Shopper';
+        if (!questionText || questionText.length < 4) {
+            return res.status(400).json({ message: 'Please enter a valid question (at least 4 characters)' });
+        }
+        const authHeader = req.headers.authorization || '';
+        if (authHeader.startsWith('Bearer ')) {
+            try {
+                const decoded = jwt.verify(authHeader.slice(7), jwtSecret);
+                const u = await User.findOne({ id: decoded.userId }).lean();
+                if (u) userName = u.name;
+            } catch (e) {}
+        }
+        const q = await Question.create({
+            id: createId('qna'),
+            productId,
+            userName,
+            question: questionText
+        });
+        res.status(201).json({ question: q });
+    } catch (err) {
+        next(err);
+    }
+});
+
+app.get('/api/admin/questions', authenticate, requireAdmin, async (req, res, next) => {
+    try {
+        const questions = await Question.find().sort({ createdAt: -1 }).lean();
+        res.json({ questions });
+    } catch (err) {
+        next(err);
+    }
+});
+
+app.patch('/api/admin/questions/:qid', authenticate, requireAdmin, async (req, res, next) => {
+    try {
+        const answer = String(req.body?.answer || '').trim();
+        if (!answer) return res.status(400).json({ message: 'Answer text is required' });
+        const q = await Question.findOneAndUpdate(
+            { id: req.params.qid },
+            { $set: { answer, answeredBy: req.user.name || 'EPRIS Specialist' } },
+            { new: true }
+        ).lean();
+        if (!q) return res.status(404).json({ message: 'Question not found' });
+        res.json({ question: q });
+    } catch (err) {
+        next(err);
+    }
+});
+
+// Out-of-stock "Notify Me" alert registration
+app.post('/api/products/:id/notify', async (req, res, next) => {
+    try {
+        const productId = Number(req.params.id);
+        const email = String(req.body?.email || '').trim().toLowerCase();
+        if (!email || !email.includes('@')) {
+            return res.status(400).json({ message: 'Please enter a valid email address' });
+        }
+        const existing = await StockAlert.findOne({ productId, email }).lean();
+        if (!existing) {
+            await StockAlert.create({ id: createId('alert'), productId, email });
+        }
+        res.status(201).json({ message: 'We will notify you by email as soon as this item is restocked!' });
     } catch (err) {
         next(err);
     }

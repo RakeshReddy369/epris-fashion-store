@@ -67,6 +67,7 @@ function publicUser(user) {
         email: user.email,
         phone: user.phone || '',
         role: user.role || 'customer',
+        rewardPoints: user.rewardPoints || 0,
         googleLinked: !!user.googleId,
         facebookLinked: !!user.facebookId
     };
@@ -843,7 +844,7 @@ app.delete('/api/admin/coupons/:code', authenticate, requireAdmin, (req, res) =>
 
 // Orders
 app.post('/api/orders', authenticate, (req, res) => {
-    const { address, delivery = { type: 'standard', cost: 100 }, payment = { type: 'cod' }, couponCode = '', items: customItems } = req.body;
+    const { address, delivery = { type: 'standard', cost: 100 }, payment = { type: 'cod' }, couponCode = '', redeemPoints = 0, items: customItems } = req.body;
     const database = readDatabase();
     const cart = getCart(database, req.userId);
     const orderItems = (Array.isArray(customItems) && customItems.length > 0) ? customItems : cart.items;
@@ -875,6 +876,13 @@ app.post('/api/orders', authenticate, (req, res) => {
             cp.usedCount = (cp.usedCount || 0) + 1;
         }
     }
+
+    const buyerUser = database.users.find(u => u.id === req.userId);
+    const availablePts = Number(buyerUser?.rewardPoints || 0);
+    const requestedPts = Math.max(0, Math.floor(Number(redeemPoints) || 0));
+    const pointsRedeemed = Math.min(availablePts, requestedPts, Math.max(0, subtotal - discount));
+    const totalAmount = Math.max(0, subtotal - discount - pointsRedeemed + tax + shipping);
+    const pointsEarned = Math.max(1, Math.floor(totalAmount * 0.02));
 
     const paymentType = payment && payment.type ? payment.type : 'cod';
     const isCod = paymentType === 'cod';
@@ -961,10 +969,16 @@ app.post('/api/orders', authenticate, (req, res) => {
         shipping,
         discount,
         couponCode: appliedCode,
-        total: Math.max(0, subtotal - discount + tax + shipping),
+        pointsRedeemed,
+        pointsEarned,
+        total: totalAmount,
         status: orderStatus,
         createdAt: new Date().toISOString()
     };
+
+    if (buyerUser) {
+        buyerUser.rewardPoints = Math.max(0, availablePts - pointsRedeemed + pointsEarned);
+    }
 
     database.orders.push(order);
     if (Array.isArray(customItems) && customItems.length > 0) {
@@ -980,7 +994,7 @@ app.post('/api/orders', authenticate, (req, res) => {
     const buyer = database.users.find(u => u.id === req.userId);
     if (buyer) sendOrderConfirmation(buyer, order).catch(() => { });
 
-    res.status(201).json({ order });
+    res.status(201).json({ order, userRewardPoints: buyerUser ? buyerUser.rewardPoints : 0 });
 });
 
 app.get('/api/orders', authenticate, (req, res) => {
@@ -1324,6 +1338,70 @@ app.post('/api/payment/upi/confirm', authenticate, (req, res) => {
     if (buyer) sendOrderConfirmation(buyer, order).catch(() => { });
 
     res.json({ success: true, order });
+});
+
+app.post('/api/products/:id/reviews/:reviewId/helpful', (req, res) => {
+    const database = readDatabase();
+    const list = database.reviews || [];
+    const rev = list.find(r => r.id === req.params.reviewId && Number(r.productId) === Number(req.params.id));
+    if (!rev) return res.status(404).json({ message: 'Review not found' });
+    rev.helpfulCount = (rev.helpfulCount || 0) + 1;
+    writeDatabase(database);
+    res.json({ review: rev });
+});
+
+app.get('/api/products/:id/questions', (req, res) => {
+    const database = readDatabase();
+    const questions = (database.questions || []).filter(q => Number(q.productId) === Number(req.params.id));
+    res.json({ questions });
+});
+
+app.post('/api/products/:id/questions', (req, res) => {
+    const questionText = String(req.body?.question || '').trim();
+    if (!questionText || questionText.length < 4) return res.status(400).json({ message: 'Please enter a valid question' });
+    const database = readDatabase();
+    if (!Array.isArray(database.questions)) database.questions = [];
+    const q = {
+        id: createId('qna'),
+        productId: Number(req.params.id),
+        userName: String(req.body?.userName || 'Shopper').trim(),
+        question: questionText,
+        answer: '',
+        answeredBy: '',
+        createdAt: new Date().toISOString()
+    };
+    database.questions.unshift(q);
+    writeDatabase(database);
+    res.status(201).json({ question: q });
+});
+
+app.get('/api/admin/questions', authenticate, requireAdmin, (req, res) => {
+    const database = readDatabase();
+    res.json({ questions: database.questions || [] });
+});
+
+app.patch('/api/admin/questions/:qid', authenticate, requireAdmin, (req, res) => {
+    const answer = String(req.body?.answer || '').trim();
+    if (!answer) return res.status(400).json({ message: 'Answer text is required' });
+    const database = readDatabase();
+    const q = (database.questions || []).find(item => item.id === req.params.qid);
+    if (!q) return res.status(404).json({ message: 'Question not found' });
+    q.answer = answer;
+    q.answeredBy = 'EPRIS Specialist';
+    writeDatabase(database);
+    res.json({ question: q });
+});
+
+app.post('/api/products/:id/notify', (req, res) => {
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    if (!email || !email.includes('@')) return res.status(400).json({ message: 'Please enter a valid email address' });
+    const database = readDatabase();
+    if (!Array.isArray(database.stockAlerts)) database.stockAlerts = [];
+    if (!database.stockAlerts.some(a => Number(a.productId) === Number(req.params.id) && a.email === email)) {
+        database.stockAlerts.push({ id: createId('alert'), productId: Number(req.params.id), email, createdAt: new Date().toISOString() });
+        writeDatabase(database);
+    }
+    res.status(201).json({ message: 'We will notify you by email as soon as this item is restocked!' });
 });
 
 app.use((error, req, res, next) => {

@@ -65,12 +65,26 @@
             <article><span>Revenue</span><strong id="revenueTotal">₹0</strong></article>
         </section>
 
+        <div id="adminLowStockBanner" class="admin-lowstock-banner" role="alert"></div>
+
+        <section class="admin-analytics-grid" id="adminAnalyticsGrid">
+            <div class="admin-analytics-card">
+                <h3>Revenue by Category</h3>
+                <div id="adminCategoryRevenueBars"><p style="color:#6b7078;font-size:12px;">Loading breakdown...</p></div>
+            </div>
+            <div class="admin-analytics-card">
+                <h3>Top Selling Products</h3>
+                <div id="adminTopProductsBars"><p style="color:#6b7078;font-size:12px;">Loading top sellers...</p></div>
+            </div>
+        </section>
+
         <div id="adminMessage" class="admin-message" role="status"></div>
         <nav class="admin-tabs" aria-label="Admin sections">
             <button class="active" data-panel="productsPanel">Products & inventory</button>
             <button data-panel="ordersPanel">Orders</button>
             <button data-panel="customersPanel">Customers</button>
             <button data-panel="couponsPanel">🎟️ Coupons</button>
+            <button data-panel="questionsPanel">💬 Q&amp;A</button>
         </nav>
 
         <section id="productsPanel" class="admin-panel active">
@@ -79,7 +93,13 @@
         </section>
 
         <section id="ordersPanel" class="admin-panel">
-            <div class="panel-heading"><div><h2>Orders</h2><p>Review customer purchases and update fulfillment status.</p></div><button type="button" class="admin-secondary" onclick="loadOrders()">Refresh</button></div>
+            <div class="panel-heading">
+                <div><h2>Orders</h2><p>Review customer purchases and update fulfillment status.</p></div>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="admin-primary" onclick="exportOrdersCSV()">⬇ Export CSV</button>
+                    <button type="button" class="admin-secondary" onclick="loadOrders()">Refresh</button>
+                </div>
+            </div>
             <div class="admin-table-wrap"><table><thead><tr><th>Order ID & Date</th><th>Customer</th><th>Booked Products</th><th>Total</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead><tbody id="ordersTable"></tbody></table></div>
         </section>
 
@@ -113,6 +133,30 @@
                         </tr>
                     </thead>
                     <tbody id="couponsTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="questionsPanel" class="admin-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Customer Questions &amp; Answers</h2>
+                    <p>Reply to shopper questions directly on product detail pages.</p>
+                </div>
+                <button type="button" class="admin-secondary" onclick="loadAdminQuestions()">Refresh</button>
+            </div>
+            <div class="admin-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Customer</th>
+                            <th>Question</th>
+                            <th>Answer</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="questionsTable"></tbody>
                 </table>
             </div>
         </section>

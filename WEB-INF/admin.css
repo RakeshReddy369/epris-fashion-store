@@ -164,6 +164,63 @@ dialog:not([open]) {
     color: #0f172a;
 }
 
+/* Low-Stock Banner & Analytics Summary */
+.admin-lowstock-banner {
+    display: none;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    color: #991b1b;
+    font-size: 13px;
+}
+
+.admin-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.admin-analytics-card {
+    background: #ffffff;
+    border: 1px solid #e6e8eb;
+    padding: 20px;
+    border-radius: 6px;
+}
+
+.admin-analytics-card h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #6b7078;
+    margin-bottom: 14px;
+}
+
+.analytics-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.analytics-bar-track {
+    flex: 1;
+    height: 8px;
+    background: #f1f5f9;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.analytics-bar-fill {
+    height: 100%;
+    background: #111111;
+    border-radius: 4px;
+}
+
 /* ==========================================================================
    INLINE ADMIN SIGN-IN GATE
    ========================================================================== */

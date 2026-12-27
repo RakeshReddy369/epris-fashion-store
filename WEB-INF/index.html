@@ -260,6 +260,29 @@
     </footer>
 
 
+    <!-- Floating Compare Bar -->
+    <div id="eprisCompareBar" class="epris-compare-bar" aria-live="polite">
+        <div class="compare-bar-items" id="compareBarItems"></div>
+        <div class="compare-bar-actions">
+            <button type="button" class="compare-clear-btn" onclick="clearCompareList()">Clear</button>
+            <button type="button" class="compare-now-btn" onclick="openCompareModal()">Compare Now (<span id="compareBarCount">0</span>)</button>
+        </div>
+    </div>
+
+    <!-- Side-by-Side Compare Modal -->
+    <dialog id="compareModalDialog" class="compare-dialog" aria-labelledby="compareModalTitle">
+        <div class="size-guide-inner">
+            <div class="size-guide-head">
+                <div>
+                    <p style="font-size:11px; font-weight:700; letter-spacing:1.5px; color:#6b7280; text-transform:uppercase;">EPRIS COMPARISON STUDIO</p>
+                    <h2 id="compareModalTitle" style="font-size:22px; margin:2px 0 0;">Side-by-Side Product Comparison</h2>
+                </div>
+                <button type="button" class="trial-close-btn" onclick="closeCompareModal()" aria-label="Close">&times;</button>
+            </div>
+            <div id="compareTableContainer" style="overflow-x:auto;"></div>
+        </div>
+    </dialog>
+
     <script src="script.js?v=3"></script>
 
 </body>

@@ -343,6 +343,11 @@
             document.getElementById('displayEmail').textContent = userEmail;
             document.getElementById('email').value = userEmail;
 
+            const ptsEl = document.getElementById('loyaltyPoints');
+            if (ptsEl) ptsEl.textContent = Number(localStorage.getItem('userRewardPoints') || 0).toLocaleString('en-IN');
+            const discEl = document.getElementById('activeDiscounts');
+            if (discEl) discEl.textContent = '3';
+
             // Parse name into first and last
             const nameParts = userName.split(' ');
             document.getElementById('firstName').value = nameParts[0] || '';
@@ -395,7 +400,9 @@
             displayUserOrders(orders);
         }
 
+        let loadedUserOrders = [];
         function displayUserOrders(orders) {
+            loadedUserOrders = Array.isArray(orders) ? orders : [];
             const recentOrders = document.getElementById('recentOrders');
             const ordersContent = document.getElementById('ordersContent');
             
@@ -473,6 +480,7 @@
 
                         <div class="order-card-actions" style="flex-wrap:wrap; gap:8px;">
                             <button type="button" class="order-invoice-btn" onclick="EprisInvoice.openInvoiceModal('${order.id}')">🖨️ Print Invoice</button>
+                            <button type="button" class="order-action-btn" onclick="buyAgainOrder('${order.id}')">🔁 Buy Again</button>
                             ${canCancel ? `<button type="button" class="order-action-btn danger" onclick="cancelCustomerOrder('${order.id}')">✕ Cancel Order</button>` : ''}
                             ${canReturnExchange ? `<button type="button" class="order-action-btn" onclick="openReturnExchangeModal('${order.id}')">🔄 Size Exchange / Return</button>` : ''}
                             <a class="order-track-link" href="order-confirmation.html?orderId=${order.id}">View Details & Receipt →</a>
@@ -639,6 +647,31 @@
             window.location.href = 'login.html';
         }
     
+        function buyAgainOrder(orderId) {
+            const order = loadedUserOrders.find(o => String(o.id) === String(orderId));
+            if (!order || !Array.isArray(order.items) || !order.items.length) return;
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            order.items.forEach(it => {
+                const existing = cart.find(c => String(c.id || c.productId) === String(it.productId || it.id) && c.size === (it.size || 'M') && c.color === (it.color || 'Black'));
+                if (existing) {
+                    existing.quantity = (existing.quantity || 1) + (it.quantity || 1);
+                } else {
+                    cart.push({
+                        id: it.productId || it.id,
+                        productId: it.productId || it.id,
+                        name: it.name,
+                        price: it.price,
+                        image: it.image,
+                        color: it.color || 'Black',
+                        size: it.size || 'M',
+                        quantity: it.quantity || 1
+                    });
+                }
+            });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            window.location.href = 'cart.html';
+        }
+
         async function cancelCustomerOrder(orderId) {
             const reason = prompt('Please enter a short reason for cancelling this order:', 'Changed my mind');
             if (reason === null) return;

@@ -563,6 +563,14 @@
                             <span>Subtotal:</span>
                             <span id="sidebarSubtotal">₹0</span>
                         </div>
+                        <div class="summary-row" id="sidebarDiscountRow" style="display:none; color:#16a34a;">
+                            <span>Coupon (<span id="sidebarDiscountCode"></span>):</span>
+                            <span id="sidebarDiscount">-₹0</span>
+                        </div>
+                        <div class="summary-row" id="sidebarPointsRow" style="display:none; color:#16a34a;">
+                            <span>Privilege Points:</span>
+                            <span id="sidebarPointsDiscount">-₹0</span>
+                        </div>
                         <div class="summary-row">
                             <span>Delivery:</span>
                             <span id="sidebarDelivery">₹100</span>
@@ -586,7 +594,18 @@
                             <input type="text" id="promoCode" placeholder="Enter promo code">
                             <button onclick="applyPromo()">Apply</button>
                         </div>
-                        <p class="promo-hint">Popular: SAVE10, WELCOME20</p>
+                        <p class="promo-hint">Popular: EPRIS500, WELCOME10</p>
+                    </div>
+
+                    <div class="privilege-points-box" id="privilegePointsBox" style="display:none;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <strong style="font-size:13px;">⭐ EPRIS Privilege Points</strong>
+                            <span id="availablePointsBadge" style="font-size:12px; font-weight:700; color:#16a34a;">0 pts</span>
+                        </div>
+                        <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:#374151; cursor:pointer;">
+                            <input type="checkbox" id="redeemPointsCheckbox" onchange="updateOrderSummary()">
+                            <span>Redeem points for instant discount (1 pt = ₹1)</span>
+                        </label>
                     </div>
                 </aside>
             </div>
@@ -802,8 +821,18 @@
                 }
             }
 
-            const tax = Math.floor(Math.max(0, subtotal - discount) * 0.1);
-            const total = Math.max(0, subtotal - discount + tax + deliveryCost);
+            const userPts = Number(localStorage.getItem('userRewardPoints') || 0);
+            const ptsBox = document.getElementById('privilegePointsBox');
+            const ptsBadge = document.getElementById('availablePointsBadge');
+            if (ptsBox && ptsBadge && userPts > 0) {
+                ptsBox.style.display = 'block';
+                ptsBadge.textContent = `${userPts.toLocaleString('en-IN')} pts (₹${userPts.toLocaleString('en-IN')})`;
+            }
+            const redeemChecked = document.getElementById('redeemPointsCheckbox')?.checked;
+            const pointsRedeemed = redeemChecked ? Math.min(userPts, Math.max(0, subtotal - discount)) : 0;
+
+            const tax = Math.floor(Math.max(0, subtotal - discount - pointsRedeemed) * 0.1);
+            const total = Math.max(0, subtotal - discount - pointsRedeemed + tax + deliveryCost);
 
             let itemDescription = '';
             if (itemsToPay.length === 1) {
@@ -818,6 +847,7 @@
                 subtotal,
                 delivery: deliveryCost,
                 discount,
+                pointsRedeemed,
                 tax,
                 total,
                 itemsToPay,
@@ -1181,6 +1211,16 @@
                 if (row) row.style.display = 'none';
             }
 
+            const ptsRow = document.getElementById('sidebarPointsRow');
+            if (ptsRow) {
+                if (totals.pointsRedeemed > 0) {
+                    ptsRow.style.display = 'flex';
+                    document.getElementById('sidebarPointsDiscount').textContent = '-₹' + totals.pointsRedeemed;
+                } else {
+                    ptsRow.style.display = 'none';
+                }
+            }
+
             document.getElementById('sidebarSubtotal').textContent = '₹' + totals.subtotal;
             document.getElementById('sidebarDelivery').textContent = totals.delivery === 0 ? 'FREE' : '₹' + totals.delivery;
             document.getElementById('sidebarTax').textContent = '₹' + totals.tax;
@@ -1504,6 +1544,7 @@
                         delivery: selectedDelivery,
                         payment: { type: 'cod', status: 'pending' },
                         couponCode: appliedCoupon ? appliedCoupon.code : '',
+                        redeemPoints: totals.pointsRedeemed || 0,
                         items: totals.itemsToPay
                     };
 
@@ -1512,6 +1553,9 @@
                         body: JSON.stringify(payload)
                     });
 
+                    if (data.userRewardPoints !== undefined) {
+                        localStorage.setItem('userRewardPoints', String(data.userRewardPoints));
+                    }
                     finalizeOrder(data.order, totals.itemsToPay, '🎉 Order placed successfully with Cash on Delivery!');
                     return;
                 }
@@ -1539,6 +1583,7 @@
                             providerPaymentId: utr.trim()
                         },
                         couponCode: appliedCoupon ? appliedCoupon.code : '',
+                        redeemPoints: totals.pointsRedeemed || 0,
                         items: totals.itemsToPay
                     };
 
@@ -1547,6 +1592,9 @@
                         body: JSON.stringify(payload)
                     });
 
+                    if (data.userRewardPoints !== undefined) {
+                        localStorage.setItem('userRewardPoints', String(data.userRewardPoints));
+                    }
                     finalizeOrder(data.order, totals.itemsToPay, '⏳ Order received! Your UPI Payment for ₹' + grandTotal.toLocaleString('en-IN') + ' (UTR: ' + utr.trim() + ') has been submitted for bank verification.');
                     return;
                 }
@@ -1583,6 +1631,9 @@
                             body: JSON.stringify(payload)
                         });
 
+                        if (data.userRewardPoints !== undefined) {
+                            localStorage.setItem('userRewardPoints', String(data.userRewardPoints));
+                        }
                         finalizeOrder(data.order, totals.itemsToPay, '⏳ Order received! Your ' + selectedWalletProvider.toUpperCase() + ' payment for ₹' + grandTotal.toLocaleString('en-IN') + ' (Ref: ' + utr.trim() + ') is submitted for verification.');
                         return;
                     } else {
@@ -1614,6 +1665,9 @@
                             body: JSON.stringify(payload)
                         });
 
+                        if (data.userRewardPoints !== undefined) {
+                            localStorage.setItem('userRewardPoints', String(data.userRewardPoints));
+                        }
                         finalizeOrder(data.order, totals.itemsToPay, '🎉 ' + selectedWalletProvider.toUpperCase() + ' Payment Confirmed! Your order has been placed.');
                         return;
                     }
@@ -1642,6 +1696,7 @@
                             paidAt: new Date().toISOString()
                         },
                         couponCode: appliedCoupon ? appliedCoupon.code : '',
+                        redeemPoints: totals.pointsRedeemed || 0,
                         items: totals.itemsToPay
                     };
 
@@ -1650,6 +1705,9 @@
                         body: JSON.stringify(payload)
                     });
 
+                    if (data.userRewardPoints !== undefined) {
+                        localStorage.setItem('userRewardPoints', String(data.userRewardPoints));
+                    }
                     finalizeOrder(data.order, totals.itemsToPay, '🎉 Card Payment Received & Confirmed! Your order has been placed.');
                     return;
                 }
