@@ -1,4 +1,4 @@
-let currentApiBaseUrl = (function() {
+let currentApiBaseUrl = (function () {
     if (typeof window !== 'undefined') {
         if (window.EPRIS_API_URL) return window.EPRIS_API_URL.replace(/\/+$/, '');
         const stored = localStorage.getItem('API_URL');

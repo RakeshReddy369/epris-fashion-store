@@ -490,13 +490,133 @@
                 <!-- Left: Canvas / Visual Preview Stage -->
                 <div class="trial-canvas-col">
                     <div class="trial-stage" id="trialStage">
-                        <!-- Model Background Layer -->
+                        <!-- Interactive EPRIS Robo Atelier Stage (Shown when Robo Avatar selected) -->
+                        <div class="robo-stage-wrapper active" id="roboStageWrapper">
+                            <div class="robo-blueprint-grid"></div>
+                            <svg id="roboSvg" class="robo-svg-canvas" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive EPRIS Robo Fitting Model">
+                                <defs>
+                                    <linearGradient id="roboMetal" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#f8fafc"/>
+                                        <stop offset="45%" stop-color="#cbd5e1"/>
+                                        <stop offset="100%" stop-color="#64748b"/>
+                                    </linearGradient>
+                                    <linearGradient id="roboJoint" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#334155"/>
+                                        <stop offset="100%" stop-color="#0f172a"/>
+                                    </linearGradient>
+                                    <linearGradient id="roboVisor" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#0f172a"/>
+                                        <stop offset="50%" stop-color="#1e293b"/>
+                                        <stop offset="100%" stop-color="#0f172a"/>
+                                    </linearGradient>
+                                    <radialGradient id="roboPedestalGlow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="rgba(17,17,17,0.22)"/>
+                                        <stop offset="100%" stop-color="rgba(17,17,17,0)"/>
+                                    </radialGradient>
+                                </defs>
+
+                                <!-- Measurement Blueprint Guides -->
+                                <g opacity="0.28" stroke="#475569" stroke-dasharray="3 3" stroke-width="1">
+                                    <line x1="28" y1="126" x2="332" y2="126"/>
+                                    <line x1="28" y1="226" x2="332" y2="226"/>
+                                    <line x1="28" y1="418" x2="332" y2="418"/>
+                                </g>
+                                <g fill="#64748b" font-family="monospace" font-size="8" font-weight="bold" opacity="0.65">
+                                    <text x="18" y="122">SHOULDER</text>
+                                    <text x="18" y="222">WAIST</text>
+                                    <text x="18" y="414">ANKLE</text>
+                                </g>
+
+                                <!-- Floor Pedestal -->
+                                <ellipse cx="180" cy="454" rx="88" ry="14" fill="url(#roboPedestalGlow)"/>
+                                <ellipse cx="180" cy="450" rx="64" ry="8" fill="none" stroke="#111111" stroke-width="1.5" opacity="0.35"/>
+
+                                <!-- ROBO BODY SKELETON -->
+                                <g id="roboBodyGroup">
+                                    <!-- Head & Visor -->
+                                    <rect x="169" y="88" width="22" height="18" rx="4" fill="url(#roboJoint)"/>
+                                    <circle cx="151" cy="60" r="6" fill="url(#roboJoint)"/>
+                                    <circle cx="209" cy="60" r="6" fill="url(#roboJoint)"/>
+                                    <rect x="154" y="28" width="52" height="62" rx="22" fill="url(#roboMetal)" stroke="#475569" stroke-width="1.5"/>
+                                    <!-- Cyber Visor & Eyes -->
+                                    <rect x="160" y="48" width="40" height="16" rx="8" fill="url(#roboVisor)"/>
+                                    <rect x="167" y="54" width="10" height="3.5" rx="1.75" fill="#38bdf8"/>
+                                    <rect x="183" y="54" width="10" height="3.5" rx="1.75" fill="#38bdf8"/>
+                                    <line x1="172" y1="74" x2="188" y2="74" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+
+                                    <!-- Legs Skeleton -->
+                                    <g id="roboLegsSkeleton">
+                                        <!-- Left Leg -->
+                                        <rect x="145" y="234" width="28" height="84" rx="12" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
+                                        <circle cx="159" cy="322" r="10" fill="url(#roboJoint)"/>
+                                        <rect x="147" y="328" width="24" height="84" rx="10" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
+                                        <circle cx="159" cy="415" r="7" fill="url(#roboJoint)"/>
+                                        <!-- Right Leg -->
+                                        <rect x="187" y="234" width="28" height="84" rx="12" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
+                                        <circle cx="201" cy="322" r="10" fill="url(#roboJoint)"/>
+                                        <rect x="189" y="328" width="24" height="84" rx="10" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
+                                        <circle cx="201" cy="415" r="7" fill="url(#roboJoint)"/>
+                                    </g>
+
+                                    <!-- Base Feet -->
+                                    <g id="roboFeetSkeleton">
+                                        <path d="M142 420 Q142 414 159 414 Q175 414 176 426 L176 442 Q176 446 170 446 L142 446 Q137 446 138 438 Z" fill="url(#roboJoint)"/>
+                                        <path d="M184 426 Q185 414 201 414 Q218 414 218 420 L222 438 Q223 446 218 446 L190 446 Q184 446 184 442 Z" fill="url(#roboJoint)"/>
+                                    </g>
+
+                                    <!-- Torso & Pelvis Skeleton -->
+                                    <path d="M126 112 Q180 104 234 112 L222 212 Q180 218 138 212 Z" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.5"/>
+                                    <rect x="142" y="198" width="76" height="16" rx="6" fill="url(#roboJoint)"/>
+                                    <path d="M138 214 L222 214 L216 244 Q180 250 144 244 Z" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
+                                    <!-- Core Chest Arc Reactor / Atelier Emblem -->
+                                    <circle cx="180" cy="146" r="10" fill="url(#roboJoint)"/>
+                                    <circle cx="180" cy="146" r="4.5" fill="#38bdf8"/>
+
+                                    <!-- Left Arm Skeleton -->
+                                    <g id="roboLeftArm" style="transition: transform 0.35s ease;">
+                                        <circle cx="118" cy="126" r="13" fill="url(#roboJoint)"/>
+                                        <rect x="102" y="130" width="22" height="72" rx="10" transform="rotate(9 113 130)" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
+                                        <circle cx="101" cy="204" r="9" fill="url(#roboJoint)"/>
+                                        <rect x="88" y="210" width="18" height="66" rx="8" transform="rotate(5 97 210)" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
+                                        <circle cx="94" cy="282" r="9" fill="url(#roboJoint)"/>
+                                        <g id="roboLeftSleeveOverlay"></g>
+                                    </g>
+
+                                    <!-- Right Arm Skeleton -->
+                                    <g id="roboRightArm" style="transition: transform 0.35s ease;">
+                                        <circle cx="242" cy="126" r="13" fill="url(#roboJoint)"/>
+                                        <rect x="236" y="130" width="22" height="72" rx="10" transform="rotate(-9 247 130)" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
+                                        <circle cx="259" cy="204" r="9" fill="url(#roboJoint)"/>
+                                        <rect x="254" y="210" width="18" height="66" rx="8" transform="rotate(-5 263 210)" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
+                                        <circle cx="266" cy="282" r="9" fill="url(#roboJoint)"/>
+                                        <g id="roboRightSleeveOverlay"></g>
+                                    </g>
+                                </g>
+
+                                <!-- GARMENT LAYERS WORN BY ROBO (Populated Dynamically) -->
+                                <g id="roboShoesLayer"></g>
+                                <g id="roboBottomLayer"></g>
+                                <g id="roboTopScaleGroup" transform="translate(180,170) scale(1) translate(-180,-170)">
+                                    <g id="roboTopLayer"></g>
+                                </g>
+                            </svg>
+
+                            <!-- Robo Pose Controls -->
+                            <div class="robo-pose-bar active" id="roboPoseBar">
+                                <button type="button" class="robo-pose-btn active" onclick="setRoboPose('stand', this)">Stand</button>
+                                <button type="button" class="robo-pose-btn" onclick="setRoboPose('runway', this)">Runway</button>
+                                <button type="button" class="robo-pose-btn" onclick="setRoboPose('power', this)">Power</button>
+                                <button type="button" class="robo-pose-btn" onclick="toggleRoboMirror(this)">🪞 Flip</button>
+                            </div>
+                        </div>
+
+                        <!-- Model Background Layer (Photo Presets & Upload) -->
                         <div class="trial-stage-backdrop">
                             <img id="trialModelImg" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80" alt="Model preview" class="trial-model-image">
                             <div class="trial-stage-lighting"></div>
                         </div>
 
-                        <!-- Garment Fitting Overlay Layer -->
+                        <!-- Garment Fitting Overlay Layer (For Photo Presets) -->
                         <div class="trial-garment-container" id="trialGarmentContainer">
                             <img id="trialGarmentImg" src="" alt="Garment overlay" class="trial-garment-image">
                         </div>
@@ -620,6 +740,33 @@
                         </div>
                     </div>
 
+                    <!-- Dual-Piece Lookbook Composer (Mix & Match on Robo!) -->
+                    <div class="lookbook-composer-box" id="lookbookComposerBox">
+                        <h4>
+                            <span>👗 Lookbook Outfit Composer</span>
+                            <span class="lookbook-badge">MIX &amp; MATCH</span>
+                        </h4>
+                        <div class="lookbook-slot-grid">
+                            <div class="lookbook-slot">
+                                <label for="lookbookTopSelect">Top / Outerwear worn on Robo</label>
+                                <select id="lookbookTopSelect" onchange="onLookbookSlotChange()"></select>
+                            </div>
+                            <div class="lookbook-slot">
+                                <label for="lookbookBottomSelect">Bottoms worn on Robo</label>
+                                <select id="lookbookBottomSelect" onchange="onLookbookSlotChange()"></select>
+                            </div>
+                            <div class="lookbook-slot">
+                                <label for="lookbookShoesSelect">Footwear worn on Robo</label>
+                                <select id="lookbookShoesSelect" onchange="onLookbookSlotChange()"></select>
+                            </div>
+                        </div>
+                        <div class="lookbook-saved-row">
+                            <button type="button" class="lookbook-save-btn" onclick="saveCurrentRoboLook()">🔖 Save Look</button>
+                            <button type="button" class="lookbook-save-btn" style="background:#20211e;color:#fff;" onclick="addLookbookToCart()">🛍️ Add Full Look</button>
+                        </div>
+                        <div class="saved-looks-tray" id="savedLooksTray"></div>
+                    </div>
+
                     <!-- Bottom Action & Direct Checkout / Cart Box -->
                     <div class="trial-footer-box">
                         <div class="trial-pricing-summary">
@@ -709,10 +856,17 @@
         let trialScale = 100;
         let trialOpacity = 92;
         let trialGarmentVisible = true;
-        let selectedModelId = 'm1';
+        let selectedModelId = 'robo-m';
         let customUserPhoto = null;
+        let roboPose = 'stand';
+        let roboMirrored = false;
+
+        // Dual-piece Lookbook state
+        let lookbookSelection = { topId: null, bottomId: null, shoesId: null };
 
         const TRIAL_PRESET_MODELS = [
+            { id: 'robo-m', name: "🤖 Cyber Robo M", category: 'Men', isRobo: true, src: '' },
+            { id: 'robo-w', name: "🤖 Cyber Robo W", category: 'Women', isRobo: true, src: '' },
             { id: 'm1', name: "Men's Athletic", category: 'Men', src: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80', top: 22, left: 18, width: 64, height: 58 },
             { id: 'm2', name: "Men's Casual", category: 'Men', src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=80', top: 24, left: 17, width: 66, height: 60 },
             { id: 'w1', name: "Women's Chic", category: 'Women', src: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80', top: 25, left: 19, width: 62, height: 58 },
@@ -925,9 +1079,9 @@
             if (trialImg) trialImg.src = product.image;
 
             if (product.category === 'Women') {
-                selectedModelId = 'w1';
+                selectedModelId = 'robo-w';
             } else {
-                selectedModelId = 'm1';
+                selectedModelId = 'robo-m';
             }
             if (typeof renderPresetModels === 'function') {
                 renderPresetModels();
@@ -1275,14 +1429,68 @@
         }
 
         // ==========================================================================
-        // Free Virtual Trial / Fitting Room Logic
+        // Free Virtual Trial / Fitting Room + EPRIS ROBO & Lookbook Composer
         // ==========================================================================
+        function isRoboActive() {
+            return !customUserPhoto && String(selectedModelId || '').startsWith('robo-');
+        }
+
+        function getAllAvailableCatalog() {
+            if (Array.isArray(window.EPRISProductCatalog) && window.EPRISProductCatalog.length) {
+                return window.EPRISProductCatalog;
+            }
+            if (typeof allCatalogProducts !== 'undefined' && Array.isArray(allCatalogProducts) && allCatalogProducts.length) {
+                return allCatalogProducts;
+            }
+            return typeof fallbackProducts !== 'undefined' ? fallbackProducts : [];
+        }
+
+        function classifyCatalogSlot(product) {
+            if (!product) return 'top';
+            const cat = String(product.category || '').toLowerCase();
+            const name = String(product.name || '').toLowerCase();
+            if (cat.includes('shoe') || name.includes('shoe') || name.includes('sneaker') || name.includes('loafer') || name.includes('boot')) {
+                return 'shoes';
+            }
+            if (name.includes('short') || name.includes('pant') || name.includes('jean') || name.includes('trouser') || name.includes('cargo')) {
+                return 'bottom';
+            }
+            return 'top';
+        }
+
+        function detectGarmentCut(product) {
+            const name = String(product?.name || '').toLowerCase();
+            if (name.includes('polo') || name.includes('zipper')) return 'polo';
+            if (name.includes('formal') && !name.includes('shoe')) return 'formal';
+            if (name.includes('hoodie') || name.includes('sweatshirt')) return 'hoodie';
+            if (name.includes('jacket')) return 'jacket';
+            if (name.includes('blazer')) return 'blazer';
+            if (name.includes('dress')) return 'dress';
+            if (name.includes('top')) return 'top';
+            if (name.includes('short')) return 'shorts';
+            if (name.includes('cargo')) return 'cargo';
+            if (name.includes('jean') || name.includes('pant') || name.includes('trouser')) return 'jeans';
+            if (name.includes('running')) return 'running';
+            if (name.includes('formal') && name.includes('shoe')) return 'formal_shoes';
+            if (name.includes('sneaker') || name.includes('shoe')) return 'sneakers';
+            return 'tshirt';
+        }
+
+        function adjustHexBrightness(hex, delta) {
+            let h = String(hex || '#111827').replace('#', '');
+            if (h.length === 3) h = h.split('').map(c => c + c).join('');
+            const num = parseInt(h, 16);
+            if (Number.isNaN(num)) return '#374151';
+            const r = Math.min(255, Math.max(0, ((num >> 16) & 255) + delta));
+            const g = Math.min(255, Math.max(0, ((num >> 8) & 255) + delta));
+            const b = Math.min(255, Math.max(0, (num & 255) + delta));
+            return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+        }
 
         function openVirtualTrial() {
             const dialog = document.getElementById('virtualTrialDialog');
             if (!dialog) return;
 
-            // Sync product image and details
             const mainImg = document.getElementById('mainImage');
             if (mainImg) {
                 document.getElementById('trialGarmentImg').src = mainImg.src;
@@ -1292,8 +1500,10 @@
                 document.getElementById('trialPriceDisplay').textContent = formatProductPrice(currentProductData.price);
             }
 
+            initLookbookComposer();
             updateTrialBadge();
             renderPresetModels();
+            renderSavedLooks();
             dialog.showModal();
         }
 
@@ -1302,22 +1512,380 @@
             if (dialog) dialog.close();
         }
 
+        function initLookbookComposer() {
+            const catalog = getAllAvailableCatalog();
+            const topSel = document.getElementById('lookbookTopSelect');
+            const botSel = document.getElementById('lookbookBottomSelect');
+            const shoeSel = document.getElementById('lookbookShoesSelect');
+            if (!topSel || !botSel || !shoeSel || !catalog.length) return;
+
+            const tops = catalog.filter(p => classifyCatalogSlot(p) === 'top');
+            const bottoms = catalog.filter(p => classifyCatalogSlot(p) === 'bottom');
+            const shoes = catalog.filter(p => classifyCatalogSlot(p) === 'shoes');
+
+            topSel.innerHTML = tops.map(p => `<option value="${p.id}">${escapeHTML(p.name)} (₹${p.price})</option>`).join('');
+            botSel.innerHTML = bottoms.map(p => `<option value="${p.id}">${escapeHTML(p.name)} (₹${p.price})</option>`).join('') + '<option value="">None (Default Robo Shorts)</option>';
+            shoeSel.innerHTML = shoes.map(p => `<option value="${p.id}">${escapeHTML(p.name)} (₹${p.price})</option>`).join('') + '<option value="">None (Bare Robo Feet)</option>';
+
+            const curSlot = classifyCatalogSlot(currentProductData);
+            if (curSlot === 'top' && currentProductData) {
+                topSel.value = String(currentProductData.id);
+                if (bottoms.length) botSel.value = String((bottoms.find(b => currentProductData.category === 'Women' ? b.category === 'Women' : b.category !== 'Women') || bottoms[0]).id);
+                if (shoes.length) shoeSel.value = String(shoes[0].id);
+            } else if (curSlot === 'bottom' && currentProductData) {
+                botSel.value = String(currentProductData.id);
+                if (tops.length) topSel.value = String(tops[0].id);
+                if (shoes.length) shoeSel.value = String(shoes[0].id);
+            } else if (curSlot === 'shoes' && currentProductData) {
+                shoeSel.value = String(currentProductData.id);
+                if (tops.length) topSel.value = String(tops[0].id);
+                if (bottoms.length) botSel.value = String(bottoms[0].id);
+            }
+
+            lookbookSelection = {
+                topId: topSel.value || null,
+                bottomId: botSel.value || null,
+                shoesId: shoeSel.value || null
+            };
+        }
+
+        function onLookbookSlotChange() {
+            const topSel = document.getElementById('lookbookTopSelect');
+            const botSel = document.getElementById('lookbookBottomSelect');
+            const shoeSel = document.getElementById('lookbookShoesSelect');
+            lookbookSelection = {
+                topId: topSel ? (topSel.value || null) : null,
+                bottomId: botSel ? (botSel.value || null) : null,
+                shoesId: shoeSel ? (shoeSel.value || null) : null
+            };
+            renderRoboOutfit();
+            updateTrialBadge();
+        }
+
         function renderPresetModels() {
             const grid = document.getElementById('trialModelsGrid');
             if (!grid) return;
 
-            grid.innerHTML = TRIAL_PRESET_MODELS.map(model => `
-                <div class="trial-model-card ${model.id === selectedModelId ? 'active' : ''}" onclick="selectTrialModel('${model.id}')">
-                    <img src="${model.src}" alt="${model.name}" class="trial-model-thumb" loading="lazy">
-                    <p class="trial-model-name">${model.name}</p>
-                </div>
-            `).join('');
+            grid.innerHTML = TRIAL_PRESET_MODELS.map(model => {
+                const thumb = model.isRobo
+                    ? `<div class="trial-model-thumb" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a,#334155);color:#38bdf8;font-size:26px;">🤖</div>`
+                    : `<img src="${model.src}" alt="${model.name}" class="trial-model-thumb" loading="lazy">`;
+                return `
+                    <div class="trial-model-card ${model.id === selectedModelId ? 'active' : ''}" onclick="selectTrialModel('${model.id}')">
+                        ${thumb}
+                        <p class="trial-model-name">${model.name}</p>
+                    </div>
+                `;
+            }).join('');
 
-            const currentModel = TRIAL_PRESET_MODELS.find(m => m.id === selectedModelId) || TRIAL_PRESET_MODELS[0];
-            if (currentModel && !customUserPhoto) {
-                document.getElementById('trialModelImg').src = currentModel.src;
-                applyGarmentTransform();
+            const roboWrap = document.getElementById('roboStageWrapper');
+            const roboPoseBar = document.getElementById('roboPoseBar');
+            const photoBackdrop = document.querySelector('.trial-stage-backdrop');
+            const photoGarment = document.getElementById('trialGarmentContainer');
+
+            if (isRoboActive()) {
+                if (roboWrap) roboWrap.classList.add('active');
+                if (roboPoseBar) roboPoseBar.classList.add('active');
+                if (photoBackdrop) photoBackdrop.style.display = 'none';
+                if (photoGarment) photoGarment.style.display = 'none';
+                renderRoboOutfit();
+            } else {
+                if (roboWrap) roboWrap.classList.remove('active');
+                if (roboPoseBar) roboPoseBar.classList.remove('active');
+                if (photoBackdrop) photoBackdrop.style.display = 'block';
+                if (photoGarment) photoGarment.style.display = 'block';
+                const currentModel = TRIAL_PRESET_MODELS.find(m => m.id === selectedModelId && !m.isRobo) || TRIAL_PRESET_MODELS[2];
+                if (currentModel && !customUserPhoto) {
+                    document.getElementById('trialModelImg').src = currentModel.src;
+                }
             }
+            applyGarmentTransform();
+        }
+
+        function renderRoboOutfit() {
+            const topLayer = document.getElementById('roboTopLayer');
+            const botLayer = document.getElementById('roboBottomLayer');
+            const shoesLayer = document.getElementById('roboShoesLayer');
+            const leftSleeve = document.getElementById('roboLeftSleeveOverlay');
+            const rightSleeve = document.getElementById('roboRightSleeveOverlay');
+            if (!topLayer || !botLayer || !shoesLayer) return;
+
+            if (!trialGarmentVisible) {
+                topLayer.innerHTML = '';
+                botLayer.innerHTML = '';
+                shoesLayer.innerHTML = '';
+                if (leftSleeve) leftSleeve.innerHTML = '';
+                if (rightSleeve) rightSleeve.innerHTML = '';
+                return;
+            }
+
+            const catalog = getAllAvailableCatalog();
+            const topProd = catalog.find(p => String(p.id) === String(lookbookSelection.topId)) || (classifyCatalogSlot(currentProductData) === 'top' ? currentProductData : catalog[0]);
+            const botProd = catalog.find(p => String(p.id) === String(lookbookSelection.bottomId));
+            const shoeProd = catalog.find(p => String(p.id) === String(lookbookSelection.shoesId));
+
+            // 1. Colors
+            const activeSlot = classifyCatalogSlot(currentProductData);
+            const activeColorHex = getColorHex(selectedColor);
+            const topFill = activeSlot === 'top' ? activeColorHex : '#1f2937';
+            const topDark = adjustHexBrightness(topFill, -28);
+            const topLight = adjustHexBrightness(topFill, 26);
+            const topStroke = topFill.toLowerCase() === '#ffffff' ? '#94a3b8' : topDark;
+
+            const botFill = activeSlot === 'bottom' ? activeColorHex : (detectGarmentCut(botProd) === 'jeans' ? '#1e3a8a' : '#334155');
+            const botDark = adjustHexBrightness(botFill, -24);
+            const shoeFill = activeSlot === 'shoes' ? activeColorHex : '#111827';
+
+            // 2. Render Shoes on Robo Feet
+            if (shoeProd) {
+                const sCut = detectGarmentCut(shoeProd);
+                if (sCut === 'formal_shoes') {
+                    shoesLayer.innerHTML = `
+                        <path d="M139 422 Q158 416 177 424 L178 446 L136 446 Q135 432 139 422 Z" fill="${shoeFill}" stroke="#000" stroke-width="1"/>
+                        <path d="M183 424 Q202 416 221 422 Q225 432 224 446 L182 446 Z" fill="${shoeFill}" stroke="#000" stroke-width="1"/>
+                        <rect x="136" y="443" width="42" height="4" rx="1" fill="#0f172a"/>
+                        <rect x="182" y="443" width="42" height="4" rx="1" fill="#0f172a"/>
+                    `;
+                } else {
+                    const soleColor = sCut === 'running' ? '#e2e8f0' : '#ffffff';
+                    shoesLayer.innerHTML = `
+                        <path d="M138 418 Q159 412 177 422 L178 442 L135 442 Q134 428 138 418 Z" fill="${shoeFill}" stroke="#0f172a" stroke-width="1"/>
+                        <path d="M183 422 Q201 412 222 418 Q226 428 225 442 L182 442 Z" fill="${shoeFill}" stroke="#0f172a" stroke-width="1"/>
+                        <rect x="134" y="440" width="45" height="7" rx="3" fill="${soleColor}" stroke="#94a3b8" stroke-width="0.8"/>
+                        <rect x="181" y="440" width="45" height="7" rx="3" fill="${soleColor}" stroke="#94a3b8" stroke-width="0.8"/>
+                        <line x1="150" y1="425" x2="165" y2="425" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="195" y1="425" x2="210" y2="425" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+                    `;
+                }
+            } else {
+                shoesLayer.innerHTML = '';
+            }
+
+            // 3. Render Bottoms on Robo Legs
+            if (botProd) {
+                const bCut = detectGarmentCut(botProd);
+                if (bCut === 'shorts') {
+                    botLayer.innerHTML = `
+                        <path d="M138 212 L222 212 L222 302 L186 302 L180 250 L174 302 L138 302 Z" fill="${botFill}" stroke="${botDark}" stroke-width="1.5"/>
+                        <rect x="138" y="210" width="84" height="10" rx="2" fill="${botDark}"/>
+                        <line x1="142" y1="296" x2="173" y2="296" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2"/>
+                        <line x1="187" y1="296" x2="218" y2="296" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2 2"/>
+                    `;
+                } else {
+                    const isCargo = bCut === 'cargo';
+                    botLayer.innerHTML = `
+                        <path d="M138 212 L222 212 L218 416 L186 416 L180 254 L174 416 L142 416 Z" fill="${botFill}" stroke="${botDark}" stroke-width="1.5"/>
+                        <rect x="138" y="210" width="84" height="11" rx="2" fill="${botDark}"/>
+                        <line x1="180" y1="221" x2="180" y2="252" stroke="${botDark}" stroke-width="1.5"/>
+                        ${isCargo ? `
+                            <rect x="137" y="294" width="16" height="28" rx="3" fill="${botDark}" stroke="#475569" stroke-width="0.8"/>
+                            <rect x="207" y="294" width="16" height="28" rx="3" fill="${botDark}" stroke="#475569" stroke-width="0.8"/>
+                        ` : `
+                            <line x1="158" y1="228" x2="158" y2="412" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
+                            <line x1="202" y1="228" x2="202" y2="412" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
+                        `}
+                    `;
+                }
+            } else {
+                botLayer.innerHTML = '';
+            }
+
+            // 4. Render Top / Dress / Jacket / Hoodie / Shirt WORN ON ROBO
+            const tCut = detectGarmentCut(topProd);
+            const isWomenRobo = selectedModelId === 'robo-w';
+            const waistIn = isWomenRobo ? 12 : 0;
+
+            let topSvg = '';
+            let lSleeveSvg = '';
+            let rSleeveSvg = '';
+            const isLongSleeve = ['formal', 'hoodie', 'jacket', 'blazer'].includes(tCut);
+
+            if (isLongSleeve) {
+                lSleeveSvg = `<path d="M100 120 Q114 114 126 124 L106 270 L84 268 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.2"/>
+                              <rect x="83" y="262" width="23" height="8" rx="2" fill="${topDark}"/>`;
+                rSleeveSvg = `<path d="M234 124 Q246 114 260 120 L276 268 L254 270 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.2"/>
+                              <rect x="254" y="262" width="23" height="8" rx="2" fill="${topDark}"/>`;
+            } else if (tCut !== 'dress') {
+                lSleeveSvg = `<path d="M103 120 Q116 112 128 122 L120 176 L94 170 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.2"/>`;
+                rSleeveSvg = `<path d="M232 122 Q244 112 257 120 L266 170 L240 176 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.2"/>`;
+            } else {
+                // Dress short flutter sleeves
+                lSleeveSvg = `<path d="M105 120 Q118 112 128 122 L122 158 L98 152 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.2"/>`;
+                rSleeveSvg = `<path d="M232 122 Q242 112 255 120 L262 152 L238 158 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.2"/>`;
+            }
+
+            if (tCut === 'dress') {
+                topSvg = `
+                    <path d="M126 112 Q180 128 234 112 L212 208 L248 352 Q180 368 112 352 L148 208 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>
+                    <path d="M148 206 Q180 214 212 206" fill="none" stroke="${topLight}" stroke-width="2.5"/>
+                    <path d="M148 248 Q180 258 216 248" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                    <path d="M132 302 Q180 314 232 302" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+                `;
+            } else if (tCut === 'hoodie') {
+                topSvg = `
+                    <path d="M144 96 Q180 76 216 96 L226 118 Q180 128 134 118 Z" fill="${topDark}" stroke="${topStroke}" stroke-width="1.2"/>
+                    <path d="M124 112 Q180 122 236 112 L${224 - waistIn} 218 Q180 224 ${136 + waistIn} 218 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>
+                    <line x1="170" y1="120" x2="170" y2="152" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="190" y1="120" x2="190" y2="152" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M150 176 L210 176 L216 210 L144 210 Z" fill="${topDark}" opacity="0.7" stroke="${topStroke}" stroke-width="1"/>
+                    <rect x="${136 + waistIn}" y="210" width="${88 - waistIn * 2}" height="10" rx="2" fill="${topDark}"/>
+                `;
+            } else if (tCut === 'jacket' || tCut === 'blazer') {
+                const isBlazer = tCut === 'blazer';
+                topSvg = `
+                    <path d="M124 112 Q180 118 236 112 L${224 - waistIn} 222 Q180 226 ${136 + waistIn} 222 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>
+                    <path d="M164 114 L180 162 L196 114 Z" fill="#ffffff" opacity="0.9"/>
+                    <polygon points="154,112 180,164 162,164 146,128" fill="${topLight}" stroke="${topStroke}" stroke-width="1"/>
+                    <polygon points="206,112 180,164 198,164 214,128" fill="${topLight}" stroke="${topStroke}" stroke-width="1"/>
+                    <line x1="180" y1="164" x2="180" y2="222" stroke="${topDark}" stroke-width="1.5"/>
+                    ${isBlazer ? `
+                        <circle cx="180" cy="176" r="2.5" fill="#94a3b8"/>
+                        <circle cx="180" cy="194" r="2.5" fill="#94a3b8"/>
+                    ` : `
+                        <rect x="144" y="144" width="22" height="22" rx="2" fill="${topDark}" opacity="0.55" stroke="${topLight}" stroke-width="0.8"/>
+                        <rect x="194" y="144" width="22" height="22" rx="2" fill="${topDark}" opacity="0.55" stroke="${topLight}" stroke-width="0.8"/>
+                    `}
+                `;
+            } else if (tCut === 'polo' || tCut === 'formal') {
+                topSvg = `
+                    <path d="M124 112 Q180 116 236 112 L${222 - waistIn} 220 Q180 224 ${138 + waistIn} 220 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>
+                    <polygon points="156,108 180,126 164,134" fill="${topLight}" stroke="${topStroke}" stroke-width="1"/>
+                    <polygon points="204,108 180,126 196,134" fill="${topLight}" stroke="${topStroke}" stroke-width="1"/>
+                    <line x1="180" y1="126" x2="180" y2="${tCut === 'formal' ? 220 : 158}" stroke="${topDark}" stroke-width="1.8"/>
+                    <circle cx="180" cy="136" r="2" fill="#e2e8f0"/>
+                    <circle cx="180" cy="150" r="2" fill="#e2e8f0"/>
+                    ${tCut === 'formal' ? '<circle cx="180" cy="166" r="2" fill="#e2e8f0"/><circle cx="180" cy="182" r="2" fill="#e2e8f0"/>' : ''}
+                `;
+            } else {
+                // T-Shirt or Women's Top
+                topSvg = `
+                    <path d="M124 112 Q180 128 236 112 L${222 - waistIn} 220 Q180 224 ${138 + waistIn} 220 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>
+                    <path d="M156 112 Q180 132 204 112" fill="none" stroke="${topLight}" stroke-width="3.5" stroke-linecap="round"/>
+                    <text x="196" y="150" fill="${topLight}" font-family="Arial, sans-serif" font-size="7" font-weight="bold" letter-spacing="1" opacity="0.75">EPRIS</text>
+                `;
+            }
+
+            topLayer.innerHTML = topSvg;
+            if (leftSleeve) leftSleeve.innerHTML = lSleeveSvg;
+            if (rightSleeve) rightSleeve.innerHTML = rSleeveSvg;
+        }
+
+        function setRoboPose(pose, btn) {
+            roboPose = pose;
+            const svg = document.getElementById('roboSvg');
+            document.querySelectorAll('.robo-pose-btn[onclick^="setRoboPose"]').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            if (svg) {
+                svg.classList.remove('pose-runway', 'pose-power');
+                if (pose === 'runway') svg.classList.add('pose-runway');
+                else if (pose === 'power') svg.classList.add('pose-power');
+            }
+        }
+
+        function toggleRoboMirror(btn) {
+            roboMirrored = !roboMirrored;
+            if (btn) btn.classList.toggle('active', roboMirrored);
+            const svg = document.getElementById('roboSvg');
+            if (svg) svg.classList.toggle('pose-mirror', roboMirrored);
+        }
+
+        function saveCurrentRoboLook() {
+            const catalog = getAllAvailableCatalog();
+            const top = catalog.find(p => String(p.id) === String(lookbookSelection.topId));
+            const bot = catalog.find(p => String(p.id) === String(lookbookSelection.bottomId));
+            const shoe = catalog.find(p => String(p.id) === String(lookbookSelection.shoesId));
+            const look = {
+                id: 'look_' + Date.now(),
+                name: `${top ? top.name.split(' ').slice(0, 2).join(' ') : 'Look'} (${selectedColor})`,
+                topId: lookbookSelection.topId,
+                bottomId: lookbookSelection.bottomId,
+                shoesId: lookbookSelection.shoesId,
+                color: selectedColor,
+                size: selectedSize,
+                modelId: selectedModelId
+            };
+            let looks = JSON.parse(localStorage.getItem('eprisSavedLooks') || '[]');
+            looks.unshift(look);
+            localStorage.setItem('eprisSavedLooks', JSON.stringify(looks.slice(0, 6)));
+            renderSavedLooks();
+            if (typeof showToast === 'function') showToast('Saved look to My Saved Looks!', 'success');
+        }
+
+        function renderSavedLooks() {
+            const tray = document.getElementById('savedLooksTray');
+            if (!tray) return;
+            const looks = JSON.parse(localStorage.getItem('eprisSavedLooks') || '[]');
+            if (looks.length === 0) {
+                tray.innerHTML = '';
+                return;
+            }
+            tray.innerHTML = looks.map((l, i) => `
+                <span class="saved-look-pill" onclick="applySavedLook(${i})" title="Wear this saved look on Robo">
+                    ✨ ${escapeHTML(l.name)}
+                    <button type="button" onclick="event.stopPropagation(); deleteSavedLook(${i});">&times;</button>
+                </span>
+            `).join('');
+        }
+
+        function applySavedLook(idx) {
+            const looks = JSON.parse(localStorage.getItem('eprisSavedLooks') || '[]');
+            const l = looks[idx];
+            if (!l) return;
+            lookbookSelection = { topId: l.topId, bottomId: l.bottomId, shoesId: l.shoesId };
+            if (document.getElementById('lookbookTopSelect') && l.topId) document.getElementById('lookbookTopSelect').value = String(l.topId);
+            if (document.getElementById('lookbookBottomSelect')) document.getElementById('lookbookBottomSelect').value = String(l.bottomId || '');
+            if (document.getElementById('lookbookShoesSelect')) document.getElementById('lookbookShoesSelect').value = String(l.shoesId || '');
+            if (l.color) selectTrialColor(l.color, getColorHex(l.color));
+            if (l.size) selectTrialSize(l.size);
+            if (l.modelId) selectTrialModel(l.modelId);
+            renderRoboOutfit();
+        }
+
+        function deleteSavedLook(idx) {
+            let looks = JSON.parse(localStorage.getItem('eprisSavedLooks') || '[]');
+            looks.splice(idx, 1);
+            localStorage.setItem('eprisSavedLooks', JSON.stringify(looks));
+            renderSavedLooks();
+        }
+
+        function addLookbookToCart() {
+            const catalog = getAllAvailableCatalog();
+            const ids = [lookbookSelection.topId, lookbookSelection.bottomId, lookbookSelection.shoesId].filter(Boolean);
+            const uniqueIds = Array.from(new Set(ids));
+            if (!uniqueIds.length) {
+                addProductToCart();
+                closeVirtualTrial();
+                return;
+            }
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            uniqueIds.forEach(id => {
+                const p = catalog.find(item => String(item.id) === String(id));
+                if (!p) return;
+                const isMain = currentProductData && String(p.id) === String(currentProductData.id);
+                const col = isMain ? selectedColor : (Array.isArray(p.colors) && p.colors[0] ? p.colors[0] : 'Black');
+                const sz = isMain ? selectedSize : (Array.isArray(p.sizes) && p.sizes[0] ? p.sizes[0] : 'M');
+                const existing = cart.find(c => String(c.id) === String(p.id) && c.color === col && c.size === sz);
+                if (existing) existing.quantity = (existing.quantity || 1) + 1;
+                else {
+                    cart.push({
+                        id: p.id,
+                        productId: p.id,
+                        name: p.name,
+                        price: p.price,
+                        originalPrice: p.originalPrice || p.price,
+                        color: col,
+                        size: sz,
+                        quantity: 1,
+                        image: p.image
+                    });
+                }
+            });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            if (typeof updateNavCartCount === 'function') updateNavCartCount();
+            if (typeof updateCartCount === 'function') updateCartCount();
+            closeVirtualTrial();
+            if (typeof showToast === 'function') showToast(`Added ${uniqueIds.length} lookbook items to your bag!`, 'success');
+            if (typeof openMiniBag === 'function') openMiniBag();
         }
 
         function selectTrialModel(modelId) {
@@ -1344,6 +1912,7 @@
                 document.getElementById('trialModelImg').src = customUserPhoto;
                 document.getElementById('userPhotoControls').style.display = 'block';
                 document.querySelectorAll('.trial-model-card').forEach(c => c.classList.remove('active'));
+                renderPresetModels();
                 if (typeof showToast === 'function') {
                     showToast('Custom photo applied to fitting room!', 'success');
                 }
@@ -1361,7 +1930,6 @@
             selectedColor = color;
             updateTrialColorUI(color);
             
-            // Also sync main page
             const colorButtons = document.querySelectorAll('.color-btn');
             colorButtons.forEach(btn => {
                 if (btn.title.toLowerCase() === color.toLowerCase()) {
@@ -1372,6 +1940,7 @@
             });
             document.getElementById('selectedColor').textContent = color;
             updateTrialBadge();
+            if (isRoboActive()) renderRoboOutfit();
         }
 
         function updateTrialColorUI(color) {
@@ -1382,7 +1951,6 @@
             const colorText = document.getElementById('trialSelectedColorText');
             if (colorText) colorText.textContent = `Selected: ${color}`;
 
-            // Optional tint effect for visual distinction
             const garment = document.getElementById('trialGarmentImg');
             if (garment) {
                 if (color === 'White') {
@@ -1397,19 +1965,18 @@
                     garment.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.22))';
                 }
             }
+            if (isRoboActive()) renderRoboOutfit();
         }
 
         function selectTrialSize(size) {
             selectedSize = size;
             updateTrialSizeUI(size);
 
-            // Sync main page size buttons
             document.querySelectorAll('.size-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.textContent.trim() === size);
             });
             document.getElementById('selectedSize').textContent = size;
 
-            // Adjust scale slightly based on size for authentic feel
             const sizeScaleMap = {
                 'XS': 92,
                 'S': 96,
@@ -1446,7 +2013,8 @@
         function updateTrialBadge() {
             const badge = document.getElementById('trialBadgeText');
             if (badge) {
-                badge.textContent = `Live Fit: Size ${selectedSize} • ${selectedColor}`;
+                const modeLabel = isRoboActive() ? '🤖 Robo Fit' : 'Live Fit';
+                badge.textContent = `${modeLabel}: Size ${selectedSize} • ${selectedColor}`;
             }
         }
 
@@ -1467,6 +2035,7 @@
             document.getElementById('trialOpacitySlider').value = 92;
             document.getElementById('trialOpacityVal').textContent = '92%';
             applyGarmentTransform();
+            if (isRoboActive()) renderRoboOutfit();
         }
 
         function onScaleChange(val) {
@@ -1483,17 +2052,28 @@
 
         function toggleBeforeAfter() {
             trialGarmentVisible = !trialGarmentVisible;
-            const container = document.getElementById('trialGarmentContainer');
-            if (container) {
-                container.style.opacity = trialGarmentVisible ? (trialOpacity / 100).toString() : '0';
+            if (isRoboActive()) {
+                renderRoboOutfit();
+            } else {
+                const container = document.getElementById('trialGarmentContainer');
+                if (container) {
+                    container.style.opacity = trialGarmentVisible ? (trialOpacity / 100).toString() : '0';
+                }
             }
         }
 
         function applyGarmentTransform() {
+            const scaleFactor = trialScale / 100;
+            const roboTopScale = document.getElementById('roboTopScaleGroup');
+            if (roboTopScale) {
+                const sX = (0.94 + (scaleFactor - 1) * 0.6).toFixed(3);
+                const sY = (0.98 + (scaleFactor - 1) * 0.35).toFixed(3);
+                roboTopScale.setAttribute('transform', `translate(${180 + trialNudgeX * 0.5},${170 + trialNudgeY * 0.5}) scale(${sX}, ${sY}) translate(-180,-170)`);
+                roboTopScale.style.opacity = (trialOpacity / 100).toString();
+            }
+
             const container = document.getElementById('trialGarmentContainer');
             if (!container) return;
-
-            const scaleFactor = trialScale / 100;
             container.style.transform = `translate(${trialNudgeX}px, ${trialNudgeY}px) scale(${scaleFactor})`;
             if (trialGarmentVisible) {
                 container.style.opacity = (trialOpacity / 100).toString();
@@ -1506,51 +2086,64 @@
         }
 
         function takeSnapshot() {
-            const modelImg = document.getElementById('trialModelImg');
-            const garmentImg = document.getElementById('trialGarmentImg');
-            
             const canvas = document.createElement('canvas');
             canvas.width = 600;
             canvas.height = 700;
             const ctx = canvas.getContext('2d');
-            
+
             ctx.fillStyle = '#e8e7e1';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-            
-            try {
-                ctx.drawImage(modelImg, 0, 0, canvas.width, canvas.height);
-                
-                if (trialGarmentVisible) {
-                    ctx.save();
-                    ctx.globalAlpha = trialOpacity / 100;
-                    const scaleFactor = trialScale / 100;
-                    const baseW = canvas.width * 0.64 * scaleFactor;
-                    const baseH = canvas.height * 0.58 * scaleFactor;
-                    const posX = (canvas.width * 0.18) + (trialNudgeX * 1.5);
-                    const posY = (canvas.height * 0.22) + (trialNudgeY * 1.5);
-                    ctx.drawImage(garmentImg, posX, posY, baseW, baseH);
-                    ctx.restore();
-                }
-                
-                // Atelier Watermark footer
-                ctx.fillStyle = 'rgba(32, 33, 30, 0.88)';
-                ctx.fillRect(0, canvas.height - 38, canvas.width, 38);
+
+            const drawWatermarkAndSave = () => {
+                ctx.fillStyle = 'rgba(32, 33, 30, 0.9)';
+                ctx.fillRect(0, canvas.height - 40, canvas.width, 40);
                 ctx.fillStyle = '#d4fa42';
                 ctx.font = 'bold 11px sans-serif';
-                ctx.fillText('EPRIS ATELIER • FREE VIRTUAL TRIAL', 18, canvas.height - 14);
+                ctx.fillText(isRoboActive() ? 'EPRIS ATELIER • ROBO VIRTUAL TRIAL' : 'EPRIS ATELIER • FREE VIRTUAL TRIAL', 18, canvas.height - 15);
                 ctx.fillStyle = '#ffffff';
-                ctx.font = '10px sans-serif';
-                ctx.fillText(`${selectedColor} | Size ${selectedSize}`, canvas.width - 120, canvas.height - 14);
-                
+                ctx.font = '11px sans-serif';
+                ctx.fillText(`${selectedColor} | Size ${selectedSize}`, canvas.width - 130, canvas.height - 15);
+
                 const link = document.createElement('a');
-                link.download = `epris-virtual-trial-${getProductIdFromURL()}.png`;
+                link.download = `epris-robo-trial-${getProductIdFromURL()}.png`;
                 link.href = canvas.toDataURL('image/png');
                 link.click();
                 if (typeof showToast === 'function') {
                     showToast('Try-on snapshot saved to your downloads!', 'success');
                 }
+            };
+
+            if (isRoboActive()) {
+                const svgEl = document.getElementById('roboSvg');
+                if (svgEl) {
+                    const xml = new XMLSerializer().serializeToString(svgEl);
+                    const svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+                    const url = URL.createObjectURL(svgBlob);
+                    const img = new Image();
+                    img.onload = function() {
+                        ctx.drawImage(img, 60, 20, 480, 620);
+                        URL.revokeObjectURL(url);
+                        drawWatermarkAndSave();
+                    };
+                    img.src = url;
+                    return;
+                }
+            }
+
+            const modelImg = document.getElementById('trialModelImg');
+            const garmentImg = document.getElementById('trialGarmentImg');
+            try {
+                ctx.drawImage(modelImg, 0, 0, canvas.width, canvas.height);
+                if (trialGarmentVisible) {
+                    ctx.save();
+                    ctx.globalAlpha = trialOpacity / 100;
+                    const scaleFactor = trialScale / 100;
+                    ctx.drawImage(garmentImg, (canvas.width * 0.18) + (trialNudgeX * 1.5), (canvas.height * 0.22) + (trialNudgeY * 1.5), canvas.width * 0.64 * scaleFactor, canvas.height * 0.58 * scaleFactor);
+                    ctx.restore();
+                }
+                drawWatermarkAndSave();
             } catch (e) {
-                alert('Snapshot preview created! You can also take a screenshot of your look.');
+                alert('Snapshot preview created!');
             }
         }
 

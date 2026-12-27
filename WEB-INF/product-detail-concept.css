@@ -1372,3 +1372,216 @@ dialog::backdrop {
         width: 100%;
     }
 }
+
+/* ==========================================================================
+   EPRIS ROBO AVATAR STAGE & DUAL-PIECE LOOKBOOK COMPOSER
+   ========================================================================== */
+.robo-stage-wrapper {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.92) 0%, rgba(226, 232, 240, 0.85) 55%, rgba(203, 213, 225, 0.95) 100%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    overflow: hidden;
+}
+
+.robo-stage-wrapper.active {
+    display: flex;
+}
+
+.robo-blueprint-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+}
+
+.robo-svg-canvas {
+    width: 100%;
+    height: 100%;
+    max-width: 340px;
+    max-height: 460px;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: drop-shadow(0 16px 24px rgba(15, 23, 42, 0.16));
+}
+
+.robo-svg-canvas.pose-runway #roboLeftArm {
+    transform: rotate(10deg);
+    transform-origin: 112px 136px;
+}
+
+.robo-svg-canvas.pose-runway #roboRightArm {
+    transform: rotate(-18deg);
+    transform-origin: 248px 136px;
+}
+
+.robo-svg-canvas.pose-power #roboLeftArm {
+    transform: rotate(24deg);
+    transform-origin: 112px 136px;
+}
+
+.robo-svg-canvas.pose-power #roboRightArm {
+    transform: rotate(-24deg);
+    transform-origin: 248px 136px;
+}
+
+.robo-svg-canvas.pose-mirror {
+    transform: scaleX(-1);
+}
+
+.robo-pose-bar {
+    position: absolute;
+    bottom: 42px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    display: none;
+    gap: 6px;
+    background: rgba(17, 17, 17, 0.85);
+    backdrop-filter: blur(6px);
+    padding: 5px 8px;
+    border-radius: 20px;
+}
+
+.robo-pose-bar.active {
+    display: flex;
+}
+
+.robo-pose-btn {
+    border: none;
+    background: transparent;
+    color: #e5e7eb;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 14px;
+    cursor: pointer;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+}
+
+.robo-pose-btn.active,
+.robo-pose-btn:hover {
+    background: #ffffff;
+    color: #111111;
+}
+
+.lookbook-composer-box {
+    margin-top: 14px;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #d5d5ca;
+    border-left: 3px solid #20211e;
+}
+
+.lookbook-composer-box h4 {
+    margin: 0 0 10px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #20211e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.lookbook-badge {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    background: #20211e;
+    color: #f7f6f0;
+    padding: 2px 7px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.lookbook-slot-grid {
+    display: grid;
+    gap: 8px;
+}
+
+.lookbook-slot {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.lookbook-slot label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #555;
+    letter-spacing: 0.5px;
+}
+
+.lookbook-slot select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #c9c9be;
+    background: #fafaf7;
+    font-size: 11px;
+    font-weight: 600;
+    color: #20211e;
+    cursor: pointer;
+}
+
+.lookbook-saved-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.lookbook-save-btn {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid #20211e;
+    background: transparent;
+    color: #20211e;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.lookbook-save-btn:hover {
+    background: #20211e;
+    color: #ffffff;
+}
+
+.saved-looks-tray {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.saved-look-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    background: #f0efe9;
+    border: 1px solid #c9c9be;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.saved-look-pill button {
+    background: none;
+    border: none;
+    color: #b91c1c;
+    cursor: pointer;
+    font-weight: 700;
+    padding: 0;
+}
