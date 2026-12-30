@@ -95,31 +95,143 @@
     </section>
 
 
-    <!-- Categories -->
-    <section class="categories">
+    <!-- Categories — Unique Editorial Horizontal Sliding Carousel -->
+    <section class="categories" id="shopByCategorySection" role="region" aria-roledescription="carousel" aria-label="Shop by Category">
 
-        <h2>SHOP BY CATEGORY</h2>
-
-        <div class="category-container">
-
-            <div class="category-card">
-                <div class="category-image men-image"></div>
-                <h3>MEN</h3>
-                <button onclick="shopMen()">SHOP NOW</button>
+        <div class="category-carousel-header">
+            <div class="category-heading-group">
+                <span class="category-kicker">CURATED ARCHIVE • 2026</span>
+                <h2>SHOP BY CATEGORY</h2>
             </div>
 
-            <div class="category-card">
-                <div class="category-image women-image"></div>
-                <h3>WOMEN</h3>
-                <button onclick="shopWomen()">SHOP NOW</button>
+            <div class="category-nav-controls">
+                <span class="category-counter" id="catCarouselCounter" aria-live="polite">01 / 06</span>
+                <button type="button" class="cat-nav-btn" id="catPrevBtn" onclick="slideCategoryCarousel(-1)" aria-label="Previous categories" title="Previous">
+                    &#8592;
+                </button>
+                <button type="button" class="cat-nav-btn" id="catNextBtn" onclick="slideCategoryCarousel(1)" aria-label="Next categories" title="Next">
+                    &#8594;
+                </button>
+                <button type="button" class="cat-nav-btn cat-auto-btn" id="catAutoBtn" onclick="toggleCategoryAutoplay()" aria-label="Pause auto slide" title="Pause / Resume Auto-Slide">
+                    &#10074;&#10074;
+                </button>
             </div>
+        </div>
 
-            <div class="category-card">
-                <div class="category-image shoes-image"></div>
-                <h3>SHOES</h3>
-                <button onclick="shopShoes()">SHOP NOW</button>
+        <div class="category-carousel-viewport">
+            <div class="category-container" id="categoryCarouselTrack" tabindex="0">
+
+                <article class="category-card is-active" onclick="shopMen()">
+                    <div class="category-media-wrap">
+                        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=85" alt="Menswear Collection" loading="eager">
+                        <div class="category-scrim"></div>
+                        <span class="category-index-tag">01</span>
+                        <span class="category-badge-pill">MENSWEAR</span>
+                    </div>
+                    <div class="category-overlay-content">
+                        <h3>MEN</h3>
+                        <p class="category-subtitle">Structured suits, crisp shirts &amp; everyday essentials</p>
+                        <button type="button" class="category-cta-btn" onclick="event.stopPropagation(); shopMen();">
+                            <span>SHOP COLLECTION</span><span class="cta-arrow">&#8594;</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="category-card" onclick="shopWomen()">
+                    <div class="category-media-wrap">
+                        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=85" alt="Womenswear Collection" loading="eager">
+                        <div class="category-scrim"></div>
+                        <span class="category-index-tag">02</span>
+                        <span class="category-badge-pill">WOMENSWEAR</span>
+                    </div>
+                    <div class="category-overlay-content">
+                        <h3>WOMEN</h3>
+                        <p class="category-subtitle">Flowing dresses, tailored blazers &amp; refined sets</p>
+                        <button type="button" class="category-cta-btn" onclick="event.stopPropagation(); shopWomen();">
+                            <span>SHOP COLLECTION</span><span class="cta-arrow">&#8594;</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="category-card" onclick="shopShoes()">
+                    <div class="category-media-wrap">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" alt="Footwear Collection" loading="eager">
+                        <div class="category-scrim"></div>
+                        <span class="category-index-tag">03</span>
+                        <span class="category-badge-pill">FOOTWEAR</span>
+                    </div>
+                    <div class="category-overlay-content">
+                        <h3>SHOES</h3>
+                        <p class="category-subtitle">Performance runners, leather loafers &amp; sneakers</p>
+                        <button type="button" class="category-cta-btn" onclick="event.stopPropagation(); shopShoes();">
+                            <span>SHOP COLLECTION</span><span class="cta-arrow">&#8594;</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="category-card" onclick="filterCategory('new')">
+                    <div class="category-media-wrap">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85" alt="New Arrivals 2026" loading="lazy">
+                        <div class="category-scrim"></div>
+                        <span class="category-index-tag">04</span>
+                        <span class="category-badge-pill">SEASON 2026</span>
+                    </div>
+                    <div class="category-overlay-content">
+                        <h3>NEW ARRIVALS</h3>
+                        <p class="category-subtitle">Latest runway drops &amp; fresh atelier silhouettes</p>
+                        <button type="button" class="category-cta-btn" onclick="event.stopPropagation(); filterCategory('new');">
+                            <span>EXPLORE DROPS</span><span class="cta-arrow">&#8594;</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="category-card" onclick="filterByDiscount()">
+                    <div class="category-media-wrap">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85" alt="Top Deals 30%+ Off" loading="lazy">
+                        <div class="category-scrim"></div>
+                        <span class="category-index-tag">05</span>
+                        <span class="category-badge-pill">30%+ OFF</span>
+                    </div>
+                    <div class="category-overlay-content">
+                        <h3>ATELIER DEALS</h3>
+                        <p class="category-subtitle">Iconic fashion pieces at limited-time vault savings</p>
+                        <button type="button" class="category-cta-btn" onclick="event.stopPropagation(); filterByDiscount();">
+                            <span>UNLOCK DEALS</span><span class="cta-arrow">&#8594;</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="category-card" onclick="filterUnder1000()">
+                    <div class="category-media-wrap">
+                        <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=900&q=85" alt="Value Edit Under 1000" loading="lazy">
+                        <div class="category-scrim"></div>
+                        <span class="category-index-tag">06</span>
+                        <span class="category-badge-pill">UNDER ₹1,000</span>
+                    </div>
+                    <div class="category-overlay-content">
+                        <h3>VALUE EDIT</h3>
+                        <p class="category-subtitle">Smart everyday shirts, tees &amp; studio essentials</p>
+                        <button type="button" class="category-cta-btn" onclick="event.stopPropagation(); filterUnder1000();">
+                            <span>SHOP UNDER ₹1,000</span><span class="cta-arrow">&#8594;</span>
+                        </button>
+                    </div>
+                </article>
+
             </div>
+        </div>
 
+        <div class="category-carousel-footer">
+            <div class="category-progress-track" aria-hidden="true">
+                <div class="category-progress-fill" id="categoryProgressFill"></div>
+            </div>
+            <div class="category-dots" id="categoryDots" role="tablist" aria-label="Category slides">
+                <button type="button" class="cat-dot active" onclick="goToCategorySlide(0)" aria-label="Slide 1: Men"></button>
+                <button type="button" class="cat-dot" onclick="goToCategorySlide(1)" aria-label="Slide 2: Women"></button>
+                <button type="button" class="cat-dot" onclick="goToCategorySlide(2)" aria-label="Slide 3: Shoes"></button>
+                <button type="button" class="cat-dot" onclick="goToCategorySlide(3)" aria-label="Slide 4: New Arrivals"></button>
+                <button type="button" class="cat-dot" onclick="goToCategorySlide(4)" aria-label="Slide 5: Atelier Deals"></button>
+                <button type="button" class="cat-dot" onclick="goToCategorySlide(5)" aria-label="Slide 6: Value Edit"></button>
+            </div>
         </div>
 
     </section>
