@@ -156,14 +156,13 @@ header {
 
 .category-carousel-header {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
+    align-items: center;
+    justify-content: center;
     margin-bottom: 28px;
 }
 
 .category-heading-group {
-    text-align: left;
+    text-align: center;
 }
 
 .category-kicker {
@@ -185,54 +184,6 @@ header {
 .categories .category-carousel-header h2 {
     margin-bottom: 0;
     letter-spacing: 1px;
-}
-
-.category-nav-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.category-counter {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    color: #111111;
-    padding-right: 6px;
-    font-variant-numeric: tabular-nums;
-}
-
-.cat-nav-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid #d1d5db;
-    background: #ffffff;
-    color: #111111;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.cat-nav-btn:hover {
-    background: #111111;
-    color: #ffffff;
-    border-color: #111111;
-    transform: translateY(-2px);
-}
-
-.cat-auto-btn {
-    font-size: 10px;
-    letter-spacing: -1px;
-}
-
-.cat-auto-btn.paused {
-    background: #f3f4f6;
-    color: #6b7280;
 }
 
 .category-carousel-viewport {

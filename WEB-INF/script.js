@@ -1056,11 +1056,6 @@ function updateCategoryCarouselUI() {
     dots.forEach((dot, i) => {
         dot.classList.toggle('active', i === catCarouselIndex);
     });
-
-    const counterEl = document.getElementById('catCarouselCounter');
-    if (counterEl) {
-        counterEl.textContent = `${String(catCarouselIndex + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
-    }
 }
 
 function goToCategorySlide(index) {
