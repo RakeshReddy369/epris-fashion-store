@@ -42,20 +42,17 @@ function updateCartCount() {
 }
 
 function initCartCounter() {
-    if (!document.getElementById('cart-count')) {
-        const navbar = document.querySelector('.nav-icons');
-        if (navbar) {
-            const buttons = navbar.querySelectorAll('button');
-            if (buttons.length > 1) {
-                const cartBtn = buttons[1];
-                const span = document.createElement('span');
-                span.id = 'cart-count';
-                span.textContent = '0';
-                span.style.cssText = 'position: absolute; top: -8px; right: -8px; background: #dc3545; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; z-index: 100;';
-                cartBtn.style.position = 'relative';
-                cartBtn.appendChild(span);
-                updateCartCount();
-            }
+    if (document.getElementById('navCartCount') || document.getElementById('cart-count')) return;
+    const navbar = document.querySelector('.nav-icons');
+    if (navbar) {
+        const cartBtn = navbar.querySelector('button[title*="Cart"], button[title*="Bag"], button[aria-label*="Bag"], button[aria-label*="cart"]');
+        if (cartBtn) {
+            const span = document.createElement('span');
+            span.id = 'cart-count';
+            span.className = 'nav-badge-count';
+            span.textContent = '0';
+            cartBtn.appendChild(span);
+            updateCartCount();
         }
     }
 }

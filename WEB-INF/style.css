@@ -60,7 +60,7 @@ header {
 .nav-icons {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 18px;
 }
 
 .signup-compare-link {
@@ -77,10 +77,55 @@ header {
 }
 
 .nav-icons button {
+    position: relative;
     background: none;
     border: none;
-    font-size: 20px;
     cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px 6px;
+    color: #111111;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.nav-icons button:hover {
+    opacity: 0.72;
+    transform: translateY(-1px);
+}
+
+.nav-icon-svg {
+    width: 21px;
+    height: 21px;
+    display: block;
+}
+
+.nav-icon-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    line-height: 1;
+    color: #111111;
+}
+
+.nav-badge-count {
+    position: absolute;
+    top: -1px;
+    right: 0;
+    background: #111111;
+    color: #ffffff;
+    border: 1.5px solid #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    border-radius: 50%;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    display: none;
+    align-items: center;
+    justify-content: center;
 }
 
 
