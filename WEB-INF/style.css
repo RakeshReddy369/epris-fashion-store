@@ -266,22 +266,6 @@ header {
     pointer-events: none;
 }
 
-.category-index-tag {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    z-index: 2;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    color: #ffffff;
-    background: rgba(17, 17, 17, 0.52);
-    backdrop-filter: blur(8px);
-    padding: 6px 11px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
 .category-badge-pill {
     position: absolute;
     top: 16px;
