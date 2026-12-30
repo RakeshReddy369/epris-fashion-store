@@ -13,7 +13,7 @@
     justify-content: space-between;
     gap: 14px;
     margin: 24px 0;
-    color: #b7b8ae;
+    color: #d1d5db;
     font-size: 11px;
 }
 
@@ -23,7 +23,7 @@
     min-width: 0;
     align-items: center;
     justify-content: center;
-    color: #b7b8ae;
+    color: #d1d5db;
     font-size: 10px;
     line-height: 1.5;
     text-align: center;
@@ -36,7 +36,7 @@
 .login-google-status {
     min-height: 16px;
     margin: 9px 0 0;
-    color: #d4fa42;
+    color: #d1d5db;
     font-size: 11px;
     line-height: 1.5;
 }
@@ -52,11 +52,12 @@
     width: 15px;
     height: 15px;
     margin: 0;
-    accent-color: #d4fa42;
+    accent-color: #ffffff;
 }
 
 .login-concept-forgot {
-    color: #d4fa42;
+    color: #ffffff;
+    font-weight: 600;
     text-decoration: none;
 }
 

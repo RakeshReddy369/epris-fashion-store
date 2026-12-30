@@ -1,10 +1,10 @@
 .concept-page {
     min-height: calc(100vh - 75px);
-    padding: 28px 7% 22px;
-    background-color: #f0efe9;
-    background-image: linear-gradient(rgba(31, 31, 28, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(31, 31, 28, 0.035) 1px, transparent 1px);
+    padding: 28px 7% 36px;
+    background-color: #f8f8f5;
+    background-image: linear-gradient(rgba(17, 17, 17, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 17, 17, 0.025) 1px, transparent 1px);
     background-size: 32px 32px;
-    color: #20211e;
+    color: #111111;
 }
 
 .concept-topline,
@@ -12,7 +12,7 @@
     display: flex;
     justify-content: space-between;
     gap: 20px;
-    color: #696a62;
+    color: #6b7280;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -22,7 +22,7 @@
     max-width: 1240px;
     margin: 0 auto 35px;
     padding-bottom: 13px;
-    border-bottom: 1px solid #cecec5;
+    border-bottom: 1px solid #e5e7eb;
 }
 
 .concept-layout {
@@ -43,7 +43,7 @@
     align-items: center;
     gap: 9px;
     margin-bottom: 22px;
-    color: #77786d;
+    color: #6b7280;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -54,11 +54,12 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #d4fa42;
+    background: #111111;
 }
 
 .concept-intro h1 {
     margin: 0 0 24px;
+    color: #111111;
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(58px, 7vw, 92px);
     font-weight: 400;
@@ -67,13 +68,13 @@
 }
 
 .concept-intro h1 em {
-    color: #727856;
+    color: #6b7280;
     font-weight: 400;
 }
 
 .concept-description {
     max-width: 330px;
-    color: #66675f;
+    color: #4b5563;
     font-size: 15px;
     line-height: 1.8;
 }
@@ -84,14 +85,14 @@
     gap: 18px;
     margin-top: 58px;
     padding-top: 17px;
-    border-top: 1px solid #cecec5;
-    color: #66675f;
+    border-top: 1px solid #e5e7eb;
+    color: #4b5563;
     font-size: 11px;
     line-height: 1.6;
 }
 
 .concept-note-number {
-    color: #33352f;
+    color: #111111;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -99,9 +100,10 @@
 
 .concept-form-panel {
     padding: clamp(28px, 4vw, 48px);
-    background: #20211e;
-    box-shadow: 12px 12px 0 #d4fa42;
-    color: #f6f5ef;
+    background: #111111;
+    border-radius: 10px;
+    box-shadow: 0 22px 48px rgba(17, 17, 17, 0.16);
+    color: #ffffff;
 }
 
 .concept-form-heading {
@@ -114,11 +116,12 @@
 
 .concept-form-heading .concept-kicker {
     margin-bottom: 9px;
-    color: #b3b4a9;
+    color: #d1d5db;
 }
 
 .concept-form-heading h2 {
     margin: 0;
+    color: #ffffff;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 30px;
     font-weight: 400;
@@ -126,7 +129,7 @@
 }
 
 .concept-index {
-    color: #d4fa42;
+    color: rgba(255, 255, 255, 0.35);
     font-family: Georgia, "Times New Roman", serif;
     font-size: 40px;
     line-height: 1;
@@ -150,7 +153,7 @@
 }
 
 .concept-field label {
-    color: #b7b8ae;
+    color: #d1d5db;
     font-size: 11px;
     font-weight: 600;
 }
@@ -160,23 +163,32 @@
     min-height: 43px;
     padding: 10px 0;
     border: 0;
-    border-bottom: 1px solid #55564f;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 0;
     outline: none;
     background: transparent;
-    color: #f6f5ef;
+    color: #ffffff;
     font: inherit;
     font-size: 13px;
-    transition: border-color 160ms ease;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .concept-field input::placeholder {
-    color: #898a80;
+    color: #9ca3af;
 }
 
 .concept-field input:focus {
-    border-bottom-color: #d4fa42;
-    box-shadow: 0 1px 0 #d4fa42;
+    border-bottom-color: #ffffff;
+    box-shadow: 0 1px 0 #ffffff;
+}
+
+.concept-field input:-webkit-autofill,
+.concept-field input:-webkit-autofill:hover,
+.concept-field input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #111111 inset;
+    -webkit-text-fill-color: #ffffff;
+    caret-color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
 }
 
 .concept-terms {
@@ -184,7 +196,7 @@
     align-items: flex-start;
     gap: 10px;
     margin: 23px 0 20px;
-    color: #b7b8ae;
+    color: #d1d5db;
     font-size: 11px;
     line-height: 1.5;
 }
@@ -194,12 +206,13 @@
     width: 15px;
     height: 15px;
     margin: 0;
-    accent-color: #d4fa42;
+    accent-color: #ffffff;
 }
 
 .concept-terms a,
 .concept-login a {
-    color: #d4fa42;
+    color: #ffffff;
+    font-weight: 700;
     text-decoration: none;
 }
 
@@ -214,13 +227,14 @@
     min-height: 52px;
     align-items: center;
     justify-content: space-between;
-    padding: 0 17px;
+    padding: 0 18px;
     border: 0;
-    background: #d4fa42;
-    color: #20211e;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #111111;
     cursor: pointer;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.7px;
     text-transform: uppercase;
     transition: background 160ms ease, transform 160ms ease;
@@ -228,7 +242,7 @@
 
 .concept-submit:hover {
     transform: translateY(-2px);
-    background: #e2ff69;
+    background: #f3f4f6;
 }
 
 .concept-submit span:last-child {
@@ -240,7 +254,7 @@
     align-items: center;
     gap: 12px;
     margin: 20px 0 15px;
-    color: #898a80;
+    color: #9ca3af;
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -250,7 +264,7 @@
 .concept-or::after {
     height: 1px;
     flex: 1;
-    background: #45463f;
+    background: rgba(255, 255, 255, 0.16);
     content: "";
 }
 
@@ -266,19 +280,22 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border: 1px solid #55564f;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 6px;
     background: transparent;
-    color: #f6f5ef;
+    color: #ffffff;
     cursor: pointer;
     font-size: 12px;
+    transition: border-color 160ms ease, background 160ms ease;
 }
 
 .concept-social button:hover {
-    border-color: #d4fa42;
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
 }
 
 .concept-social button span {
-    color: #d4fa42;
+    color: #ffffff;
     font-size: 14px;
     font-weight: 700;
 }
@@ -289,7 +306,7 @@
     min-height: 42px;
     align-items: center;
     justify-content: center;
-    color: #b7b8ae;
+    color: #d1d5db;
     font-size: 10px;
     line-height: 1.5;
     text-align: center;
@@ -302,14 +319,14 @@
 .signup-google-status {
     min-height: 16px;
     margin: 9px 0 0;
-    color: #d4fa42;
+    color: #d1d5db;
     font-size: 11px;
     line-height: 1.5;
 }
 
 .concept-login {
     margin: 20px 0 0;
-    color: #a7a89e;
+    color: #9ca3af;
     font-size: 11px;
     text-align: center;
 }
@@ -323,7 +340,7 @@
     max-width: 1240px;
     margin: 50px auto 0;
     padding-top: 13px;
-    border-top: 1px solid #cecec5;
+    border-top: 1px solid #e5e7eb;
 }
 
 @media (max-width: 1000px) {
@@ -397,7 +414,7 @@
 
     .concept-form-panel {
         padding: 25px 21px;
-        box-shadow: 7px 7px 0 #d4fa42;
+        box-shadow: 0 14px 32px rgba(17, 17, 17, 0.14);
     }
 
     .concept-form-heading h2 {
