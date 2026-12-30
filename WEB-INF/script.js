@@ -1061,13 +1061,6 @@ function updateCategoryCarouselUI() {
     if (counterEl) {
         counterEl.textContent = `${String(catCarouselIndex + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
     }
-
-    const fillEl = document.getElementById('categoryProgressFill');
-    if (fillEl) {
-        const minPct = 100 / cards.length;
-        const pct = minPct + ratio * (100 - minPct);
-        fillEl.style.width = `${pct.toFixed(1)}%`;
-    }
 }
 
 function goToCategorySlide(index) {
