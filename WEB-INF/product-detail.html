@@ -490,8 +490,134 @@
                 <!-- Left: Canvas / Visual Preview Stage -->
                 <div class="trial-canvas-col">
                     <div class="trial-stage" id="trialStage">
+                        <!-- Interactive EPRIS Human Fitting Model Stage (Default Avatar) -->
+                        <div class="human-stage-wrapper active" id="humanStageWrapper">
+                            <svg id="humanSvg" class="human-svg-canvas" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive EPRIS Human Fitting Model">
+                                <defs>
+                                    <linearGradient id="humanSkinGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop id="humanSkinStop1" offset="0%" stop-color="#f5d2b3"/>
+                                        <stop id="humanSkinStop2" offset="55%" stop-color="#dfa77b"/>
+                                        <stop id="humanSkinStop3" offset="100%" stop-color="#c68454"/>
+                                    </linearGradient>
+                                    <linearGradient id="humanSkinShadow" x1="0" y1="0" x2="0" y2="1">
+                                        <stop id="humanSkinShadowStop1" offset="0%" stop-color="#b87648"/>
+                                        <stop id="humanSkinShadowStop2" offset="100%" stop-color="#9e5f36"/>
+                                    </linearGradient>
+                                    <linearGradient id="humanHairGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#2c221e"/>
+                                        <stop offset="100%" stop-color="#120d0b"/>
+                                    </linearGradient>
+                                    <linearGradient id="humanLipGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#b86b5e"/>
+                                        <stop offset="100%" stop-color="#9c5145"/>
+                                    </linearGradient>
+                                    <radialGradient id="humanPedestalGlow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="rgba(32,33,30,0.22)"/>
+                                        <stop offset="100%" stop-color="rgba(32,33,30,0)"/>
+                                    </radialGradient>
+                                    <g id="humanPatternDefs"></g>
+                                </defs>
+
+                                <!-- Soft Studio Backdrop Floor Shadow -->
+                                <ellipse cx="180" cy="454" rx="92" ry="15" fill="url(#humanPedestalGlow)"/>
+                                <ellipse cx="180" cy="450" rx="64" ry="8" fill="none" stroke="rgba(17,17,17,0.16)" stroke-width="1"/>
+
+                                <!-- REALISTIC HUMAN ANATOMY -->
+                                <g id="humanBodyGroup">
+                                    <!-- Female Long Back Hair Layer (Hidden for Male) -->
+                                    <g id="humanBackHairLayer"></g>
+
+                                    <!-- Neck & Collarbone Shadow -->
+                                    <path d="M167 84 L193 84 L197 118 Q180 126 163 118 Z" fill="url(#humanSkinGrad)"/>
+                                    <path d="M168 85 Q180 96 192 85 L192 94 Q180 103 168 94 Z" fill="url(#humanSkinShadow)" opacity="0.38"/>
+
+                                    <!-- Ears -->
+                                    <ellipse cx="154" cy="58" rx="4.2" ry="8" fill="url(#humanSkinShadow)"/>
+                                    <ellipse cx="206" cy="58" rx="4.2" ry="8" fill="url(#humanSkinShadow)"/>
+
+                                    <!-- Sculpted Head & Jawline -->
+                                    <path d="M156 54 Q156 26 180 26 Q204 26 204 54 Q204 79 180 89 Q156 79 156 54 Z" fill="url(#humanSkinGrad)" stroke="rgba(120,68,40,0.18)" stroke-width="0.8"/>
+
+                                    <!-- Facial Features: Brows, Eyes, Nose, Lips -->
+                                    <path d="M163 48 Q169 45 174 48" fill="none" stroke="#1f1714" stroke-width="1.8" stroke-linecap="round"/>
+                                    <path d="M186 48 Q191 45 197 48" fill="none" stroke="#1f1714" stroke-width="1.8" stroke-linecap="round"/>
+                                    <ellipse cx="169" cy="54" rx="4" ry="2.3" fill="#ffffff"/>
+                                    <ellipse cx="191" cy="54" rx="4" ry="2.3" fill="#ffffff"/>
+                                    <circle cx="169.3" cy="54" r="1.9" fill="#1e1714"/>
+                                    <circle cx="191.3" cy="54" r="1.9" fill="#1e1714"/>
+                                    <circle cx="169.9" cy="53.3" r="0.6" fill="#ffffff"/>
+                                    <circle cx="191.9" cy="53.3" r="0.6" fill="#ffffff"/>
+                                    <path d="M180 54 L179 65 Q180 67 182 65" fill="none" stroke="rgba(110,55,28,0.4)" stroke-width="1.2" stroke-linecap="round"/>
+                                    <path d="M173 74 Q180 77 187 74 Q180 79 173 74 Z" fill="url(#humanLipGrad)" opacity="0.85"/>
+
+                                    <!-- Front Hair Style (Dynamic Male / Female) -->
+                                    <g id="humanFrontHairLayer">
+                                        <path d="M154 50 Q154 21 180 20 Q206 21 206 50 Q202 36 188 33 Q170 30 154 50 Z" fill="url(#humanHairGrad)"/>
+                                    </g>
+
+                                    <!-- Bare Legs Anatomy (Shown under shorts or bare) -->
+                                    <g id="humanLegsLayer">
+                                        <!-- Left Leg -->
+                                        <path d="M144 234 L174 234 L172 320 L169 418 L149 418 L144 322 Z" fill="url(#humanSkinGrad)"/>
+                                        <path d="M153 318 Q160 322 167 318" fill="none" stroke="rgba(110,55,28,0.22)" stroke-width="1.2"/>
+                                        <!-- Right Leg -->
+                                        <path d="M186 234 L216 234 L216 322 L211 418 L191 418 L188 320 Z" fill="url(#humanSkinGrad)"/>
+                                        <path d="M193 318 Q200 322 207 318" fill="none" stroke="rgba(110,55,28,0.22)" stroke-width="1.2"/>
+                                    </g>
+
+                                    <!-- Bare Feet Anatomy -->
+                                    <g id="humanFeetLayer">
+                                        <path d="M147 416 L170 416 L175 442 Q158 446 140 442 Z" fill="url(#humanSkinGrad)"/>
+                                        <path d="M190 416 L213 416 L220 442 Q202 446 185 442 Z" fill="url(#humanSkinGrad)"/>
+                                    </g>
+
+                                    <!-- Base Torso Anatomy -->
+                                    <path id="humanTorsoPath" d="M126 112 Q180 105 234 112 L222 222 Q180 228 138 222 Z" fill="url(#humanSkinGrad)"/>
+                                    <path d="M161 116 Q173 122 178 119 M199 116 Q187 122 182 119" fill="none" stroke="rgba(110,55,28,0.24)" stroke-width="1.1" stroke-linecap="round"/>
+
+                                    <!-- Sculpted Arms + Dynamic Sleeve Overlays -->
+                                    <g id="humanLeftArm" style="transition: transform 0.35s ease;">
+                                        <path d="M114 118 Q127 115 130 128 L112 205 L100 278 Q94 288 86 284 Q82 276 88 262 L94 202 L103 130 Z" fill="url(#humanSkinGrad)"/>
+                                        <ellipse cx="92" cy="282" rx="6.5" ry="9" transform="rotate(8 92 282)" fill="url(#humanSkinGrad)"/>
+                                        <g id="humanLeftSleeveOverlay"></g>
+                                    </g>
+
+                                    <g id="humanRightArm" style="transition: transform 0.35s ease;">
+                                        <path d="M246 118 Q233 115 230 128 L248 205 L260 278 Q266 288 274 284 Q278 276 272 262 L266 202 L257 130 Z" fill="url(#humanSkinGrad)"/>
+                                        <ellipse cx="268" cy="282" rx="6.5" ry="9" transform="rotate(-8 268 282)" fill="url(#humanSkinGrad)"/>
+                                        <g id="humanRightSleeveOverlay"></g>
+                                    </g>
+                                </g>
+
+                                <!-- EXACT SELECTED GARMENTS WORN BY HUMAN -->
+                                <g id="humanShoesLayer"></g>
+                                <g id="humanBottomLayer"></g>
+                                <g id="humanTopScaleGroup" transform="translate(180,170) scale(1) translate(-180,-170)">
+                                    <g id="humanTopLayer"></g>
+                                </g>
+                            </svg>
+
+                            <!-- Human Skin Tone, Photo Fabric & Pose Controls -->
+                            <div class="human-controls-dock">
+                                <div class="skin-tone-bar">
+                                    <span>Skin</span>
+                                    <button type="button" class="skin-swatch" style="background:#f4c7ab;" onclick="setHumanSkinTone('fair', this)" title="Fair Skin Tone"></button>
+                                    <button type="button" class="skin-swatch active" style="background:#dfa77b;" onclick="setHumanSkinTone('warm', this)" title="Warm Skin Tone"></button>
+                                    <button type="button" class="skin-swatch" style="background:#b9784c;" onclick="setHumanSkinTone('medium', this)" title="Medium Skin Tone"></button>
+                                    <button type="button" class="skin-swatch" style="background:#6e3f26;" onclick="setHumanSkinTone('deep', this)" title="Deep Skin Tone"></button>
+                                </div>
+                                <div class="robo-pose-bar active" id="humanPoseBar">
+                                    <button type="button" class="robo-pose-btn active" onclick="setRoboPose('stand', this)">Stand</button>
+                                    <button type="button" class="robo-pose-btn" onclick="setRoboPose('runway', this)">Runway</button>
+                                    <button type="button" class="robo-pose-btn" onclick="setRoboPose('power', this)">Power</button>
+                                    <button type="button" class="robo-pose-btn" onclick="toggleRoboMirror(this)">🪞 Flip</button>
+                                    <button type="button" class="robo-pose-btn active" id="humanTextureToggleBtn" onclick="toggleExactPhotoFabric(this)" title="Toggle wearing exact real product photo vs solid color">📸 Exact Print</button>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- Interactive EPRIS Robo Atelier Stage (Shown when Robo Avatar selected) -->
-                        <div class="robo-stage-wrapper active" id="roboStageWrapper">
+                        <div class="robo-stage-wrapper" id="roboStageWrapper">
                             <div class="robo-blueprint-grid"></div>
                             <svg id="roboSvg" class="robo-svg-canvas" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive EPRIS Robo Fitting Model">
                                 <defs>
@@ -602,7 +728,7 @@
                             </svg>
 
                             <!-- Robo Pose Controls -->
-                            <div class="robo-pose-bar active" id="roboPoseBar">
+                            <div class="robo-pose-bar" id="roboPoseBar">
                                 <button type="button" class="robo-pose-btn active" onclick="setRoboPose('stand', this)">Stand</button>
                                 <button type="button" class="robo-pose-btn" onclick="setRoboPose('runway', this)">Runway</button>
                                 <button type="button" class="robo-pose-btn" onclick="setRoboPose('power', this)">Power</button>
@@ -856,15 +982,20 @@
         let trialScale = 100;
         let trialOpacity = 92;
         let trialGarmentVisible = true;
-        let selectedModelId = 'robo-m';
+        let selectedModelId = 'human-m';
         let customUserPhoto = null;
         let roboPose = 'stand';
         let roboMirrored = false;
+        let humanSkinTone = 'warm';
+        let useExactPhotoTexture = true;
+        let activeTrialImageOverride = null;
 
         // Dual-piece Lookbook state
         let lookbookSelection = { topId: null, bottomId: null, shoesId: null };
 
         const TRIAL_PRESET_MODELS = [
+            { id: 'human-m', name: "🧍 Human Model M", category: 'Men', isHuman: true, src: '' },
+            { id: 'human-w', name: "🧍 Human Model W", category: 'Women', isHuman: true, src: '' },
             { id: 'robo-m', name: "🤖 Cyber Robo M", category: 'Men', isRobo: true, src: '' },
             { id: 'robo-w', name: "🤖 Cyber Robo W", category: 'Women', isRobo: true, src: '' },
             { id: 'm1', name: "Men's Athletic", category: 'Men', src: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80', top: 22, left: 18, width: 64, height: 58 },
@@ -888,6 +1019,7 @@
             if (!product) return;
 
             currentProductData = product;
+            activeTrialImageOverride = null;
 
             document.title = `${product.name} | EPRIS Fashion Store`;
             const nameEl = document.getElementById('productName');
@@ -1079,9 +1211,9 @@
             if (trialImg) trialImg.src = product.image;
 
             if (product.category === 'Women') {
-                selectedModelId = 'robo-w';
+                selectedModelId = 'human-w';
             } else {
-                selectedModelId = 'robo-m';
+                selectedModelId = 'human-m';
             }
             if (typeof renderPresetModels === 'function') {
                 renderPresetModels();
@@ -1297,12 +1429,14 @@
             const thumbnailImage = thumbnailButton.querySelector('.thumbnail');
             document.getElementById('mainImage').src = thumbnailImage.src;
             document.getElementById('trialGarmentImg').src = thumbnailImage.src;
+            activeTrialImageOverride = thumbnailImage.src;
             document.querySelectorAll('.thumbnail-button').forEach(button => {
                 button.classList.remove('active');
                 button.querySelector('.thumbnail').classList.remove('active');
             });
             thumbnailButton.classList.add('active');
             thumbnailImage.classList.add('active');
+            if (isSvgAvatarActive()) renderAvatarOutfit();
         }
 
         // Color selection
@@ -1429,10 +1563,78 @@
         }
 
         // ==========================================================================
-        // Free Virtual Trial / Fitting Room + EPRIS ROBO & Lookbook Composer
+        // Free Virtual Trial / Fitting Room + Realistic Human, Robo & Lookbook Engine
         // ==========================================================================
+        const HUMAN_SKIN_TONES = {
+            fair:   { s1: '#fde7d9', s2: '#f4c7ab', s3: '#df9f7c', sh1: '#d49573', sh2: '#bd7c5a' },
+            warm:   { s1: '#f5d2b3', s2: '#dfa77b', s3: '#c68454', sh1: '#b87648', sh2: '#9e5f36' },
+            medium: { s1: '#d9a074', s2: '#b9784c', s3: '#995c34', sh1: '#874e29', sh2: '#6e3d1d' },
+            deep:   { s1: '#8f5839', s2: '#6e3f26', s3: '#4f2a17', sh1: '#3d1f10', sh2: '#2b1409' }
+        };
+
+        function isHumanActive() {
+            return !customUserPhoto && String(selectedModelId || '').startsWith('human-');
+        }
+
         function isRoboActive() {
             return !customUserPhoto && String(selectedModelId || '').startsWith('robo-');
+        }
+
+        function isSvgAvatarActive() {
+            return isHumanActive() || isRoboActive();
+        }
+
+        function isRealProductPhoto(imgUrl) {
+            if (!imgUrl) return false;
+            const clean = String(imgUrl).trim().toLowerCase();
+            if (!clean || clean.startsWith('data:image/svg') || /\.svg(\?.*)?$/i.test(clean)) {
+                return false;
+            }
+            return true;
+        }
+
+        function setHumanSkinTone(tone, btn) {
+            const palette = HUMAN_SKIN_TONES[tone] || HUMAN_SKIN_TONES.warm;
+            humanSkinTone = tone;
+            const map = {
+                humanSkinStop1: palette.s1,
+                humanSkinStop2: palette.s2,
+                humanSkinStop3: palette.s3,
+                humanSkinShadowStop1: palette.sh1,
+                humanSkinShadowStop2: palette.sh2
+            };
+            Object.entries(map).forEach(([id, val]) => {
+                const el = document.getElementById(id);
+                if (el) el.setAttribute('stop-color', val);
+            });
+            document.querySelectorAll('.skin-swatch').forEach(s => s.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        }
+
+        function toggleExactPhotoFabric(btn) {
+            useExactPhotoTexture = !useExactPhotoTexture;
+            if (btn) {
+                btn.classList.toggle('active', useExactPhotoTexture);
+                btn.textContent = useExactPhotoTexture ? '📸 Exact Print' : '🎨 Solid Color';
+            }
+            renderAvatarOutfit();
+        }
+
+        function updateHumanAnatomy(isFemale) {
+            const backHair = document.getElementById('humanBackHairLayer');
+            const frontHair = document.getElementById('humanFrontHairLayer');
+            const torsoPath = document.getElementById('humanTorsoPath');
+            if (!frontHair || !backHair || !torsoPath) return;
+
+            if (isFemale) {
+                backHair.innerHTML = `<path d="M148 34 Q180 14 212 34 L222 126 Q204 140 194 128 L166 128 Q156 140 138 126 Z" fill="url(#humanHairGrad)"/>`;
+                frontHair.innerHTML = `<path d="M150 54 Q150 20 180 19 Q210 20 210 54 Q202 36 184 31 Q168 33 150 54 Z" fill="url(#humanHairGrad)"/>`;
+                torsoPath.setAttribute('d', 'M130 112 Q180 107 230 112 L214 198 L222 224 Q180 230 138 224 L146 198 Z');
+            } else {
+                backHair.innerHTML = '';
+                frontHair.innerHTML = `<path d="M154 50 Q154 21 180 20 Q206 21 206 50 Q202 36 188 33 Q170 30 154 50 Z" fill="url(#humanHairGrad)"/>`;
+                torsoPath.setAttribute('d', 'M126 112 Q180 105 234 112 L222 222 Q180 228 138 222 Z');
+            }
         }
 
         function getAllAvailableCatalog() {
@@ -1558,7 +1760,7 @@
                 bottomId: botSel ? (botSel.value || null) : null,
                 shoesId: shoeSel ? (shoeSel.value || null) : null
             };
-            renderRoboOutfit();
+            renderAvatarOutfit();
             updateTrialBadge();
         }
 
@@ -1567,9 +1769,12 @@
             if (!grid) return;
 
             grid.innerHTML = TRIAL_PRESET_MODELS.map(model => {
-                const thumb = model.isRobo
-                    ? `<div class="trial-model-thumb" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a,#334155);color:#38bdf8;font-size:26px;">🤖</div>`
-                    : `<img src="${model.src}" alt="${model.name}" class="trial-model-thumb" loading="lazy">`;
+                let thumb = `<img src="${model.src}" alt="${model.name}" class="trial-model-thumb" loading="lazy">`;
+                if (model.isHuman) {
+                    thumb = `<div class="trial-model-thumb" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f5efe6,#d9c7b2);color:#20211e;font-size:26px;">🧍</div>`;
+                } else if (model.isRobo) {
+                    thumb = `<div class="trial-model-thumb" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a,#334155);color:#38bdf8;font-size:26px;">🤖</div>`;
+                }
                 return `
                     <div class="trial-model-card ${model.id === selectedModelId ? 'active' : ''}" onclick="selectTrialModel('${model.id}')">
                         ${thumb}
@@ -1578,23 +1783,33 @@
                 `;
             }).join('');
 
+            const humanWrap = document.getElementById('humanStageWrapper');
             const roboWrap = document.getElementById('roboStageWrapper');
             const roboPoseBar = document.getElementById('roboPoseBar');
             const photoBackdrop = document.querySelector('.trial-stage-backdrop');
             const photoGarment = document.getElementById('trialGarmentContainer');
 
-            if (isRoboActive()) {
+            if (isHumanActive()) {
+                if (humanWrap) humanWrap.classList.add('active');
+                if (roboWrap) roboWrap.classList.remove('active');
+                if (roboPoseBar) roboPoseBar.classList.remove('active');
+                if (photoBackdrop) photoBackdrop.style.display = 'none';
+                if (photoGarment) photoGarment.style.display = 'none';
+                renderAvatarOutfit();
+            } else if (isRoboActive()) {
+                if (humanWrap) humanWrap.classList.remove('active');
                 if (roboWrap) roboWrap.classList.add('active');
                 if (roboPoseBar) roboPoseBar.classList.add('active');
                 if (photoBackdrop) photoBackdrop.style.display = 'none';
                 if (photoGarment) photoGarment.style.display = 'none';
-                renderRoboOutfit();
+                renderAvatarOutfit();
             } else {
+                if (humanWrap) humanWrap.classList.remove('active');
                 if (roboWrap) roboWrap.classList.remove('active');
                 if (roboPoseBar) roboPoseBar.classList.remove('active');
                 if (photoBackdrop) photoBackdrop.style.display = 'block';
                 if (photoGarment) photoGarment.style.display = 'block';
-                const currentModel = TRIAL_PRESET_MODELS.find(m => m.id === selectedModelId && !m.isRobo) || TRIAL_PRESET_MODELS[2];
+                const currentModel = TRIAL_PRESET_MODELS.find(m => m.id === selectedModelId && !m.isRobo && !m.isHuman) || TRIAL_PRESET_MODELS[4];
                 if (currentModel && !customUserPhoto) {
                     document.getElementById('trialModelImg').src = currentModel.src;
                 }
@@ -1602,13 +1817,20 @@
             applyGarmentTransform();
         }
 
-        function renderRoboOutfit() {
-            const topLayer = document.getElementById('roboTopLayer');
-            const botLayer = document.getElementById('roboBottomLayer');
-            const shoesLayer = document.getElementById('roboShoesLayer');
-            const leftSleeve = document.getElementById('roboLeftSleeveOverlay');
-            const rightSleeve = document.getElementById('roboRightSleeveOverlay');
+        function renderAvatarOutfit() {
+            const humanMode = isHumanActive();
+            const prefix = humanMode ? 'human' : 'robo';
+            const topLayer = document.getElementById(`${prefix}TopLayer`);
+            const botLayer = document.getElementById(`${prefix}BottomLayer`);
+            const shoesLayer = document.getElementById(`${prefix}ShoesLayer`);
+            const leftSleeve = document.getElementById(`${prefix}LeftSleeveOverlay`);
+            const rightSleeve = document.getElementById(`${prefix}RightSleeveOverlay`);
+            const patternDefs = document.getElementById('humanPatternDefs');
             if (!topLayer || !botLayer || !shoesLayer) return;
+
+            if (humanMode) {
+                updateHumanAnatomy(selectedModelId === 'human-w');
+            }
 
             if (!trialGarmentVisible) {
                 topLayer.innerHTML = '';
@@ -1624,19 +1846,80 @@
             const botProd = catalog.find(p => String(p.id) === String(lookbookSelection.bottomId));
             const shoeProd = catalog.find(p => String(p.id) === String(lookbookSelection.shoesId));
 
-            // 1. Colors
+            const resolveProdImage = (prod) => {
+                if (!prod) return '';
+                if (currentProductData && String(prod.id) === String(currentProductData.id) && activeTrialImageOverride) {
+                    return activeTrialImageOverride;
+                }
+                return prod.image || '';
+            };
+
+            const topImgSrc = resolveProdImage(topProd);
+            const botImgSrc = resolveProdImage(botProd);
+            const shoeImgSrc = resolveProdImage(shoeProd);
+
+            const hasTopPhoto = isRealProductPhoto(topImgSrc);
+            const hasBotPhoto = isRealProductPhoto(botImgSrc);
+            const hasShoePhoto = isRealProductPhoto(shoeImgSrc);
+
+            // Show Exact Print toggle whenever any worn garment has a real raster product photo
+            const texToggleBtn = document.getElementById('humanTextureToggleBtn');
+            if (texToggleBtn) {
+                texToggleBtn.style.display = (hasTopPhoto || hasBotPhoto || hasShoePhoto) ? 'inline-block' : 'none';
+            }
+
+            // Build SVG <pattern> definitions for real raster product photos (exact texture on Human)
+            const tCut = detectGarmentCut(topProd);
+            if (patternDefs) {
+                let defsHtml = '';
+                if (humanMode && useExactPhotoTexture && hasTopPhoto) {
+                    const patH = tCut === 'dress' ? 256 : 124;
+                    defsHtml += `<pattern id="eprisTopPhotoPat" patternUnits="userSpaceOnUse" x="108" y="108" width="144" height="${patH}">
+                        <image href="${escapeHTML(topImgSrc)}" x="0" y="0" width="144" height="${patH}" preserveAspectRatio="xMidYMid slice"/>
+                    </pattern>`;
+                    defsHtml += `<pattern id="eprisSleevePhotoPat" patternUnits="userSpaceOnUse" x="80" y="110" width="200" height="165">
+                        <image href="${escapeHTML(topImgSrc)}" x="0" y="0" width="200" height="165" preserveAspectRatio="xMidYMid slice"/>
+                    </pattern>`;
+                }
+                if (humanMode && useExactPhotoTexture && hasBotPhoto) {
+                    defsHtml += `<pattern id="eprisBotPhotoPat" patternUnits="userSpaceOnUse" x="136" y="210" width="88" height="206">
+                        <image href="${escapeHTML(botImgSrc)}" x="0" y="0" width="88" height="206" preserveAspectRatio="xMidYMid slice"/>
+                    </pattern>`;
+                }
+                if (humanMode && useExactPhotoTexture && hasShoePhoto) {
+                    defsHtml += `<pattern id="eprisShoePhotoPat" patternUnits="userSpaceOnUse" x="134" y="412" width="92" height="36">
+                        <image href="${escapeHTML(shoeImgSrc)}" x="0" y="0" width="92" height="36" preserveAspectRatio="xMidYMid slice"/>
+                    </pattern>`;
+                }
+                patternDefs.innerHTML = defsHtml;
+            }
+
+            // 1. Resolve Colors & Photo Texture Fills
             const activeSlot = classifyCatalogSlot(currentProductData);
             const activeColorHex = getColorHex(selectedColor);
-            const topFill = activeSlot === 'top' ? activeColorHex : '#1f2937';
-            const topDark = adjustHexBrightness(topFill, -28);
-            const topLight = adjustHexBrightness(topFill, 26);
-            const topStroke = topFill.toLowerCase() === '#ffffff' ? '#94a3b8' : topDark;
+            const topColor = activeSlot === 'top' ? activeColorHex : '#1f2937';
+            const topDark = adjustHexBrightness(topColor, -28);
+            const topLight = adjustHexBrightness(topColor, 26);
+            const topStroke = topColor.toLowerCase() === '#ffffff' ? '#94a3b8' : topDark;
 
-            const botFill = activeSlot === 'bottom' ? activeColorHex : (detectGarmentCut(botProd) === 'jeans' ? '#1e3a8a' : '#334155');
-            const botDark = adjustHexBrightness(botFill, -24);
-            const shoeFill = activeSlot === 'shoes' ? activeColorHex : '#111827';
+            const primaryTopColor = (topProd && Array.isArray(topProd.colors) && topProd.colors[0]) ? String(topProd.colors[0]).toLowerCase() : '';
+            const applyTintOverPhoto = activeSlot === 'top' && primaryTopColor && selectedColor.toLowerCase() !== primaryTopColor;
 
-            // 2. Render Shoes on Robo Feet
+            const useTopPat = humanMode && useExactPhotoTexture && hasTopPhoto;
+            const useBotPat = humanMode && useExactPhotoTexture && hasBotPhoto;
+            const useShoePat = humanMode && useExactPhotoTexture && hasShoePhoto;
+
+            const topFill = useTopPat ? 'url(#eprisTopPhotoPat)' : topColor;
+            const sleeveFill = useTopPat ? 'url(#eprisSleevePhotoPat)' : topColor;
+
+            const botColor = activeSlot === 'bottom' ? activeColorHex : (detectGarmentCut(botProd) === 'jeans' ? '#1e3a8a' : '#334155');
+            const botDark = adjustHexBrightness(botColor, -24);
+            const botFill = useBotPat ? 'url(#eprisBotPhotoPat)' : botColor;
+
+            const shoeColor = activeSlot === 'shoes' ? activeColorHex : '#111827';
+            const shoeFill = useShoePat ? 'url(#eprisShoePhotoPat)' : shoeColor;
+
+            // 2. Render Shoes
             if (shoeProd) {
                 const sCut = detectGarmentCut(shoeProd);
                 if (sCut === 'formal_shoes') {
@@ -1661,7 +1944,7 @@
                 shoesLayer.innerHTML = '';
             }
 
-            // 3. Render Bottoms on Robo Legs
+            // 3. Render Bottoms
             if (botProd) {
                 const bCut = detectGarmentCut(botProd);
                 if (bCut === 'shorts') {
@@ -1690,10 +1973,9 @@
                 botLayer.innerHTML = '';
             }
 
-            // 4. Render Top / Dress / Jacket / Hoodie / Shirt WORN ON ROBO
-            const tCut = detectGarmentCut(topProd);
-            const isWomenRobo = selectedModelId === 'robo-w';
-            const waistIn = isWomenRobo ? 12 : 0;
+            // 4. Render Top / Dress / Jacket / Hoodie / Shirt WORN ON AVATAR
+            const isWomenAvatar = selectedModelId === 'human-w' || selectedModelId === 'robo-w';
+            const waistIn = isWomenAvatar ? 12 : 0;
 
             let topSvg = '';
             let lSleeveSvg = '';
@@ -1701,39 +1983,48 @@
             const isLongSleeve = ['formal', 'hoodie', 'jacket', 'blazer'].includes(tCut);
 
             if (isLongSleeve) {
-                lSleeveSvg = `<path d="M100 120 Q114 114 126 124 L106 270 L84 268 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.2"/>
+                lSleeveSvg = `<path d="M100 120 Q114 114 126 124 L106 270 L84 268 Z" fill="${sleeveFill}" stroke="${topStroke}" stroke-width="1.2"/>
                               <rect x="83" y="262" width="23" height="8" rx="2" fill="${topDark}"/>`;
-                rSleeveSvg = `<path d="M234 124 Q246 114 260 120 L276 268 L254 270 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.2"/>
+                rSleeveSvg = `<path d="M234 124 Q246 114 260 120 L276 268 L254 270 Z" fill="${sleeveFill}" stroke="${topStroke}" stroke-width="1.2"/>
                               <rect x="254" y="262" width="23" height="8" rx="2" fill="${topDark}"/>`;
             } else if (tCut !== 'dress') {
-                lSleeveSvg = `<path d="M103 120 Q116 112 128 122 L120 176 L94 170 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.2"/>`;
-                rSleeveSvg = `<path d="M232 122 Q244 112 257 120 L266 170 L240 176 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.2"/>`;
+                lSleeveSvg = `<path d="M103 120 Q116 112 128 122 L120 176 L94 170 Z" fill="${sleeveFill}" stroke="${topStroke}" stroke-width="1.2"/>`;
+                rSleeveSvg = `<path d="M232 122 Q244 112 257 120 L266 170 L240 176 Z" fill="${sleeveFill}" stroke="${topStroke}" stroke-width="1.2"/>`;
             } else {
-                // Dress short flutter sleeves
-                lSleeveSvg = `<path d="M105 120 Q118 112 128 122 L122 158 L98 152 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.2"/>`;
-                rSleeveSvg = `<path d="M232 122 Q242 112 255 120 L262 152 L238 158 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.2"/>`;
+                lSleeveSvg = `<path d="M105 120 Q118 112 128 122 L122 158 L98 152 Z" fill="${sleeveFill}" stroke="${topStroke}" stroke-width="1.2"/>`;
+                rSleeveSvg = `<path d="M232 122 Q242 112 255 120 L262 152 L238 158 Z" fill="${sleeveFill}" stroke="${topStroke}" stroke-width="1.2"/>`;
             }
 
+            let torsoShapeD = `M124 112 Q180 128 236 112 L${222 - waistIn} 220 Q180 224 ${138 + waistIn} 220 Z`;
             if (tCut === 'dress') {
+                torsoShapeD = `M126 112 Q180 128 234 112 L212 208 L248 352 Q180 368 112 352 L148 208 Z`;
                 topSvg = `
-                    <path d="M126 112 Q180 128 234 112 L212 208 L248 352 Q180 368 112 352 L148 208 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>
+                    <path d="${torsoShapeD}" fill="${topColor}" stroke="${topStroke}" stroke-width="1.5"/>
+                    ${useTopPat ? `<path d="${torsoShapeD}" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>` : ''}
+                    ${useTopPat && applyTintOverPhoto ? `<path d="${torsoShapeD}" fill="${topColor}" opacity="0.34" style="mix-blend-mode:multiply;"/>` : ''}
                     <path d="M148 206 Q180 214 212 206" fill="none" stroke="${topLight}" stroke-width="2.5"/>
                     <path d="M148 248 Q180 258 216 248" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
                     <path d="M132 302 Q180 314 232 302" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
                 `;
             } else if (tCut === 'hoodie') {
+                torsoShapeD = `M124 112 Q180 122 236 112 L${224 - waistIn} 218 Q180 224 ${136 + waistIn} 218 Z`;
                 topSvg = `
                     <path d="M144 96 Q180 76 216 96 L226 118 Q180 128 134 118 Z" fill="${topDark}" stroke="${topStroke}" stroke-width="1.2"/>
-                    <path d="M124 112 Q180 122 236 112 L${224 - waistIn} 218 Q180 224 ${136 + waistIn} 218 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>
+                    <path d="${torsoShapeD}" fill="${topColor}" stroke="${topStroke}" stroke-width="1.5"/>
+                    ${useTopPat ? `<path d="${torsoShapeD}" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>` : ''}
+                    ${useTopPat && applyTintOverPhoto ? `<path d="${torsoShapeD}" fill="${topColor}" opacity="0.34" style="mix-blend-mode:multiply;"/>` : ''}
                     <line x1="170" y1="120" x2="170" y2="152" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
                     <line x1="190" y1="120" x2="190" y2="152" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M150 176 L210 176 L216 210 L144 210 Z" fill="${topDark}" opacity="0.7" stroke="${topStroke}" stroke-width="1"/>
+                    <path d="M150 176 L210 176 L216 210 L144 210 Z" fill="${topDark}" opacity="${useTopPat ? '0.28' : '0.7'}" stroke="${topStroke}" stroke-width="1"/>
                     <rect x="${136 + waistIn}" y="210" width="${88 - waistIn * 2}" height="10" rx="2" fill="${topDark}"/>
                 `;
             } else if (tCut === 'jacket' || tCut === 'blazer') {
                 const isBlazer = tCut === 'blazer';
+                torsoShapeD = `M124 112 Q180 118 236 112 L${224 - waistIn} 222 Q180 226 ${136 + waistIn} 222 Z`;
                 topSvg = `
-                    <path d="M124 112 Q180 118 236 112 L${224 - waistIn} 222 Q180 226 ${136 + waistIn} 222 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>
+                    <path d="${torsoShapeD}" fill="${topColor}" stroke="${topStroke}" stroke-width="1.5"/>
+                    ${useTopPat ? `<path d="${torsoShapeD}" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>` : ''}
+                    ${useTopPat && applyTintOverPhoto ? `<path d="${torsoShapeD}" fill="${topColor}" opacity="0.34" style="mix-blend-mode:multiply;"/>` : ''}
                     <path d="M164 114 L180 162 L196 114 Z" fill="#ffffff" opacity="0.9"/>
                     <polygon points="154,112 180,164 162,164 146,128" fill="${topLight}" stroke="${topStroke}" stroke-width="1"/>
                     <polygon points="206,112 180,164 198,164 214,128" fill="${topLight}" stroke="${topStroke}" stroke-width="1"/>
@@ -1742,13 +2033,16 @@
                         <circle cx="180" cy="176" r="2.5" fill="#94a3b8"/>
                         <circle cx="180" cy="194" r="2.5" fill="#94a3b8"/>
                     ` : `
-                        <rect x="144" y="144" width="22" height="22" rx="2" fill="${topDark}" opacity="0.55" stroke="${topLight}" stroke-width="0.8"/>
-                        <rect x="194" y="144" width="22" height="22" rx="2" fill="${topDark}" opacity="0.55" stroke="${topLight}" stroke-width="0.8"/>
+                        <rect x="144" y="144" width="22" height="22" rx="2" fill="${topDark}" opacity="0.35" stroke="${topLight}" stroke-width="0.8"/>
+                        <rect x="194" y="144" width="22" height="22" rx="2" fill="${topDark}" opacity="0.35" stroke="${topLight}" stroke-width="0.8"/>
                     `}
                 `;
             } else if (tCut === 'polo' || tCut === 'formal') {
+                torsoShapeD = `M124 112 Q180 116 236 112 L${222 - waistIn} 220 Q180 224 ${138 + waistIn} 220 Z`;
                 topSvg = `
-                    <path d="M124 112 Q180 116 236 112 L${222 - waistIn} 220 Q180 224 ${138 + waistIn} 220 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>
+                    <path d="${torsoShapeD}" fill="${topColor}" stroke="${topStroke}" stroke-width="1.5"/>
+                    ${useTopPat ? `<path d="${torsoShapeD}" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>` : ''}
+                    ${useTopPat && applyTintOverPhoto ? `<path d="${torsoShapeD}" fill="${topColor}" opacity="0.34" style="mix-blend-mode:multiply;"/>` : ''}
                     <polygon points="156,108 180,126 164,134" fill="${topLight}" stroke="${topStroke}" stroke-width="1"/>
                     <polygon points="204,108 180,126 196,134" fill="${topLight}" stroke="${topStroke}" stroke-width="1"/>
                     <line x1="180" y1="126" x2="180" y2="${tCut === 'formal' ? 220 : 158}" stroke="${topDark}" stroke-width="1.8"/>
@@ -1757,11 +2051,12 @@
                     ${tCut === 'formal' ? '<circle cx="180" cy="166" r="2" fill="#e2e8f0"/><circle cx="180" cy="182" r="2" fill="#e2e8f0"/>' : ''}
                 `;
             } else {
-                // T-Shirt or Women's Top
                 topSvg = `
-                    <path d="M124 112 Q180 128 236 112 L${222 - waistIn} 220 Q180 224 ${138 + waistIn} 220 Z" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>
-                    <path d="M156 112 Q180 132 204 112" fill="none" stroke="${topLight}" stroke-width="3.5" stroke-linecap="round"/>
-                    <text x="196" y="150" fill="${topLight}" font-family="Arial, sans-serif" font-size="7" font-weight="bold" letter-spacing="1" opacity="0.75">EPRIS</text>
+                    <path d="${torsoShapeD}" fill="${topColor}" stroke="${topStroke}" stroke-width="1.5"/>
+                    ${useTopPat ? `<path d="${torsoShapeD}" fill="${topFill}" stroke="${topStroke}" stroke-width="1.5"/>` : ''}
+                    ${useTopPat && applyTintOverPhoto ? `<path d="${torsoShapeD}" fill="${topColor}" opacity="0.34" style="mix-blend-mode:multiply;"/>` : ''}
+                    <path d="M156 112 Q180 132 204 112" fill="none" stroke="${topLight}" stroke-width="3.2" stroke-linecap="round"/>
+                    ${useTopPat ? '' : `<text x="196" y="150" fill="${topLight}" font-family="Arial, sans-serif" font-size="7" font-weight="bold" letter-spacing="1" opacity="0.75">EPRIS</text>`}
                 `;
             }
 
@@ -1770,23 +2065,31 @@
             if (rightSleeve) rightSleeve.innerHTML = rSleeveSvg;
         }
 
+        const renderRoboOutfit = renderAvatarOutfit;
+
         function setRoboPose(pose, btn) {
             roboPose = pose;
-            const svg = document.getElementById('roboSvg');
-            document.querySelectorAll('.robo-pose-btn[onclick^="setRoboPose"]').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-            if (svg) {
+            document.querySelectorAll('.robo-pose-btn[onclick^="setRoboPose"]').forEach(b => {
+                b.classList.toggle('active', b.textContent.trim().toLowerCase() === pose.toLowerCase());
+            });
+            ['humanSvg', 'roboSvg'].forEach(id => {
+                const svg = document.getElementById(id);
+                if (!svg) return;
                 svg.classList.remove('pose-runway', 'pose-power');
                 if (pose === 'runway') svg.classList.add('pose-runway');
                 else if (pose === 'power') svg.classList.add('pose-power');
-            }
+            });
         }
 
         function toggleRoboMirror(btn) {
             roboMirrored = !roboMirrored;
-            if (btn) btn.classList.toggle('active', roboMirrored);
-            const svg = document.getElementById('roboSvg');
-            if (svg) svg.classList.toggle('pose-mirror', roboMirrored);
+            document.querySelectorAll('.robo-pose-btn[onclick^="toggleRoboMirror"]').forEach(b => {
+                b.classList.toggle('active', roboMirrored);
+            });
+            ['humanSvg', 'roboSvg'].forEach(id => {
+                const svg = document.getElementById(id);
+                if (svg) svg.classList.toggle('pose-mirror', roboMirrored);
+            });
         }
 
         function saveCurrentRoboLook() {
@@ -1940,7 +2243,7 @@
             });
             document.getElementById('selectedColor').textContent = color;
             updateTrialBadge();
-            if (isRoboActive()) renderRoboOutfit();
+            if (isSvgAvatarActive()) renderAvatarOutfit();
         }
 
         function updateTrialColorUI(color) {
@@ -1965,7 +2268,7 @@
                     garment.style.filter = 'drop-shadow(0 8px 18px rgba(0,0,0,0.22))';
                 }
             }
-            if (isRoboActive()) renderRoboOutfit();
+            if (isSvgAvatarActive()) renderAvatarOutfit();
         }
 
         function selectTrialSize(size) {
@@ -2013,7 +2316,7 @@
         function updateTrialBadge() {
             const badge = document.getElementById('trialBadgeText');
             if (badge) {
-                const modeLabel = isRoboActive() ? '🤖 Robo Fit' : 'Live Fit';
+                const modeLabel = isHumanActive() ? '🧍 Human Fit' : (isRoboActive() ? '🤖 Robo Fit' : 'Live Fit');
                 badge.textContent = `${modeLabel}: Size ${selectedSize} • ${selectedColor}`;
             }
         }
@@ -2035,7 +2338,7 @@
             document.getElementById('trialOpacitySlider').value = 92;
             document.getElementById('trialOpacityVal').textContent = '92%';
             applyGarmentTransform();
-            if (isRoboActive()) renderRoboOutfit();
+            if (isSvgAvatarActive()) renderAvatarOutfit();
         }
 
         function onScaleChange(val) {
@@ -2052,8 +2355,8 @@
 
         function toggleBeforeAfter() {
             trialGarmentVisible = !trialGarmentVisible;
-            if (isRoboActive()) {
-                renderRoboOutfit();
+            if (isSvgAvatarActive()) {
+                renderAvatarOutfit();
             } else {
                 const container = document.getElementById('trialGarmentContainer');
                 if (container) {
@@ -2064,13 +2367,16 @@
 
         function applyGarmentTransform() {
             const scaleFactor = trialScale / 100;
-            const roboTopScale = document.getElementById('roboTopScaleGroup');
-            if (roboTopScale) {
-                const sX = (0.94 + (scaleFactor - 1) * 0.6).toFixed(3);
-                const sY = (0.98 + (scaleFactor - 1) * 0.35).toFixed(3);
-                roboTopScale.setAttribute('transform', `translate(${180 + trialNudgeX * 0.5},${170 + trialNudgeY * 0.5}) scale(${sX}, ${sY}) translate(-180,-170)`);
-                roboTopScale.style.opacity = (trialOpacity / 100).toString();
-            }
+            const sX = (0.94 + (scaleFactor - 1) * 0.6).toFixed(3);
+            const sY = (0.98 + (scaleFactor - 1) * 0.35).toFixed(3);
+            const tfVal = `translate(${180 + trialNudgeX * 0.5},${170 + trialNudgeY * 0.5}) scale(${sX}, ${sY}) translate(-180,-170)`;
+            ['humanTopScaleGroup', 'roboTopScaleGroup'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.setAttribute('transform', tfVal);
+                    el.style.opacity = (trialOpacity / 100).toString();
+                }
+            });
 
             const container = document.getElementById('trialGarmentContainer');
             if (!container) return;
@@ -2099,13 +2405,14 @@
                 ctx.fillRect(0, canvas.height - 40, canvas.width, 40);
                 ctx.fillStyle = '#d4fa42';
                 ctx.font = 'bold 11px sans-serif';
-                ctx.fillText(isRoboActive() ? 'EPRIS ATELIER • ROBO VIRTUAL TRIAL' : 'EPRIS ATELIER • FREE VIRTUAL TRIAL', 18, canvas.height - 15);
+                const wmTitle = isHumanActive() ? 'EPRIS ATELIER • HUMAN VIRTUAL TRIAL' : (isRoboActive() ? 'EPRIS ATELIER • ROBO VIRTUAL TRIAL' : 'EPRIS ATELIER • FREE VIRTUAL TRIAL');
+                ctx.fillText(wmTitle, 18, canvas.height - 15);
                 ctx.fillStyle = '#ffffff';
                 ctx.font = '11px sans-serif';
                 ctx.fillText(`${selectedColor} | Size ${selectedSize}`, canvas.width - 130, canvas.height - 15);
 
                 const link = document.createElement('a');
-                link.download = `epris-robo-trial-${getProductIdFromURL()}.png`;
+                link.download = `epris-virtual-trial-${getProductIdFromURL()}.png`;
                 link.href = canvas.toDataURL('image/png');
                 link.click();
                 if (typeof showToast === 'function') {
@@ -2113,8 +2420,8 @@
                 }
             };
 
-            if (isRoboActive()) {
-                const svgEl = document.getElementById('roboSvg');
+            if (isSvgAvatarActive()) {
+                const svgEl = document.getElementById(isHumanActive() ? 'humanSvg' : 'roboSvg');
                 if (svgEl) {
                     const xml = new XMLSerializer().serializeToString(svgEl);
                     const svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
