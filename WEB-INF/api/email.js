@@ -89,7 +89,7 @@ function template(content) {
   <div class="header"><h1>EPR<span>I</span>S</h1></div>
   <div class="body">${content}</div>
   <div class="footer">
-    EPRIS Fashion Store &nbsp;|&nbsp; support@epris.com &nbsp;|&nbsp; +91 7981512162<br>
+    EPRIS Fashion Store &nbsp;|&nbsp; rakeshreddy7170@gmail.com &nbsp;|&nbsp; +91 7981512162<br>
     <small>You received this email because you placed an order on EPRIS.</small>
   </div>
 </div>
