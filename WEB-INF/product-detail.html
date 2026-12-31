@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f0efe9">
+    <meta name="theme-color" content="#ffffff">
     <title>Product Details | EPRIS Fashion Store</title>
     <link rel="stylesheet" href="style.css?v=3">
     <link rel="stylesheet" href="product-detail-concept.css?v=3">
@@ -28,19 +28,34 @@
             </ul>
             <div class="nav-icons">
                 <button onclick="searchProduct()" title="Search" aria-label="Search">
-                    <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#111111" fill-rule="evenodd" clip-rule="evenodd" d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l4.531 4.531a1.25 1.25 0 0 0 1.768-1.768l-4.531-4.531A8.5 8.5 0 0 0 10.5 2Z"/><circle cx="10.5" cy="10.5" r="4.5" fill="#111111" stroke="#ffffff" stroke-width="1.4"/></svg>
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#111111" fill-rule="evenodd" clip-rule="evenodd"
+                            d="M10.5 2a8.5 8.5 0 1 0 5.262 15.176l4.531 4.531a1.25 1.25 0 0 0 1.768-1.768l-4.531-4.531A8.5 8.5 0 0 0 10.5 2Z" />
+                        <circle cx="10.5" cy="10.5" r="4.5" fill="#111111" stroke="#ffffff" stroke-width="1.4" />
+                    </svg>
                     <span class="nav-icon-label">Search</span>
                 </button>
                 <button onclick="login()" title="Profile" aria-label="Profile">
-                    <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5" fill="#111111"/><path d="M4 20.5c0-4.2 3.6-7 8-7s8 2.8 8 7v.5H4v-.5z" fill="#111111"/></svg>
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="7.5" r="4.5" fill="#111111" />
+                        <path d="M4 20.5c0-4.2 3.6-7 8-7s8 2.8 8 7v.5H4v-.5z" fill="#111111" />
+                    </svg>
                     <span class="nav-icon-label">Profile</span>
                 </button>
                 <button onclick="toggleWishlist()" title="Wishlist" aria-label="Wishlist">
-                    <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#111111"/></svg>
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                            fill="#111111" />
+                    </svg>
                     <span class="nav-icon-label">Wishlist</span>
                 </button>
                 <button onclick="showCart()" title="Shopping Bag" aria-label="Bag">
-                    <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7V5.8A3.5 3.5 0 0 1 12 2.3a3.5 3.5 0 0 1 3.5 3.5V7h2.7a1.5 1.5 0 0 1 1.49 1.33l1.1 10.5A2 2 0 0 1 18.8 21H5.2a2 2 0 0 1-1.99-2.17l1.1-10.5A1.5 1.5 0 0 1 5.8 7h2.7Zm1.8 0h3.4V5.8a1.7 1.7 0 0 0-3.4 0V7Z" fill="#111111"/></svg>
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M8.5 7V5.8A3.5 3.5 0 0 1 12 2.3a3.5 3.5 0 0 1 3.5 3.5V7h2.7a1.5 1.5 0 0 1 1.49 1.33l1.1 10.5A2 2 0 0 1 18.8 21H5.2a2 2 0 0 1-1.99-2.17l1.1-10.5A1.5 1.5 0 0 1 5.8 7h2.7Zm1.8 0h3.4V5.8a1.7 1.7 0 0 0-3.4 0V7Z"
+                            fill="#111111" />
+                    </svg>
                     <span class="nav-icon-label">Bag</span>
                     <span id="navCartCount" class="nav-badge-count">0</span>
                 </button>
@@ -50,7 +65,8 @@
 
     <!-- Breadcrumb -->
     <div class="breadcrumb product-breadcrumb">
-        <a href="index.html">Home</a> / <span id="breadcrumbCategory">Collection</span> / <span id="productTitle">Loading...</span>
+        <a href="index.html">Home</a> / <span id="breadcrumbCategory">Collection</span> / <span
+            id="productTitle">Loading...</span>
     </div>
 
     <!-- Product Detail Section -->
@@ -69,13 +85,14 @@
             <div class="product-info product-editorial-info">
                 <p class="product-overline"><span></span> A considered essential</p>
                 <h1 id="productName">Loading product...</h1>
-                
+
                 <div class="product-rating" style="justify-content:space-between; flex-wrap:wrap;">
                     <div style="display:flex; align-items:center; gap:8px;">
                         <span class="stars" id="headerProductStars">★★★★★</span>
                         <span class="rating-text">Loading rating...</span>
                     </div>
-                    <button type="button" class="share-product-btn" onclick="shareCurrentProduct()" title="Share this product">📤 Share</button>
+                    <button type="button" class="share-product-btn" onclick="shareCurrentProduct()"
+                        title="Share this product">📤 Share</button>
                 </div>
 
                 <div class="product-price">
@@ -91,17 +108,25 @@
                         <strong>Available Offers</strong>
                     </div>
                     <ul class="offers-list">
-                        <li><strong>Bank Offer:</strong> 10% Instant Discount on HDFC & ICICI Bank Cards on orders above ₹1,499. <a href="javascript:void(0)" onclick="alert('Bank Offer T&C: Maximum discount ₹750 per card. Valid on all prepaid card transactions.')">T&C</a></li>
-                        <li><strong>UPI Offer:</strong> Flat ₹50 Instant Cashback with Google Pay / PhonePe QR scan.</li>
-                        <li><strong>Special Coupon:</strong> Extra ₹500 off using coupon code <code>EPRIS500</code> at checkout.</li>
-                        <li><strong>Combo Offer:</strong> Buy 2 or more luxury essentials and save an extra 10% automatically.</li>
+                        <li><strong>Bank Offer:</strong> 10% Instant Discount on HDFC & ICICI Bank Cards on orders above
+                            ₹1,499. <a href="javascript:void(0)"
+                                onclick="alert('Bank Offer T&C: Maximum discount ₹750 per card. Valid on all prepaid card transactions.')">T&C</a>
+                        </li>
+                        <li><strong>UPI Offer:</strong> Flat ₹50 Instant Cashback with Google Pay / PhonePe QR scan.
+                        </li>
+                        <li><strong>Special Coupon:</strong> Extra ₹500 off using coupon code <code>EPRIS500</code> at
+                            checkout.</li>
+                        <li><strong>Combo Offer:</strong> Buy 2 or more luxury essentials and save an extra 10%
+                            automatically.</li>
                     </ul>
                 </div>
 
                 <!-- Free Virtual Trial Feature Hero Pill -->
-                <div class="trial-hero-pill" onclick="openVirtualTrial()" role="button" tabindex="0" aria-label="Open Free Virtual Trial Room">
+                <div class="trial-hero-pill" onclick="openVirtualTrial()" role="button" tabindex="0"
+                    aria-label="Open Free Virtual Trial Room">
                     <span class="trial-sparkle">✨</span>
-                    <span class="trial-pill-text"><strong>Free Virtual Trial Available:</strong> Try this on our diverse models or upload your photo</span>
+                    <span class="trial-pill-text"><strong>Free Virtual Trial Available:</strong> Try this on our diverse
+                        models or upload your photo</span>
                     <span class="trial-pill-action">Try On Free →</span>
                 </div>
 
@@ -113,11 +138,16 @@
                 <div class="product-option">
                     <label>Select Color:</label>
                     <div class="color-options">
-                        <button class="color-btn active" style="background-color: #000" onclick="selectColor(this, 'Black')" title="Black"></button>
-                        <button class="color-btn" style="background-color: #fff; border: 2px solid #ddd" onclick="selectColor(this, 'White')" title="White"></button>
-                        <button class="color-btn" style="background-color: #1e90ff" onclick="selectColor(this, 'Blue')" title="Blue"></button>
-                        <button class="color-btn" style="background-color: #ff6b6b" onclick="selectColor(this, 'Red')" title="Red"></button>
-                        <button class="color-btn" style="background-color: #95a5a6" onclick="selectColor(this, 'Gray')" title="Gray"></button>
+                        <button class="color-btn active" style="background-color: #000"
+                            onclick="selectColor(this, 'Black')" title="Black"></button>
+                        <button class="color-btn" style="background-color: #fff; border: 2px solid #ddd"
+                            onclick="selectColor(this, 'White')" title="White"></button>
+                        <button class="color-btn" style="background-color: #1e90ff" onclick="selectColor(this, 'Blue')"
+                            title="Blue"></button>
+                        <button class="color-btn" style="background-color: #ff6b6b" onclick="selectColor(this, 'Red')"
+                            title="Red"></button>
+                        <button class="color-btn" style="background-color: #95a5a6" onclick="selectColor(this, 'Gray')"
+                            title="Gray"></button>
                     </div>
                     <p class="selected-color">Selected: <span id="selectedColor">Black</span></p>
                 </div>
@@ -129,7 +159,8 @@
                 <div class="product-option">
                     <div class="size-header-row">
                         <label style="margin-bottom:0;">Select Size:</label>
-                        <button type="button" class="size-guide-trigger" onclick="openSizeGuide()">📏 Size Guide &amp; Fit Finder</button>
+                        <button type="button" class="size-guide-trigger" onclick="openSizeGuide()">📏 Size Guide &amp;
+                            Fit Finder</button>
                     </div>
                     <div class="size-options">
                         <button class="size-btn" onclick="selectSize(this, 'XS')">XS</button>
@@ -140,7 +171,9 @@
                         <button class="size-btn" onclick="selectSize(this, 'XXL')">XXL</button>
                     </div>
                     <p class="selected-size">Selected: <span id="selectedSize">M</span></p>
-                    <p class="fit-recommendation-text">💡 <span id="productFitNote">Regular fit. Model is 6'1" wearing size M.</span> <a href="javascript:void(0)" onclick="openVirtualTrial()" class="trial-link-accent">See 3D Fit Preview</a></p>
+                    <p class="fit-recommendation-text">💡 <span id="productFitNote">Regular fit. Model is 6'1" wearing
+                            size M.</span> <a href="javascript:void(0)" onclick="openVirtualTrial()"
+                            class="trial-link-accent">See 3D Fit Preview</a></p>
                 </div>
 
                 <!-- Quantity -->
@@ -166,10 +199,12 @@
                 <!-- Add to Cart & Wishlist -->
                 <div class="product-actions">
                     <button class="add-to-cart-btn" onclick="addProductToCart()">🛒 Add to Cart</button>
-                    <button class="buy-now-upi-btn" onclick="buyNowWithUpi()" style="flex: 1; min-width: 170px; padding: 14px; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: white; border: none; border-radius: 6px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);">
+                    <button class="buy-now-upi-btn" onclick="buyNowWithUpi()"
+                        style="flex: 1; min-width: 170px; padding: 14px; background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: white; border: none; border-radius: 6px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);">
                         ⚡ Buy Now with UPI QR
                     </button>
-                    <button class="virtual-trial-action-btn" type="button" onclick="openVirtualTrial()" title="Try on virtually for free">
+                    <button class="virtual-trial-action-btn" type="button" onclick="openVirtualTrial()"
+                        title="Try on virtually for free">
                         <span class="trial-icon">🪞</span> Free Virtual Trial
                     </button>
                     <button class="wishlist-btn" id="wishlistBtn" onclick="addToWishlist()">❤️ Add to Wishlist</button>
@@ -182,7 +217,8 @@
                         <li><strong>Category:</strong> <span id="productCategory">—</span></li>
                         <li><strong>Availability:</strong> <span id="productAvailability">Checking stock...</span></li>
                         <li><strong>Product:</strong> <span id="productDetailsName">Loading...</span></li>
-                        <li><strong>Free Virtual Trial:</strong> Available for instant fit testing with zero payment</li>
+                        <li><strong>Free Virtual Trial:</strong> Available for instant fit testing with zero payment
+                        </li>
                         <li><strong>Shipping:</strong> Free shipping on orders above ₹500</li>
                         <li><strong>Returns:</strong> 30-day money-back guarantee</li>
                     </ul>
@@ -194,20 +230,45 @@
                     <h3>Product Specifications</h3>
                     <table class="epris-specs-table">
                         <tbody id="eprisSpecsBody">
-                            <tr><td class="spec-label">Fabric</td><td class="spec-value" id="specFabric">100% Breathable Organic Cotton</td></tr>
-                            <tr><td class="spec-label">Fit</td><td class="spec-value" id="specFit">Tailored Slim / Modern Regular Fit</td></tr>
-                            <tr><td class="spec-label">Pattern</td><td class="spec-value" id="specPattern">Solid Luxe Minimalist</td></tr>
-                            <tr><td class="spec-label">Sleeve Type</td><td class="spec-value" id="specSleeve">Short / Half Sleeve</td></tr>
-                            <tr><td class="spec-label">Collar / Neck</td><td class="spec-value" id="specCollar">Classic Ribbed Crew Neck</td></tr>
-                            <tr><td class="spec-label">Occasion</td><td class="spec-value" id="specOccasion">Casual &amp; Smart Everyday</td></tr>
-                            <tr><td class="spec-label">Care Instructions</td><td class="spec-value" id="specCare">Machine wash cold with like colors, gentle cycle</td></tr>
-                            <tr><td class="spec-label">Country of Origin</td><td class="spec-value">India</td></tr>
+                            <tr>
+                                <td class="spec-label">Fabric</td>
+                                <td class="spec-value" id="specFabric">100% Breathable Organic Cotton</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Fit</td>
+                                <td class="spec-value" id="specFit">Tailored Slim / Modern Regular Fit</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Pattern</td>
+                                <td class="spec-value" id="specPattern">Solid Luxe Minimalist</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Sleeve Type</td>
+                                <td class="spec-value" id="specSleeve">Short / Half Sleeve</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Collar / Neck</td>
+                                <td class="spec-value" id="specCollar">Classic Ribbed Crew Neck</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Occasion</td>
+                                <td class="spec-value" id="specOccasion">Casual &amp; Smart Everyday</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Care Instructions</td>
+                                <td class="spec-value" id="specCare">Machine wash cold with like colors, gentle cycle
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Country of Origin</td>
+                                <td class="spec-value">India</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
 
 
-                
+
                 <!-- Pincode Delivery Availability Checker (Flipkart Feature in EPRIS Style) -->
                 <div class="epris-pincode-checker">
                     <div class="pincode-title-row">
@@ -215,7 +276,8 @@
                         <span id="pincodeCityBadge" style="font-size:11px; color:#16a34a; font-weight:700;"></span>
                     </div>
                     <div class="pincode-input-row">
-                        <input type="text" id="deliveryPincodeInput" maxlength="6" placeholder="Enter 6-digit Pincode (e.g. 560001)">
+                        <input type="text" id="deliveryPincodeInput" maxlength="6"
+                            placeholder="Enter 6-digit Pincode (e.g. 560001)">
                         <button type="button" id="checkPincodeBtn" onclick="checkDeliveryPincode()">Check</button>
                     </div>
                     <div id="pincodeStatusMessage" class="pincode-status-message"></div>
@@ -231,7 +293,8 @@
                             <p class="info-subtitle">Orders over ₹500</p>
                         </div>
                     </div>
-                    <div class="info-item" onclick="openVirtualTrial()" style="cursor: pointer;" title="Open Free Virtual Trial">
+                    <div class="info-item" onclick="openVirtualTrial()" style="cursor: pointer;"
+                        title="Open Free Virtual Trial">
                         <span class="info-icon">🪞</span>
                         <div>
                             <p class="info-title">Free Virtual Fitting</p>
@@ -276,32 +339,43 @@
                 <div class="big-score-box">
                     <div class="score" id="summaryScore">4.8</div>
                     <div class="stars" id="summaryStars">★★★★★</div>
-                    <p class="count-sub"><span id="summaryRatingCount">0</span> Ratings &amp; <span id="summaryReviewCount">0</span> Reviews</p>
+                    <p class="count-sub"><span id="summaryRatingCount">0</span> Ratings &amp; <span
+                            id="summaryReviewCount">0</span> Reviews</p>
                 </div>
                 <div class="epris-rating-bars" id="eprisRatingBars">
                     <div class="epris-rating-bar-row">
                         <span class="star-label">5 ★</span>
-                        <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 0%;"></div>
+                        </div>
                         <span class="bar-pct">0%</span>
                     </div>
                     <div class="epris-rating-bar-row">
                         <span class="star-label">4 ★</span>
-                        <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 0%;"></div>
+                        </div>
                         <span class="bar-pct">0%</span>
                     </div>
                     <div class="epris-rating-bar-row">
                         <span class="star-label">3 ★</span>
-                        <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 0%;"></div>
+                        </div>
                         <span class="bar-pct">0%</span>
                     </div>
                     <div class="epris-rating-bar-row">
                         <span class="star-label">2 ★</span>
-                        <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 0%;"></div>
+                        </div>
                         <span class="bar-pct">0%</span>
                     </div>
                     <div class="epris-rating-bar-row">
                         <span class="star-label">1 ★</span>
-                        <div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width: 0%;"></div>
+                        </div>
                         <span class="bar-pct">0%</span>
                     </div>
                 </div>
@@ -331,21 +405,28 @@
                     </div>
                     <div class="form-group">
                         <label for="reviewText">Your Review</label>
-                        <textarea id="reviewText" placeholder="Share your experience with this product..." rows="5" required></textarea>
+                        <textarea id="reviewText" placeholder="Share your experience with this product..." rows="5"
+                            required></textarea>
                     </div>
                     <button type="submit" class="profile-btn">Submit Review</button>
                 </form>
             </div>
 
             <div class="reviews-list">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+                <div
+                    style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
                     <h3 style="margin:0;">All Reviews</h3>
                     <div class="review-filter-pills" style="margin-bottom:0;">
-                        <button type="button" class="review-filter-pill active" onclick="filterProductReviews('all', this)">All</button>
-                        <button type="button" class="review-filter-pill" onclick="filterProductReviews('5', this)">5 ★</button>
-                        <button type="button" class="review-filter-pill" onclick="filterProductReviews('4', this)">4 ★</button>
-                        <button type="button" class="review-filter-pill" onclick="filterProductReviews('low', this)">3 ★ &amp; Below</button>
-                        <button type="button" class="review-filter-pill" onclick="filterProductReviews('verified', this)">✓ Verified</button>
+                        <button type="button" class="review-filter-pill active"
+                            onclick="filterProductReviews('all', this)">All</button>
+                        <button type="button" class="review-filter-pill" onclick="filterProductReviews('5', this)">5
+                            ★</button>
+                        <button type="button" class="review-filter-pill" onclick="filterProductReviews('4', this)">4
+                            ★</button>
+                        <button type="button" class="review-filter-pill" onclick="filterProductReviews('low', this)">3 ★
+                            &amp; Below</button>
+                        <button type="button" class="review-filter-pill"
+                            onclick="filterProductReviews('verified', this)">✓ Verified</button>
                     </div>
                 </div>
                 <div id="reviewsList">
@@ -355,15 +436,21 @@
 
             <!-- Customer Questions & Answers (Q&A) -->
             <div class="epris-qna-box">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                <div
+                    style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
                     <div>
                         <h3 style="margin:0; font-size:20px;">Questions &amp; Answers</h3>
-                        <p style="margin:4px 0 0; font-size:13px; color:#6b7280;">Ask about fabric, sizing, wash care, or delivery</p>
+                        <p style="margin:4px 0 0; font-size:13px; color:#6b7280;">Ask about fabric, sizing, wash care,
+                            or delivery</p>
                     </div>
                 </div>
-                <form id="qnaForm" onsubmit="submitProductQuestion(event)" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
-                    <input type="text" id="qnaInput" placeholder="Have a question? e.g. Is the fabric breathable for summer?" required style="flex:1; min-width:220px; padding:11px 14px; border:1px solid #d1d5db; border-radius:4px; font-size:13px;">
-                    <button type="submit" class="profile-btn" style="padding:11px 22px; font-size:13px;">Ask Question</button>
+                <form id="qnaForm" onsubmit="submitProductQuestion(event)"
+                    style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+                    <input type="text" id="qnaInput"
+                        placeholder="Have a question? e.g. Is the fabric breathable for summer?" required
+                        style="flex:1; min-width:220px; padding:11px 14px; border:1px solid #d1d5db; border-radius:4px; font-size:13px;">
+                    <button type="submit" class="profile-btn" style="padding:11px 22px; font-size:13px;">Ask
+                        Question</button>
                 </form>
                 <div id="qnaList">
                     <p style="color:#6b7280; font-size:13px;">Loading questions...</p>
@@ -385,10 +472,12 @@
                     <div style="font-size:12px; color:#64748b;">Bundle Total (3 Items):</div>
                     <div class="b-total-row">
                         <span id="bundleFinalPrice">₹0</span>
-                        <span id="bundleOrigPrice" style="font-size:13px; color:#9ca3af; text-decoration:line-through; font-weight:normal; margin-left:6px;">₹0</span>
+                        <span id="bundleOrigPrice"
+                            style="font-size:13px; color:#9ca3af; text-decoration:line-through; font-weight:normal; margin-left:6px;">₹0</span>
                     </div>
                     <div class="b-save-text" id="bundleSavingsText">Save ₹0 with combo pricing</div>
-                    <button type="button" class="add-to-cart-btn" style="width:100%; padding:12px; font-size:13px;" onclick="addBundleToCart()">🛒 Add All 3 to Cart</button>
+                    <button type="button" class="add-to-cart-btn" style="width:100%; padding:12px; font-size:13px;"
+                        onclick="addBundleToCart()">🛒 Add All 3 to Cart</button>
                 </div>
             </div>
         </div>
@@ -418,29 +507,76 @@
         <div class="size-guide-inner">
             <div class="size-guide-head">
                 <div>
-                    <p style="font-size:11px; font-weight:700; letter-spacing:1.5px; color:#6b7280; text-transform:uppercase;">EPRIS FIT ATELIER</p>
+                    <p
+                        style="font-size:11px; font-weight:700; letter-spacing:1.5px; color:#6b7280; text-transform:uppercase;">
+                        EPRIS FIT ATELIER</p>
                     <h2 id="sizeGuideTitle" style="font-size:22px; margin:2px 0 0;">Size Chart &amp; Fit Finder</h2>
                 </div>
-                <button type="button" class="trial-close-btn" onclick="closeSizeGuide()" aria-label="Close Size Guide">&times;</button>
+                <button type="button" class="trial-close-btn" onclick="closeSizeGuide()"
+                    aria-label="Close Size Guide">&times;</button>
             </div>
 
             <div class="size-guide-tabs">
-                <button type="button" class="size-guide-tab active" id="sgTabApparel" onclick="switchSizeChartTab('apparel')">Apparel (Men &amp; Women)</button>
-                <button type="button" class="size-guide-tab" id="sgTabShoes" onclick="switchSizeChartTab('shoes')">Footwear (Shoes)</button>
+                <button type="button" class="size-guide-tab active" id="sgTabApparel"
+                    onclick="switchSizeChartTab('apparel')">Apparel (Men &amp; Women)</button>
+                <button type="button" class="size-guide-tab" id="sgTabShoes"
+                    onclick="switchSizeChartTab('shoes')">Footwear (Shoes)</button>
             </div>
 
             <div id="sgApparelChart">
                 <table class="size-chart-table">
                     <thead>
-                        <tr><th>Size</th><th>Chest (in)</th><th>Waist (in)</th><th>Shoulder (in)</th><th>Length (in)</th></tr>
+                        <tr>
+                            <th>Size</th>
+                            <th>Chest (in)</th>
+                            <th>Waist (in)</th>
+                            <th>Shoulder (in)</th>
+                            <th>Length (in)</th>
+                        </tr>
                     </thead>
                     <tbody>
-                        <tr><td><strong>XS</strong></td><td>34 – 36</td><td>28 – 29</td><td>16.5</td><td>26.5</td></tr>
-                        <tr><td><strong>S</strong></td><td>36 – 38</td><td>30 – 31</td><td>17.2</td><td>27.5</td></tr>
-                        <tr><td><strong>M</strong></td><td>38 – 40</td><td>32 – 33</td><td>18.0</td><td>28.5</td></tr>
-                        <tr><td><strong>L</strong></td><td>40 – 42</td><td>34 – 36</td><td>18.8</td><td>29.5</td></tr>
-                        <tr><td><strong>XL</strong></td><td>42 – 44</td><td>36 – 38</td><td>19.5</td><td>30.5</td></tr>
-                        <tr><td><strong>XXL</strong></td><td>44 – 47</td><td>38 – 40</td><td>20.3</td><td>31.0</td></tr>
+                        <tr>
+                            <td><strong>XS</strong></td>
+                            <td>34 – 36</td>
+                            <td>28 – 29</td>
+                            <td>16.5</td>
+                            <td>26.5</td>
+                        </tr>
+                        <tr>
+                            <td><strong>S</strong></td>
+                            <td>36 – 38</td>
+                            <td>30 – 31</td>
+                            <td>17.2</td>
+                            <td>27.5</td>
+                        </tr>
+                        <tr>
+                            <td><strong>M</strong></td>
+                            <td>38 – 40</td>
+                            <td>32 – 33</td>
+                            <td>18.0</td>
+                            <td>28.5</td>
+                        </tr>
+                        <tr>
+                            <td><strong>L</strong></td>
+                            <td>40 – 42</td>
+                            <td>34 – 36</td>
+                            <td>18.8</td>
+                            <td>29.5</td>
+                        </tr>
+                        <tr>
+                            <td><strong>XL</strong></td>
+                            <td>42 – 44</td>
+                            <td>36 – 38</td>
+                            <td>19.5</td>
+                            <td>30.5</td>
+                        </tr>
+                        <tr>
+                            <td><strong>XXL</strong></td>
+                            <td>44 – 47</td>
+                            <td>38 – 40</td>
+                            <td>20.3</td>
+                            <td>31.0</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -448,21 +584,57 @@
             <div id="sgShoesChart" style="display:none;">
                 <table class="size-chart-table">
                     <thead>
-                        <tr><th>UK / India</th><th>EU</th><th>US</th><th>Foot Length (cm)</th></tr>
+                        <tr>
+                            <th>UK / India</th>
+                            <th>EU</th>
+                            <th>US</th>
+                            <th>Foot Length (cm)</th>
+                        </tr>
                     </thead>
                     <tbody>
-                        <tr><td><strong>UK 6</strong></td><td>40</td><td>7</td><td>25.0 cm</td></tr>
-                        <tr><td><strong>UK 7</strong></td><td>41</td><td>8</td><td>25.8 cm</td></tr>
-                        <tr><td><strong>UK 8</strong></td><td>42</td><td>9</td><td>26.7 cm</td></tr>
-                        <tr><td><strong>UK 9</strong></td><td>43</td><td>10</td><td>27.5 cm</td></tr>
-                        <tr><td><strong>UK 10</strong></td><td>44</td><td>11</td><td>28.3 cm</td></tr>
-                        <tr><td><strong>UK 11</strong></td><td>45</td><td>12</td><td>29.2 cm</td></tr>
+                        <tr>
+                            <td><strong>UK 6</strong></td>
+                            <td>40</td>
+                            <td>7</td>
+                            <td>25.0 cm</td>
+                        </tr>
+                        <tr>
+                            <td><strong>UK 7</strong></td>
+                            <td>41</td>
+                            <td>8</td>
+                            <td>25.8 cm</td>
+                        </tr>
+                        <tr>
+                            <td><strong>UK 8</strong></td>
+                            <td>42</td>
+                            <td>9</td>
+                            <td>26.7 cm</td>
+                        </tr>
+                        <tr>
+                            <td><strong>UK 9</strong></td>
+                            <td>43</td>
+                            <td>10</td>
+                            <td>27.5 cm</td>
+                        </tr>
+                        <tr>
+                            <td><strong>UK 10</strong></td>
+                            <td>44</td>
+                            <td>11</td>
+                            <td>28.3 cm</td>
+                        </tr>
+                        <tr>
+                            <td><strong>UK 11</strong></td>
+                            <td>45</td>
+                            <td>12</td>
+                            <td>29.2 cm</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
 
             <div class="fit-finder-box">
-                <strong style="font-size:13px; text-transform:uppercase; letter-spacing:0.5px;">🎯 Find My Recommended Size</strong>
+                <strong style="font-size:13px; text-transform:uppercase; letter-spacing:0.5px;">🎯 Find My Recommended
+                    Size</strong>
                 <div class="fit-finder-grid">
                     <label>Height (cm)
                         <input type="number" id="fitHeightInput" value="175" min="140" max="210">
@@ -478,7 +650,8 @@
                         </select>
                     </label>
                 </div>
-                <button type="button" class="profile-btn" style="padding:9px 18px; font-size:12px;" onclick="calculateRecommendedSize()">Calculate My Size</button>
+                <button type="button" class="profile-btn" style="padding:9px 18px; font-size:12px;"
+                    onclick="calculateRecommendedSize()">Calculate My Size</button>
                 <div id="fitResultBanner" class="fit-result-banner"></div>
             </div>
         </div>
@@ -492,7 +665,8 @@
                 <div class="trial-header-brand">
                     <span class="trial-kicker">EPRIS ATELIER • 100% FREE TRIAL</span>
                     <h2 id="trialModalTitle" class="trial-title">Virtual Fitting Room</h2>
-                    <p class="trial-desc">Try <span id="trialProductName" class="trial-product-highlight">this item</span> on interactive models or upload your own photo.</p>
+                    <p class="trial-desc">Try <span id="trialProductName" class="trial-product-highlight">this
+                            item</span> on interactive models or upload your own photo.</p>
                 </div>
                 <form method="dialog" style="margin: 0;">
                     <button type="submit" class="trial-close-btn" aria-label="Close Virtual Trial">&times;</button>
@@ -506,35 +680,38 @@
                     <div class="trial-stage" id="trialStage">
                         <!-- Interactive EPRIS Human Fitting Model Stage (Default Avatar) -->
                         <div class="human-stage-wrapper active" id="humanStageWrapper">
-                            <svg id="humanSvg" class="human-svg-canvas" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive EPRIS Human Fitting Model">
+                            <svg id="humanSvg" class="human-svg-canvas" viewBox="0 0 360 480"
+                                xmlns="http://www.w3.org/2000/svg" role="img"
+                                aria-label="Interactive EPRIS Human Fitting Model">
                                 <defs>
                                     <linearGradient id="humanSkinGrad" x1="0" y1="0" x2="1" y2="1">
-                                        <stop id="humanSkinStop1" offset="0%" stop-color="#f5d2b3"/>
-                                        <stop id="humanSkinStop2" offset="55%" stop-color="#dfa77b"/>
-                                        <stop id="humanSkinStop3" offset="100%" stop-color="#c68454"/>
+                                        <stop id="humanSkinStop1" offset="0%" stop-color="#f5d2b3" />
+                                        <stop id="humanSkinStop2" offset="55%" stop-color="#dfa77b" />
+                                        <stop id="humanSkinStop3" offset="100%" stop-color="#c68454" />
                                     </linearGradient>
                                     <linearGradient id="humanSkinShadow" x1="0" y1="0" x2="0" y2="1">
-                                        <stop id="humanSkinShadowStop1" offset="0%" stop-color="#b87648"/>
-                                        <stop id="humanSkinShadowStop2" offset="100%" stop-color="#9e5f36"/>
+                                        <stop id="humanSkinShadowStop1" offset="0%" stop-color="#b87648" />
+                                        <stop id="humanSkinShadowStop2" offset="100%" stop-color="#9e5f36" />
                                     </linearGradient>
                                     <linearGradient id="humanHairGrad" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0%" stop-color="#2c221e"/>
-                                        <stop offset="100%" stop-color="#120d0b"/>
+                                        <stop offset="0%" stop-color="#2c221e" />
+                                        <stop offset="100%" stop-color="#120d0b" />
                                     </linearGradient>
                                     <linearGradient id="humanLipGrad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#b86b5e"/>
-                                        <stop offset="100%" stop-color="#9c5145"/>
+                                        <stop offset="0%" stop-color="#b86b5e" />
+                                        <stop offset="100%" stop-color="#9c5145" />
                                     </linearGradient>
                                     <radialGradient id="humanPedestalGlow" cx="50%" cy="50%" r="50%">
-                                        <stop offset="0%" stop-color="rgba(32,33,30,0.22)"/>
-                                        <stop offset="100%" stop-color="rgba(32,33,30,0)"/>
+                                        <stop offset="0%" stop-color="rgba(32,33,30,0.22)" />
+                                        <stop offset="100%" stop-color="rgba(32,33,30,0)" />
                                     </radialGradient>
                                     <g id="humanPatternDefs"></g>
                                 </defs>
 
                                 <!-- Soft Studio Backdrop Floor Shadow -->
-                                <ellipse cx="180" cy="454" rx="92" ry="15" fill="url(#humanPedestalGlow)"/>
-                                <ellipse cx="180" cy="450" rx="64" ry="8" fill="none" stroke="rgba(17,17,17,0.16)" stroke-width="1"/>
+                                <ellipse cx="180" cy="454" rx="92" ry="15" fill="url(#humanPedestalGlow)" />
+                                <ellipse cx="180" cy="450" rx="64" ry="8" fill="none" stroke="rgba(17,17,17,0.16)"
+                                    stroke-width="1" />
 
                                 <!-- REALISTIC HUMAN ANATOMY -->
                                 <g id="humanBodyGroup">
@@ -542,63 +719,84 @@
                                     <g id="humanBackHairLayer"></g>
 
                                     <!-- Neck & Collarbone Shadow -->
-                                    <path d="M167 84 L193 84 L197 118 Q180 126 163 118 Z" fill="url(#humanSkinGrad)"/>
-                                    <path d="M168 85 Q180 96 192 85 L192 94 Q180 103 168 94 Z" fill="url(#humanSkinShadow)" opacity="0.38"/>
+                                    <path d="M167 84 L193 84 L197 118 Q180 126 163 118 Z" fill="url(#humanSkinGrad)" />
+                                    <path d="M168 85 Q180 96 192 85 L192 94 Q180 103 168 94 Z"
+                                        fill="url(#humanSkinShadow)" opacity="0.38" />
 
                                     <!-- Ears -->
-                                    <ellipse cx="154" cy="58" rx="4.2" ry="8" fill="url(#humanSkinShadow)"/>
-                                    <ellipse cx="206" cy="58" rx="4.2" ry="8" fill="url(#humanSkinShadow)"/>
+                                    <ellipse cx="154" cy="58" rx="4.2" ry="8" fill="url(#humanSkinShadow)" />
+                                    <ellipse cx="206" cy="58" rx="4.2" ry="8" fill="url(#humanSkinShadow)" />
 
                                     <!-- Sculpted Head & Jawline -->
-                                    <path d="M156 54 Q156 26 180 26 Q204 26 204 54 Q204 79 180 89 Q156 79 156 54 Z" fill="url(#humanSkinGrad)" stroke="rgba(120,68,40,0.18)" stroke-width="0.8"/>
+                                    <path d="M156 54 Q156 26 180 26 Q204 26 204 54 Q204 79 180 89 Q156 79 156 54 Z"
+                                        fill="url(#humanSkinGrad)" stroke="rgba(120,68,40,0.18)" stroke-width="0.8" />
 
                                     <!-- Facial Features: Brows, Eyes, Nose, Lips -->
-                                    <path d="M163 48 Q169 45 174 48" fill="none" stroke="#1f1714" stroke-width="1.8" stroke-linecap="round"/>
-                                    <path d="M186 48 Q191 45 197 48" fill="none" stroke="#1f1714" stroke-width="1.8" stroke-linecap="round"/>
-                                    <ellipse cx="169" cy="54" rx="4" ry="2.3" fill="#ffffff"/>
-                                    <ellipse cx="191" cy="54" rx="4" ry="2.3" fill="#ffffff"/>
-                                    <circle cx="169.3" cy="54" r="1.9" fill="#1e1714"/>
-                                    <circle cx="191.3" cy="54" r="1.9" fill="#1e1714"/>
-                                    <circle cx="169.9" cy="53.3" r="0.6" fill="#ffffff"/>
-                                    <circle cx="191.9" cy="53.3" r="0.6" fill="#ffffff"/>
-                                    <path d="M180 54 L179 65 Q180 67 182 65" fill="none" stroke="rgba(110,55,28,0.4)" stroke-width="1.2" stroke-linecap="round"/>
-                                    <path d="M173 74 Q180 77 187 74 Q180 79 173 74 Z" fill="url(#humanLipGrad)" opacity="0.85"/>
+                                    <path d="M163 48 Q169 45 174 48" fill="none" stroke="#1f1714" stroke-width="1.8"
+                                        stroke-linecap="round" />
+                                    <path d="M186 48 Q191 45 197 48" fill="none" stroke="#1f1714" stroke-width="1.8"
+                                        stroke-linecap="round" />
+                                    <ellipse cx="169" cy="54" rx="4" ry="2.3" fill="#ffffff" />
+                                    <ellipse cx="191" cy="54" rx="4" ry="2.3" fill="#ffffff" />
+                                    <circle cx="169.3" cy="54" r="1.9" fill="#1e1714" />
+                                    <circle cx="191.3" cy="54" r="1.9" fill="#1e1714" />
+                                    <circle cx="169.9" cy="53.3" r="0.6" fill="#ffffff" />
+                                    <circle cx="191.9" cy="53.3" r="0.6" fill="#ffffff" />
+                                    <path d="M180 54 L179 65 Q180 67 182 65" fill="none" stroke="rgba(110,55,28,0.4)"
+                                        stroke-width="1.2" stroke-linecap="round" />
+                                    <path d="M173 74 Q180 77 187 74 Q180 79 173 74 Z" fill="url(#humanLipGrad)"
+                                        opacity="0.85" />
 
                                     <!-- Front Hair Style (Dynamic Male / Female) -->
                                     <g id="humanFrontHairLayer">
-                                        <path d="M154 50 Q154 21 180 20 Q206 21 206 50 Q202 36 188 33 Q170 30 154 50 Z" fill="url(#humanHairGrad)"/>
+                                        <path d="M154 50 Q154 21 180 20 Q206 21 206 50 Q202 36 188 33 Q170 30 154 50 Z"
+                                            fill="url(#humanHairGrad)" />
                                     </g>
 
                                     <!-- Bare Legs Anatomy (Shown under shorts or bare) -->
                                     <g id="humanLegsLayer">
                                         <!-- Left Leg -->
-                                        <path d="M144 234 L174 234 L172 320 L169 418 L149 418 L144 322 Z" fill="url(#humanSkinGrad)"/>
-                                        <path d="M153 318 Q160 322 167 318" fill="none" stroke="rgba(110,55,28,0.22)" stroke-width="1.2"/>
+                                        <path d="M144 234 L174 234 L172 320 L169 418 L149 418 L144 322 Z"
+                                            fill="url(#humanSkinGrad)" />
+                                        <path d="M153 318 Q160 322 167 318" fill="none" stroke="rgba(110,55,28,0.22)"
+                                            stroke-width="1.2" />
                                         <!-- Right Leg -->
-                                        <path d="M186 234 L216 234 L216 322 L211 418 L191 418 L188 320 Z" fill="url(#humanSkinGrad)"/>
-                                        <path d="M193 318 Q200 322 207 318" fill="none" stroke="rgba(110,55,28,0.22)" stroke-width="1.2"/>
+                                        <path d="M186 234 L216 234 L216 322 L211 418 L191 418 L188 320 Z"
+                                            fill="url(#humanSkinGrad)" />
+                                        <path d="M193 318 Q200 322 207 318" fill="none" stroke="rgba(110,55,28,0.22)"
+                                            stroke-width="1.2" />
                                     </g>
 
                                     <!-- Bare Feet Anatomy -->
                                     <g id="humanFeetLayer">
-                                        <path d="M147 416 L170 416 L175 442 Q158 446 140 442 Z" fill="url(#humanSkinGrad)"/>
-                                        <path d="M190 416 L213 416 L220 442 Q202 446 185 442 Z" fill="url(#humanSkinGrad)"/>
+                                        <path d="M147 416 L170 416 L175 442 Q158 446 140 442 Z"
+                                            fill="url(#humanSkinGrad)" />
+                                        <path d="M190 416 L213 416 L220 442 Q202 446 185 442 Z"
+                                            fill="url(#humanSkinGrad)" />
                                     </g>
 
                                     <!-- Base Torso Anatomy -->
-                                    <path id="humanTorsoPath" d="M126 112 Q180 105 234 112 L222 222 Q180 228 138 222 Z" fill="url(#humanSkinGrad)"/>
-                                    <path d="M161 116 Q173 122 178 119 M199 116 Q187 122 182 119" fill="none" stroke="rgba(110,55,28,0.24)" stroke-width="1.1" stroke-linecap="round"/>
+                                    <path id="humanTorsoPath" d="M126 112 Q180 105 234 112 L222 222 Q180 228 138 222 Z"
+                                        fill="url(#humanSkinGrad)" />
+                                    <path d="M161 116 Q173 122 178 119 M199 116 Q187 122 182 119" fill="none"
+                                        stroke="rgba(110,55,28,0.24)" stroke-width="1.1" stroke-linecap="round" />
 
                                     <!-- Sculpted Arms + Dynamic Sleeve Overlays -->
                                     <g id="humanLeftArm" style="transition: transform 0.35s ease;">
-                                        <path d="M114 118 Q127 115 130 128 L112 205 L100 278 Q94 288 86 284 Q82 276 88 262 L94 202 L103 130 Z" fill="url(#humanSkinGrad)"/>
-                                        <ellipse cx="92" cy="282" rx="6.5" ry="9" transform="rotate(8 92 282)" fill="url(#humanSkinGrad)"/>
+                                        <path
+                                            d="M114 118 Q127 115 130 128 L112 205 L100 278 Q94 288 86 284 Q82 276 88 262 L94 202 L103 130 Z"
+                                            fill="url(#humanSkinGrad)" />
+                                        <ellipse cx="92" cy="282" rx="6.5" ry="9" transform="rotate(8 92 282)"
+                                            fill="url(#humanSkinGrad)" />
                                         <g id="humanLeftSleeveOverlay"></g>
                                     </g>
 
                                     <g id="humanRightArm" style="transition: transform 0.35s ease;">
-                                        <path d="M246 118 Q233 115 230 128 L248 205 L260 278 Q266 288 274 284 Q278 276 272 262 L266 202 L257 130 Z" fill="url(#humanSkinGrad)"/>
-                                        <ellipse cx="268" cy="282" rx="6.5" ry="9" transform="rotate(-8 268 282)" fill="url(#humanSkinGrad)"/>
+                                        <path
+                                            d="M246 118 Q233 115 230 128 L248 205 L260 278 Q266 288 274 284 Q278 276 272 262 L266 202 L257 130 Z"
+                                            fill="url(#humanSkinGrad)" />
+                                        <ellipse cx="268" cy="282" rx="6.5" ry="9" transform="rotate(-8 268 282)"
+                                            fill="url(#humanSkinGrad)" />
                                         <g id="humanRightSleeveOverlay"></g>
                                     </g>
                                 </g>
@@ -615,17 +813,28 @@
                             <div class="human-controls-dock">
                                 <div class="skin-tone-bar">
                                     <span>Skin</span>
-                                    <button type="button" class="skin-swatch" style="background:#f4c7ab;" onclick="setHumanSkinTone('fair', this)" title="Fair Skin Tone"></button>
-                                    <button type="button" class="skin-swatch active" style="background:#dfa77b;" onclick="setHumanSkinTone('warm', this)" title="Warm Skin Tone"></button>
-                                    <button type="button" class="skin-swatch" style="background:#b9784c;" onclick="setHumanSkinTone('medium', this)" title="Medium Skin Tone"></button>
-                                    <button type="button" class="skin-swatch" style="background:#6e3f26;" onclick="setHumanSkinTone('deep', this)" title="Deep Skin Tone"></button>
+                                    <button type="button" class="skin-swatch" style="background:#f4c7ab;"
+                                        onclick="setHumanSkinTone('fair', this)" title="Fair Skin Tone"></button>
+                                    <button type="button" class="skin-swatch active" style="background:#dfa77b;"
+                                        onclick="setHumanSkinTone('warm', this)" title="Warm Skin Tone"></button>
+                                    <button type="button" class="skin-swatch" style="background:#b9784c;"
+                                        onclick="setHumanSkinTone('medium', this)" title="Medium Skin Tone"></button>
+                                    <button type="button" class="skin-swatch" style="background:#6e3f26;"
+                                        onclick="setHumanSkinTone('deep', this)" title="Deep Skin Tone"></button>
                                 </div>
                                 <div class="robo-pose-bar active" id="humanPoseBar">
-                                    <button type="button" class="robo-pose-btn active" onclick="setRoboPose('stand', this)">Stand</button>
-                                    <button type="button" class="robo-pose-btn" onclick="setRoboPose('runway', this)">Runway</button>
-                                    <button type="button" class="robo-pose-btn" onclick="setRoboPose('power', this)">Power</button>
-                                    <button type="button" class="robo-pose-btn" onclick="toggleRoboMirror(this)">🪞 Flip</button>
-                                    <button type="button" class="robo-pose-btn active" id="humanTextureToggleBtn" onclick="toggleExactPhotoFabric(this)" title="Toggle wearing exact real product photo vs solid color">📸 Exact Print</button>
+                                    <button type="button" class="robo-pose-btn active"
+                                        onclick="setRoboPose('stand', this)">Stand</button>
+                                    <button type="button" class="robo-pose-btn"
+                                        onclick="setRoboPose('runway', this)">Runway</button>
+                                    <button type="button" class="robo-pose-btn"
+                                        onclick="setRoboPose('power', this)">Power</button>
+                                    <button type="button" class="robo-pose-btn" onclick="toggleRoboMirror(this)">🪞
+                                        Flip</button>
+                                    <button type="button" class="robo-pose-btn active" id="humanTextureToggleBtn"
+                                        onclick="toggleExactPhotoFabric(this)"
+                                        title="Toggle wearing exact real product photo vs solid color">📸 Exact
+                                        Print</button>
                                 </div>
                             </div>
                         </div>
@@ -633,102 +842,125 @@
                         <!-- Interactive EPRIS Robo Atelier Stage (Shown when Robo Avatar selected) -->
                         <div class="robo-stage-wrapper" id="roboStageWrapper">
                             <div class="robo-blueprint-grid"></div>
-                            <svg id="roboSvg" class="robo-svg-canvas" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive EPRIS Robo Fitting Model">
+                            <svg id="roboSvg" class="robo-svg-canvas" viewBox="0 0 360 480"
+                                xmlns="http://www.w3.org/2000/svg" role="img"
+                                aria-label="Interactive EPRIS Robo Fitting Model">
                                 <defs>
                                     <linearGradient id="roboMetal" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0%" stop-color="#f8fafc"/>
-                                        <stop offset="45%" stop-color="#cbd5e1"/>
-                                        <stop offset="100%" stop-color="#64748b"/>
+                                        <stop offset="0%" stop-color="#f8fafc" />
+                                        <stop offset="45%" stop-color="#cbd5e1" />
+                                        <stop offset="100%" stop-color="#64748b" />
                                     </linearGradient>
                                     <linearGradient id="roboJoint" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#334155"/>
-                                        <stop offset="100%" stop-color="#0f172a"/>
+                                        <stop offset="0%" stop-color="#334155" />
+                                        <stop offset="100%" stop-color="#0f172a" />
                                     </linearGradient>
                                     <linearGradient id="roboVisor" x1="0" y1="0" x2="1" y2="0">
-                                        <stop offset="0%" stop-color="#0f172a"/>
-                                        <stop offset="50%" stop-color="#1e293b"/>
-                                        <stop offset="100%" stop-color="#0f172a"/>
+                                        <stop offset="0%" stop-color="#0f172a" />
+                                        <stop offset="50%" stop-color="#1e293b" />
+                                        <stop offset="100%" stop-color="#0f172a" />
                                     </linearGradient>
                                     <radialGradient id="roboPedestalGlow" cx="50%" cy="50%" r="50%">
-                                        <stop offset="0%" stop-color="rgba(17,17,17,0.22)"/>
-                                        <stop offset="100%" stop-color="rgba(17,17,17,0)"/>
+                                        <stop offset="0%" stop-color="rgba(17,17,17,0.22)" />
+                                        <stop offset="100%" stop-color="rgba(17,17,17,0)" />
                                     </radialGradient>
                                 </defs>
 
                                 <!-- Measurement Blueprint Guides -->
                                 <g opacity="0.28" stroke="#475569" stroke-dasharray="3 3" stroke-width="1">
-                                    <line x1="28" y1="126" x2="332" y2="126"/>
-                                    <line x1="28" y1="226" x2="332" y2="226"/>
-                                    <line x1="28" y1="418" x2="332" y2="418"/>
+                                    <line x1="28" y1="126" x2="332" y2="126" />
+                                    <line x1="28" y1="226" x2="332" y2="226" />
+                                    <line x1="28" y1="418" x2="332" y2="418" />
                                 </g>
-                                <g fill="#64748b" font-family="monospace" font-size="8" font-weight="bold" opacity="0.65">
+                                <g fill="#64748b" font-family="monospace" font-size="8" font-weight="bold"
+                                    opacity="0.65">
                                     <text x="18" y="122">SHOULDER</text>
                                     <text x="18" y="222">WAIST</text>
                                     <text x="18" y="414">ANKLE</text>
                                 </g>
 
                                 <!-- Floor Pedestal -->
-                                <ellipse cx="180" cy="454" rx="88" ry="14" fill="url(#roboPedestalGlow)"/>
-                                <ellipse cx="180" cy="450" rx="64" ry="8" fill="none" stroke="#111111" stroke-width="1.5" opacity="0.35"/>
+                                <ellipse cx="180" cy="454" rx="88" ry="14" fill="url(#roboPedestalGlow)" />
+                                <ellipse cx="180" cy="450" rx="64" ry="8" fill="none" stroke="#111111"
+                                    stroke-width="1.5" opacity="0.35" />
 
                                 <!-- ROBO BODY SKELETON -->
                                 <g id="roboBodyGroup">
                                     <!-- Head & Visor -->
-                                    <rect x="169" y="88" width="22" height="18" rx="4" fill="url(#roboJoint)"/>
-                                    <circle cx="151" cy="60" r="6" fill="url(#roboJoint)"/>
-                                    <circle cx="209" cy="60" r="6" fill="url(#roboJoint)"/>
-                                    <rect x="154" y="28" width="52" height="62" rx="22" fill="url(#roboMetal)" stroke="#475569" stroke-width="1.5"/>
+                                    <rect x="169" y="88" width="22" height="18" rx="4" fill="url(#roboJoint)" />
+                                    <circle cx="151" cy="60" r="6" fill="url(#roboJoint)" />
+                                    <circle cx="209" cy="60" r="6" fill="url(#roboJoint)" />
+                                    <rect x="154" y="28" width="52" height="62" rx="22" fill="url(#roboMetal)"
+                                        stroke="#475569" stroke-width="1.5" />
                                     <!-- Cyber Visor & Eyes -->
-                                    <rect x="160" y="48" width="40" height="16" rx="8" fill="url(#roboVisor)"/>
-                                    <rect x="167" y="54" width="10" height="3.5" rx="1.75" fill="#38bdf8"/>
-                                    <rect x="183" y="54" width="10" height="3.5" rx="1.75" fill="#38bdf8"/>
-                                    <line x1="172" y1="74" x2="188" y2="74" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+                                    <rect x="160" y="48" width="40" height="16" rx="8" fill="url(#roboVisor)" />
+                                    <rect x="167" y="54" width="10" height="3.5" rx="1.75" fill="#38bdf8" />
+                                    <rect x="183" y="54" width="10" height="3.5" rx="1.75" fill="#38bdf8" />
+                                    <line x1="172" y1="74" x2="188" y2="74" stroke="#64748b" stroke-width="2"
+                                        stroke-linecap="round" />
 
                                     <!-- Legs Skeleton -->
                                     <g id="roboLegsSkeleton">
                                         <!-- Left Leg -->
-                                        <rect x="145" y="234" width="28" height="84" rx="12" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
-                                        <circle cx="159" cy="322" r="10" fill="url(#roboJoint)"/>
-                                        <rect x="147" y="328" width="24" height="84" rx="10" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
-                                        <circle cx="159" cy="415" r="7" fill="url(#roboJoint)"/>
+                                        <rect x="145" y="234" width="28" height="84" rx="12" fill="url(#roboMetal)"
+                                            stroke="#64748b" stroke-width="1.2" />
+                                        <circle cx="159" cy="322" r="10" fill="url(#roboJoint)" />
+                                        <rect x="147" y="328" width="24" height="84" rx="10" fill="url(#roboMetal)"
+                                            stroke="#64748b" stroke-width="1.2" />
+                                        <circle cx="159" cy="415" r="7" fill="url(#roboJoint)" />
                                         <!-- Right Leg -->
-                                        <rect x="187" y="234" width="28" height="84" rx="12" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
-                                        <circle cx="201" cy="322" r="10" fill="url(#roboJoint)"/>
-                                        <rect x="189" y="328" width="24" height="84" rx="10" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
-                                        <circle cx="201" cy="415" r="7" fill="url(#roboJoint)"/>
+                                        <rect x="187" y="234" width="28" height="84" rx="12" fill="url(#roboMetal)"
+                                            stroke="#64748b" stroke-width="1.2" />
+                                        <circle cx="201" cy="322" r="10" fill="url(#roboJoint)" />
+                                        <rect x="189" y="328" width="24" height="84" rx="10" fill="url(#roboMetal)"
+                                            stroke="#64748b" stroke-width="1.2" />
+                                        <circle cx="201" cy="415" r="7" fill="url(#roboJoint)" />
                                     </g>
 
                                     <!-- Base Feet -->
                                     <g id="roboFeetSkeleton">
-                                        <path d="M142 420 Q142 414 159 414 Q175 414 176 426 L176 442 Q176 446 170 446 L142 446 Q137 446 138 438 Z" fill="url(#roboJoint)"/>
-                                        <path d="M184 426 Q185 414 201 414 Q218 414 218 420 L222 438 Q223 446 218 446 L190 446 Q184 446 184 442 Z" fill="url(#roboJoint)"/>
+                                        <path
+                                            d="M142 420 Q142 414 159 414 Q175 414 176 426 L176 442 Q176 446 170 446 L142 446 Q137 446 138 438 Z"
+                                            fill="url(#roboJoint)" />
+                                        <path
+                                            d="M184 426 Q185 414 201 414 Q218 414 218 420 L222 438 Q223 446 218 446 L190 446 Q184 446 184 442 Z"
+                                            fill="url(#roboJoint)" />
                                     </g>
 
                                     <!-- Torso & Pelvis Skeleton -->
-                                    <path d="M126 112 Q180 104 234 112 L222 212 Q180 218 138 212 Z" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.5"/>
-                                    <rect x="142" y="198" width="76" height="16" rx="6" fill="url(#roboJoint)"/>
-                                    <path d="M138 214 L222 214 L216 244 Q180 250 144 244 Z" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
+                                    <path d="M126 112 Q180 104 234 112 L222 212 Q180 218 138 212 Z"
+                                        fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.5" />
+                                    <rect x="142" y="198" width="76" height="16" rx="6" fill="url(#roboJoint)" />
+                                    <path d="M138 214 L222 214 L216 244 Q180 250 144 244 Z" fill="url(#roboMetal)"
+                                        stroke="#64748b" stroke-width="1.2" />
                                     <!-- Core Chest Arc Reactor / Atelier Emblem -->
-                                    <circle cx="180" cy="146" r="10" fill="url(#roboJoint)"/>
-                                    <circle cx="180" cy="146" r="4.5" fill="#38bdf8"/>
+                                    <circle cx="180" cy="146" r="10" fill="url(#roboJoint)" />
+                                    <circle cx="180" cy="146" r="4.5" fill="#38bdf8" />
 
                                     <!-- Left Arm Skeleton -->
                                     <g id="roboLeftArm" style="transition: transform 0.35s ease;">
-                                        <circle cx="118" cy="126" r="13" fill="url(#roboJoint)"/>
-                                        <rect x="102" y="130" width="22" height="72" rx="10" transform="rotate(9 113 130)" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
-                                        <circle cx="101" cy="204" r="9" fill="url(#roboJoint)"/>
-                                        <rect x="88" y="210" width="18" height="66" rx="8" transform="rotate(5 97 210)" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
-                                        <circle cx="94" cy="282" r="9" fill="url(#roboJoint)"/>
+                                        <circle cx="118" cy="126" r="13" fill="url(#roboJoint)" />
+                                        <rect x="102" y="130" width="22" height="72" rx="10"
+                                            transform="rotate(9 113 130)" fill="url(#roboMetal)" stroke="#64748b"
+                                            stroke-width="1.2" />
+                                        <circle cx="101" cy="204" r="9" fill="url(#roboJoint)" />
+                                        <rect x="88" y="210" width="18" height="66" rx="8" transform="rotate(5 97 210)"
+                                            fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2" />
+                                        <circle cx="94" cy="282" r="9" fill="url(#roboJoint)" />
                                         <g id="roboLeftSleeveOverlay"></g>
                                     </g>
 
                                     <!-- Right Arm Skeleton -->
                                     <g id="roboRightArm" style="transition: transform 0.35s ease;">
-                                        <circle cx="242" cy="126" r="13" fill="url(#roboJoint)"/>
-                                        <rect x="236" y="130" width="22" height="72" rx="10" transform="rotate(-9 247 130)" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
-                                        <circle cx="259" cy="204" r="9" fill="url(#roboJoint)"/>
-                                        <rect x="254" y="210" width="18" height="66" rx="8" transform="rotate(-5 263 210)" fill="url(#roboMetal)" stroke="#64748b" stroke-width="1.2"/>
-                                        <circle cx="266" cy="282" r="9" fill="url(#roboJoint)"/>
+                                        <circle cx="242" cy="126" r="13" fill="url(#roboJoint)" />
+                                        <rect x="236" y="130" width="22" height="72" rx="10"
+                                            transform="rotate(-9 247 130)" fill="url(#roboMetal)" stroke="#64748b"
+                                            stroke-width="1.2" />
+                                        <circle cx="259" cy="204" r="9" fill="url(#roboJoint)" />
+                                        <rect x="254" y="210" width="18" height="66" rx="8"
+                                            transform="rotate(-5 263 210)" fill="url(#roboMetal)" stroke="#64748b"
+                                            stroke-width="1.2" />
+                                        <circle cx="266" cy="282" r="9" fill="url(#roboJoint)" />
                                         <g id="roboRightSleeveOverlay"></g>
                                     </g>
                                 </g>
@@ -743,16 +975,22 @@
 
                             <!-- Robo Pose Controls -->
                             <div class="robo-pose-bar" id="roboPoseBar">
-                                <button type="button" class="robo-pose-btn active" onclick="setRoboPose('stand', this)">Stand</button>
-                                <button type="button" class="robo-pose-btn" onclick="setRoboPose('runway', this)">Runway</button>
-                                <button type="button" class="robo-pose-btn" onclick="setRoboPose('power', this)">Power</button>
-                                <button type="button" class="robo-pose-btn" onclick="toggleRoboMirror(this)">🪞 Flip</button>
+                                <button type="button" class="robo-pose-btn active"
+                                    onclick="setRoboPose('stand', this)">Stand</button>
+                                <button type="button" class="robo-pose-btn"
+                                    onclick="setRoboPose('runway', this)">Runway</button>
+                                <button type="button" class="robo-pose-btn"
+                                    onclick="setRoboPose('power', this)">Power</button>
+                                <button type="button" class="robo-pose-btn" onclick="toggleRoboMirror(this)">🪞
+                                    Flip</button>
                             </div>
                         </div>
 
                         <!-- Model Background Layer (Photo Presets & Upload) -->
                         <div class="trial-stage-backdrop">
-                            <img id="trialModelImg" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80" alt="Model preview" class="trial-model-image">
+                            <img id="trialModelImg"
+                                src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80"
+                                alt="Model preview" class="trial-model-image">
                             <div class="trial-stage-lighting"></div>
                         </div>
 
@@ -773,13 +1011,18 @@
                         <!-- Interactive Nudge Overlay Controls -->
                         <div class="trial-interactive-overlay-controls">
                             <div class="trial-nudge-group">
-                                <button type="button" class="trial-nudge-btn" onclick="adjustGarmentPosition(0, -6)" title="Nudge Up">▲</button>
+                                <button type="button" class="trial-nudge-btn" onclick="adjustGarmentPosition(0, -6)"
+                                    title="Nudge Up">▲</button>
                                 <div class="trial-nudge-row">
-                                    <button type="button" class="trial-nudge-btn" onclick="adjustGarmentPosition(-6, 0)" title="Nudge Left">◀</button>
-                                    <button type="button" class="trial-nudge-btn reset-nudge" onclick="resetGarmentFit()" title="Reset Fit">↺</button>
-                                    <button type="button" class="trial-nudge-btn" onclick="adjustGarmentPosition(6, 0)" title="Nudge Right">▶</button>
+                                    <button type="button" class="trial-nudge-btn" onclick="adjustGarmentPosition(-6, 0)"
+                                        title="Nudge Left">◀</button>
+                                    <button type="button" class="trial-nudge-btn reset-nudge"
+                                        onclick="resetGarmentFit()" title="Reset Fit">↺</button>
+                                    <button type="button" class="trial-nudge-btn" onclick="adjustGarmentPosition(6, 0)"
+                                        title="Nudge Right">▶</button>
                                 </div>
-                                <button type="button" class="trial-nudge-btn" onclick="adjustGarmentPosition(0, 6)" title="Nudge Down">▼</button>
+                                <button type="button" class="trial-nudge-btn" onclick="adjustGarmentPosition(0, 6)"
+                                    title="Nudge Down">▼</button>
                             </div>
                         </div>
                     </div>
@@ -788,12 +1031,14 @@
                     <div class="trial-stage-toolbar">
                         <div class="trial-slider-row">
                             <label for="trialScaleSlider">Garment Scale:</label>
-                            <input type="range" id="trialScaleSlider" min="70" max="130" value="100" oninput="onScaleChange(this.value)">
+                            <input type="range" id="trialScaleSlider" min="70" max="130" value="100"
+                                oninput="onScaleChange(this.value)">
                             <span id="trialScaleVal">100%</span>
                         </div>
                         <div class="trial-slider-row">
                             <label for="trialOpacitySlider">Fabric Blend:</label>
-                            <input type="range" id="trialOpacitySlider" min="50" max="100" value="92" oninput="onOpacityChange(this.value)">
+                            <input type="range" id="trialOpacitySlider" min="50" max="100" value="92"
+                                oninput="onOpacityChange(this.value)">
                             <span id="trialOpacityVal">92%</span>
                         </div>
                         <div class="trial-toolbar-actions">
@@ -811,10 +1056,12 @@
                 <div class="trial-controls-col">
                     <!-- Model / Photo Tabs -->
                     <div class="trial-tab-header">
-                        <button type="button" class="trial-tab-btn active" id="tabPresetsBtn" onclick="switchTrialTab('presets')">
+                        <button type="button" class="trial-tab-btn active" id="tabPresetsBtn"
+                            onclick="switchTrialTab('presets')">
                             🧍 Choose Model
                         </button>
-                        <button type="button" class="trial-tab-btn" id="tabUploadBtn" onclick="switchTrialTab('upload')">
+                        <button type="button" class="trial-tab-btn" id="tabUploadBtn"
+                            onclick="switchTrialTab('upload')">
                             📸 Upload Photo
                         </button>
                     </div>
@@ -830,8 +1077,10 @@
                     <!-- Tab 2: Upload User Photo -->
                     <div class="trial-tab-content" id="tabUploadContent" style="display: none;">
                         <p class="trial-instruction">Upload your photo to test this garment directly on your frame:</p>
-                        <div class="trial-upload-dropzone" id="trialUploadDropzone" onclick="document.getElementById('trialPhotoInput').click()">
-                            <input type="file" id="trialPhotoInput" accept="image/*" style="display: none;" onchange="handleUserPhotoUpload(event)">
+                        <div class="trial-upload-dropzone" id="trialUploadDropzone"
+                            onclick="document.getElementById('trialPhotoInput').click()">
+                            <input type="file" id="trialPhotoInput" accept="image/*" style="display: none;"
+                                onchange="handleUserPhotoUpload(event)">
                             <div class="trial-dropzone-inner">
                                 <span class="dropzone-icon">📷</span>
                                 <p class="dropzone-title">Click to upload or drag photo here</p>
@@ -840,25 +1089,33 @@
                         </div>
                         <div class="trial-privacy-notice">
                             <span class="privacy-lock">🔒</span>
-                            <span><strong>100% Private & In-Browser:</strong> Photos are rendered locally on your device and never uploaded to remote servers.</span>
+                            <span><strong>100% Private & In-Browser:</strong> Photos are rendered locally on your device
+                                and never uploaded to remote servers.</span>
                         </div>
                         <div id="userPhotoControls" style="display: none; margin-top: 10px;">
-                            <button type="button" class="trial-btn-link" onclick="clearUserPhoto()">← Back to Default Studio Models</button>
+                            <button type="button" class="trial-btn-link" onclick="clearUserPhoto()">← Back to Default
+                                Studio Models</button>
                         </div>
                     </div>
 
                     <!-- Garment Customization & Sizing Section -->
                     <div class="trial-customization-section">
                         <h4>Fit & Color Options</h4>
-                        
+
                         <div class="trial-option-group">
                             <label>Garment Color:</label>
                             <div class="trial-color-options" id="trialColorOptions">
-                                <button type="button" class="trial-color-swatch active" style="background-color: #000;" onclick="selectTrialColor('Black', '#000')" title="Black"></button>
-                                <button type="button" class="trial-color-swatch" style="background-color: #fff; border: 1px solid #ccc;" onclick="selectTrialColor('White', '#fff')" title="White"></button>
-                                <button type="button" class="trial-color-swatch" style="background-color: #1e90ff;" onclick="selectTrialColor('Blue', '#1e90ff')" title="Blue"></button>
-                                <button type="button" class="trial-color-swatch" style="background-color: #ff6b6b;" onclick="selectTrialColor('Red', '#ff6b6b')" title="Red"></button>
-                                <button type="button" class="trial-color-swatch" style="background-color: #95a5a6;" onclick="selectTrialColor('Gray', '#95a5a6')" title="Gray"></button>
+                                <button type="button" class="trial-color-swatch active" style="background-color: #000;"
+                                    onclick="selectTrialColor('Black', '#000')" title="Black"></button>
+                                <button type="button" class="trial-color-swatch"
+                                    style="background-color: #fff; border: 1px solid #ccc;"
+                                    onclick="selectTrialColor('White', '#fff')" title="White"></button>
+                                <button type="button" class="trial-color-swatch" style="background-color: #1e90ff;"
+                                    onclick="selectTrialColor('Blue', '#1e90ff')" title="Blue"></button>
+                                <button type="button" class="trial-color-swatch" style="background-color: #ff6b6b;"
+                                    onclick="selectTrialColor('Red', '#ff6b6b')" title="Red"></button>
+                                <button type="button" class="trial-color-swatch" style="background-color: #95a5a6;"
+                                    onclick="selectTrialColor('Gray', '#95a5a6')" title="Gray"></button>
                             </div>
                             <span class="trial-selected-value" id="trialSelectedColorText">Selected: Black</span>
                         </div>
@@ -866,16 +1123,21 @@
                         <div class="trial-option-group">
                             <label>Garment Size:</label>
                             <div class="trial-size-options" id="trialSizeOptions">
-                                <button type="button" class="trial-size-chip" onclick="selectTrialSize('XS')">XS</button>
+                                <button type="button" class="trial-size-chip"
+                                    onclick="selectTrialSize('XS')">XS</button>
                                 <button type="button" class="trial-size-chip" onclick="selectTrialSize('S')">S</button>
-                                <button type="button" class="trial-size-chip active" onclick="selectTrialSize('M')">M</button>
+                                <button type="button" class="trial-size-chip active"
+                                    onclick="selectTrialSize('M')">M</button>
                                 <button type="button" class="trial-size-chip" onclick="selectTrialSize('L')">L</button>
-                                <button type="button" class="trial-size-chip" onclick="selectTrialSize('XL')">XL</button>
-                                <button type="button" class="trial-size-chip" onclick="selectTrialSize('XXL')">XXL</button>
+                                <button type="button" class="trial-size-chip"
+                                    onclick="selectTrialSize('XL')">XL</button>
+                                <button type="button" class="trial-size-chip"
+                                    onclick="selectTrialSize('XXL')">XXL</button>
                             </div>
                             <div class="trial-fit-advisory" id="trialFitAdvisory">
                                 <span class="fit-check-icon">✓</span>
-                                <span id="trialFitAdviceText">Size M provides an authentic tailored fit for standard build.</span>
+                                <span id="trialFitAdviceText">Size M provides an authentic tailored fit for standard
+                                    build.</span>
                             </div>
                         </div>
                     </div>
@@ -902,7 +1164,7 @@
                         </div>
                         <div class="lookbook-saved-row">
                             <button type="button" class="lookbook-save-btn" onclick="saveCurrentRoboLook()">🔖 Save Look</button>
-                            <button type="button" class="lookbook-save-btn" style="background:#20211e;color:#fff;" onclick="addLookbookToCart()">🛍️ Add Full Look</button>
+                            <button type="button" class="lookbook-save-btn" style="background:#111111;color:#fff;" onclick="addLookbookToCart()">🛍️ Add Full Look</button>
                         </div>
                         <div class="saved-looks-tray" id="savedLooksTray"></div>
                     </div>
@@ -1256,13 +1518,13 @@
                         cachedSelected = parsed;
                     }
                 }
-            } catch (e) {}
+            } catch (e) { }
 
             if (!cachedSelected) {
                 try {
                     const rv = JSON.parse(localStorage.getItem('recentlyViewed') || '[]');
                     cachedSelected = rv.find(item => String(item.id) === String(rawId)) || null;
-                } catch (e) {}
+                } catch (e) { }
             }
 
             if (!cachedSelected) {
@@ -1580,10 +1842,10 @@
         // Free Virtual Trial / Fitting Room + Realistic Human, Robo & Lookbook Engine
         // ==========================================================================
         const HUMAN_SKIN_TONES = {
-            fair:   { s1: '#fde7d9', s2: '#f4c7ab', s3: '#df9f7c', sh1: '#d49573', sh2: '#bd7c5a' },
-            warm:   { s1: '#f5d2b3', s2: '#dfa77b', s3: '#c68454', sh1: '#b87648', sh2: '#9e5f36' },
+            fair: { s1: '#fde7d9', s2: '#f4c7ab', s3: '#df9f7c', sh1: '#d49573', sh2: '#bd7c5a' },
+            warm: { s1: '#f5d2b3', s2: '#dfa77b', s3: '#c68454', sh1: '#b87648', sh2: '#9e5f36' },
             medium: { s1: '#d9a074', s2: '#b9784c', s3: '#995c34', sh1: '#874e29', sh2: '#6e3d1d' },
-            deep:   { s1: '#8f5839', s2: '#6e3f26', s3: '#4f2a17', sh1: '#3d1f10', sh2: '#2b1409' }
+            deep: { s1: '#8f5839', s2: '#6e3f26', s3: '#4f2a17', sh1: '#3d1f10', sh2: '#2b1409' }
         };
 
         function isHumanActive() {
@@ -1785,7 +2047,7 @@
             grid.innerHTML = TRIAL_PRESET_MODELS.map(model => {
                 let thumb = `<img src="${model.src}" alt="${model.name}" class="trial-model-thumb" loading="lazy">`;
                 if (model.isHuman) {
-                    thumb = `<div class="trial-model-thumb" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f5efe6,#d9c7b2);color:#20211e;font-size:26px;">🧍</div>`;
+                    thumb = `<div class="trial-model-thumb" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f3f4f6,#e5e7eb);color:#111111;font-size:26px;">🧍</div>`;
                 } else if (model.isRobo) {
                     thumb = `<div class="trial-model-thumb" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a,#334155);color:#38bdf8;font-size:26px;">🤖</div>`;
                 }
@@ -2224,7 +2486,7 @@
             if (!file) return;
 
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = function (e) {
                 customUserPhoto = e.target.result;
                 document.getElementById('trialModelImg').src = customUserPhoto;
                 document.getElementById('userPhotoControls').style.display = 'block';
@@ -2246,7 +2508,7 @@
         function selectTrialColor(color, hex) {
             selectedColor = color;
             updateTrialColorUI(color);
-            
+
             const colorButtons = document.querySelectorAll('.color-btn');
             colorButtons.forEach(btn => {
                 if (btn.title.toLowerCase() === color.toLowerCase()) {
@@ -2417,7 +2679,7 @@
             const drawWatermarkAndSave = () => {
                 ctx.fillStyle = 'rgba(32, 33, 30, 0.9)';
                 ctx.fillRect(0, canvas.height - 40, canvas.width, 40);
-                ctx.fillStyle = '#d4fa42';
+                ctx.fillStyle = '#ffffff';
                 ctx.font = 'bold 11px sans-serif';
                 const wmTitle = isHumanActive() ? 'EPRIS ATELIER • HUMAN VIRTUAL TRIAL' : (isRoboActive() ? 'EPRIS ATELIER • ROBO VIRTUAL TRIAL' : 'EPRIS ATELIER • FREE VIRTUAL TRIAL');
                 ctx.fillText(wmTitle, 18, canvas.height - 15);
@@ -2441,7 +2703,7 @@
                     const svgBlob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
                     const url = URL.createObjectURL(svgBlob);
                     const img = new Image();
-                    img.onload = function() {
+                    img.onload = function () {
                         ctx.drawImage(img, 60, 20, 480, 620);
                         URL.revokeObjectURL(url);
                         drawWatermarkAndSave();
@@ -2562,8 +2824,8 @@
                     <div class="epris-qna-item">
                         <div class="epris-qna-q">Q: ${escapeHTML(q.question)}</div>
                         ${q.answer
-                            ? `<div class="epris-qna-a"><strong>A:</strong> ${escapeHTML(q.answer)} <span style="font-size:11px; color:#6b7280;">— ${escapeHTML(q.answeredBy || 'EPRIS Specialist')}</span></div>`
-                            : `<div class="epris-qna-meta">Asked by ${escapeHTML(q.userName || 'Shopper')} · Awaiting specialist reply</div>`}
+                        ? `<div class="epris-qna-a"><strong>A:</strong> ${escapeHTML(q.answer)} <span style="font-size:11px; color:#6b7280;">— ${escapeHTML(q.answeredBy || 'EPRIS Specialist')}</span></div>`
+                        : `<div class="epris-qna-meta">Asked by ${escapeHTML(q.userName || 'Shopper')} · Awaiting specialist reply</div>`}
                     </div>
                 `).join('');
             } catch (err) {
@@ -2598,7 +2860,7 @@
                 try {
                     await navigator.share({ title: `${title} | EPRIS`, url });
                     return;
-                } catch (e) {}
+                } catch (e) { }
             }
             try {
                 await navigator.clipboard.writeText(url);
@@ -2696,7 +2958,7 @@
         }
 
         // Submit review
-        document.getElementById('reviewForm').addEventListener('submit', async function(e) {
+        document.getElementById('reviewForm').addEventListener('submit', async function (e) {
             e.preventDefault();
             const productId = getProductIdFromURL();
             const rating = Number(document.getElementById('reviewRating').value);
@@ -2731,7 +2993,7 @@
                 alert('Could not submit review: ' + err.message);
             }
         });
-    
+
         // Pincode Delivery Availability Checker Logic (Flipkart Feature)
         function checkDeliveryPincode() {
             const input = document.getElementById('deliveryPincodeInput');
@@ -2860,4 +3122,5 @@
 
     </script>
 </body>
+
 </html>

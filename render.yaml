@@ -24,10 +24,18 @@ services:
         sync: false
       - key: GOOGLE_CLIENT_ID
         sync: false
-      - key: FACEBOOK_APP_ID
+      - key: EMAIL_HOST
+        value: smtp.gmail.com
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_SECURE
+        value: "false"
+      - key: EMAIL_USER
+        value: rakeshreddy7170@gmail.com
+      - key: EMAIL_PASS
         sync: false
-      - key: FACEBOOK_APP_SECRET
-        sync: false
+      - key: EMAIL_FROM
+        value: "EPRIS Fashion <rakeshreddy7170@gmail.com>"
       - key: RAZORPAY_KEY_ID
         sync: false
       - key: RAZORPAY_KEY_SECRET
