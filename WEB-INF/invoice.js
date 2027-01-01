@@ -447,7 +447,7 @@
                             108 Fashion Avenue, Indiranagar, Stage II<br>
                             Bengaluru, Karnataka - 560038, India<br>
                             <span>GSTIN: <b>29AABCE1234F1Z5</b></span> | <span>CIN: U74999KA2026PTC123456</span><br>
-                            Email: rakeshreddy7170@gmail.com | Web: www.epris.com
+                            Email: rakeshreddy056012@gmail.com | Web: www.epris.com
                         </div>
                     </div>
 

@@ -26,9 +26,9 @@ services:
       - key: EMAIL_SECURE
         value: "false"
       - key: EMAIL_USER
-        value: rakeshreddy7170@gmail.com
+        value: rakeshreddy056012@gmail.com
       - key: EMAIL_PASS
         sync: false
       - key: EMAIL_FROM
-        value: "EPRIS Fashion <rakeshreddy7170@gmail.com>"
+        value: "EPRIS Fashion <rakeshreddy056012@gmail.com>"
 
