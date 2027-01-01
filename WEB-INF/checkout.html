@@ -652,7 +652,8 @@
                 try {
                     const data = await apiRequest('/cart');
                     cart = data.cart && data.cart.items ? data.cart.items.map(item => ({
-                        id: item.productId,
+                        id: item.productId || item.id,
+                        productId: item.productId || item.id,
                         name: item.name,
                         price: item.price,
                         quantity: item.quantity || 1,
@@ -794,7 +795,21 @@
         }
 
         function calculatePaymentTotals() {
-            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const rawCart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cart = rawCart.map(item => {
+                const pid = Number(item.productId || item.id) || 1;
+                const priceNum = Number(String(item.price ?? 0).replace(/[₹,\s]/g, '')) || 0;
+                return {
+                    ...item,
+                    id: item.id || pid,
+                    productId: pid,
+                    price: priceNum,
+                    image: item.image || 'assets/images/placeholder.svg',
+                    color: item.color || 'Black',
+                    size: item.size || 'M',
+                    quantity: Math.max(1, parseInt(item.quantity, 10) || 1)
+                };
+            });
             let itemsToPay = [];
 
             if (selectedItemIndex >= 0 && cart[selectedItemIndex]) {
@@ -807,7 +822,7 @@
             let totalQty = 0;
             itemsToPay.forEach(item => {
                 const qty = item.quantity || 1;
-                subtotal += (parseInt(item.price) || 0) * qty;
+                subtotal += item.price * qty;
                 totalQty += qty;
             });
 
@@ -1337,6 +1352,7 @@
                 alert('Please select a payment method');
                 return false;
             }
+            selectedPayment = payment.value || selectedPayment;
 
             if (selectedPayment === 'card') {
                 const num = (document.getElementById('cardNumber')?.value || '').replace(/\s/g, '');
@@ -1529,7 +1545,18 @@
                 return;
             }
 
+            const placeBtn = document.getElementById('btnPlaceOrder');
+            const originalBtnText = placeBtn ? placeBtn.textContent : 'Place Order';
+            const checkedPayment = document.querySelector('input[name="payment"]:checked');
+            if (checkedPayment && checkedPayment.value) {
+                selectedPayment = checkedPayment.value;
+            }
+
             try {
+                if (placeBtn) {
+                    placeBtn.disabled = true;
+                    placeBtn.textContent = 'Placing Order...';
+                }
                 const totals = calculatePaymentTotals();
                 if (!totals.itemsToPay.length) {
                     alert('Your cart is empty. Please add items before checkout.');
@@ -1719,6 +1746,11 @@
                 }
             } catch (error) {
                 alert('Order placement error: ' + error.message);
+            } finally {
+                if (placeBtn) {
+                    placeBtn.disabled = false;
+                    placeBtn.textContent = originalBtnText;
+                }
             }
         }
 

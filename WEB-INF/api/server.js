@@ -847,7 +847,22 @@ app.post('/api/orders', authenticate, (req, res) => {
     const { address, delivery = { type: 'standard', cost: 100 }, payment = { type: 'cod' }, couponCode = '', redeemPoints = 0, items: customItems } = req.body;
     const database = readDatabase();
     const cart = getCart(database, req.userId);
-    const orderItems = (Array.isArray(customItems) && customItems.length > 0) ? customItems : cart.items;
+    const rawItems = (Array.isArray(customItems) && customItems.length > 0) ? customItems : cart.items;
+    const orderItems = rawItems
+        .map(item => {
+            const parsedId = Number(item?.productId || item?.id);
+            const parsedPrice = Number(String(item?.price ?? 0).replace(/[₹,\s]/g, ''));
+            return {
+                productId: Number.isFinite(parsedId) && parsedId > 0 ? parsedId : 1,
+                name: String(item?.name || 'EPRIS Apparel').trim(),
+                price: Number.isFinite(parsedPrice) && parsedPrice >= 0 ? parsedPrice : 0,
+                image: String(item?.image || 'assets/images/placeholder.svg').trim() || 'assets/images/placeholder.svg',
+                color: String(item?.color || 'Black').trim() || 'Black',
+                size: String(item?.size || 'M').trim() || 'M',
+                quantity: Math.max(1, parseInt(item?.quantity, 10) || 1)
+            };
+        })
+        .filter(item => item.name);
 
     if (!orderItems.length) return res.status(400).json({ message: 'Cannot place an order with an empty cart' });
     if (!address || !address.name || !address.street || !address.city || !address.state || !address.zip) {
