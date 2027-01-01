@@ -24,7 +24,7 @@ const jwt = require('jsonwebtoken');
 const { OAuth2Client } = require('google-auth-library');
 const products = require('./products');
 const { readDatabase, writeDatabase } = require('./store');
-const { sendOrderConfirmation, sendOrderConfirmationDetailed, sendOrderStatusUpdate, sendWelcomeEmail, sendTestEmail, getEmailTransportMode } = require('./email');
+const { sendOrderConfirmation, sendOrderConfirmationDetailed, sendOrderStatusUpdate, sendWelcomeEmail, sendTestEmail, getEmailTransportMode, getLastEmailResult } = require('./email');
 const { createRazorpayOrder, verifyRazorpaySignature, keyId: razorpayKeyId } = require('./payment');
 
 const app = express();
@@ -157,7 +157,7 @@ function buildOrderFromCart(database, userId, address, delivery, payment) {
 }
 
 app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', service: 'epris-fashion-api', emailTransport: getEmailTransportMode() });
+    res.json({ status: 'ok', service: 'epris-fashion-api', emailTransport: getEmailTransportMode(), lastEmailResult: getLastEmailResult() });
 });
 
 // Automatically ensure admin account exists
@@ -844,7 +844,7 @@ app.delete('/api/admin/coupons/:code', authenticate, requireAdmin, (req, res) =>
 
 // Orders
 app.post('/api/orders', authenticate, async (req, res) => {
-    const { address, delivery = { type: 'standard', cost: 100 }, payment = { type: 'cod' }, couponCode = '', redeemPoints = 0, items: customItems } = req.body;
+    const { address, delivery = { type: 'standard', cost: 100 }, payment = { type: 'cod' }, couponCode = '', redeemPoints = 0, items: customItems, customerEmail = '' } = req.body;
     const database = readDatabase();
     const cart = getCart(database, req.userId);
     const rawItems = (Array.isArray(customItems) && customItems.length > 0) ? customItems : cart.items;
@@ -1007,10 +1007,13 @@ app.post('/api/orders', authenticate, async (req, res) => {
 
     // Send order confirmation email (non-blocking)
     const buyer = database.users.find(u => u.id === req.userId);
+    const rawBuyerEmail = String(customerEmail || address?.email || buyer?.email || '').trim();
+    const targetEmail = rawBuyerEmail.includes('@') ? rawBuyerEmail : (buyer?.email || '');
     let emailResult = { ok: false, mode: getEmailTransportMode(), error: null };
-    if (buyer) {
+    if (targetEmail) {
+        const recipientUser = { ...(buyer || {}), name: address?.name || buyer?.name || 'Customer', email: targetEmail };
         emailResult = await Promise.race([
-            sendOrderConfirmationDetailed(buyer, order),
+            sendOrderConfirmationDetailed(recipientUser, order),
             new Promise(resolve => setTimeout(() => resolve({ ok: true, mode: getEmailTransportMode(), error: 'queued' }), 4500))
         ]).catch(err => ({ ok: false, mode: getEmailTransportMode(), error: err.message }));
     }
@@ -1020,7 +1023,8 @@ app.post('/api/orders', authenticate, async (req, res) => {
         userRewardPoints: buyerUser ? buyerUser.rewardPoints : 0,
         emailSent: Boolean(emailResult.ok),
         emailMode: emailResult.mode,
-        emailError: emailResult.error || null
+        emailError: emailResult.error || null,
+        emailTo: targetEmail
     });
 });
 

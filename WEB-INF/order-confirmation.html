@@ -44,6 +44,7 @@
                 <h1 id="confirmHeading">Order Confirmed!</h1>
                 <p class="confirmation-message" id="confirmSubtitle">Thank you for your purchase</p>
                 <div id="verificationNoticeBanner" style="display: none; background: #fffbeb; border: 2px solid #fde68a; border-radius: 14px; padding: 18px 20px; margin: 20px 0; text-align: left;"></div>
+                <div id="emailDeliveryBanner" style="display: none; border-radius: 10px; padding: 12px 16px; margin: 14px 0 20px; font-size: 13px; text-align: left;"></div>
 
                 <div class="order-confirmation-details">
                     <div class="detail-item">
@@ -388,6 +389,28 @@
                 if (bannerEl) bannerEl.style.display = 'none';
                 if (step1Label) step1Label.textContent = 'Order Confirmed';
                 if (step1Icon) step1Icon.textContent = '✓';
+            }
+
+            const emailBanner = document.getElementById('emailDeliveryBanner');
+            if (emailBanner) {
+                try {
+                    const emailInfo = JSON.parse(sessionStorage.getItem('eprisLastEmailStatus') || 'null');
+                    if (emailInfo) {
+                        if (emailInfo.sent) {
+                            emailBanner.style.display = 'block';
+                            emailBanner.style.background = '#f0fdf4';
+                            emailBanner.style.border = '1px solid #bbf7d0';
+                            emailBanner.style.color = '#166534';
+                            emailBanner.innerHTML = `📧 <strong>Confirmation Email Sent:</strong> Sent to <strong>${emailInfo.to || 'your email'}</strong> (${emailInfo.mode || 'email'}). Please check Inbox or Spam.`;
+                        } else if (emailInfo.error) {
+                            emailBanner.style.display = 'block';
+                            emailBanner.style.background = '#fef2f2';
+                            emailBanner.style.border = '1px solid #fecaca';
+                            emailBanner.style.color = '#991b1b';
+                            emailBanner.innerHTML = `⚠️ <strong>Email Delivery Issue (${emailInfo.mode || 'unconfigured'}):</strong> ${emailInfo.error}`;
+                        }
+                    }
+                } catch (e) {}
             }
 
             // Live order tracking state

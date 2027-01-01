@@ -7,6 +7,11 @@ const nodemailer = require('nodemailer');
 // Transport configuration (HTTPS APIs first for Render Free Tier + SMTP fallback)
 // ---------------------------------------------------------------------------
 let transporter = null;
+let lastEmailResult = null;
+
+function getLastEmailResult() {
+    return lastEmailResult;
+}
 
 function isRealEnvValue(val) {
     const clean = String(val || '').trim();
@@ -88,7 +93,7 @@ async function sendMailDetailed(to, subject, html) {
                 },
                 body: JSON.stringify({
                     sender: { name: 'EPRIS Fashion', email: fromEmail },
-                    to: [{ email: to }],
+                    to: [{ email: String(to).trim() }],
                     subject,
                     htmlContent: html
                 })
@@ -98,7 +103,8 @@ async function sendMailDetailed(to, subject, html) {
                 throw new Error(`Brevo API ${resp.status}: ${errText}`);
             }
             console.log(`[Email] Sent via Brevo HTTPS "${subject}" → ${to}`);
-            return { ok: true, mode, error: null };
+            lastEmailResult = { ok: true, mode, error: null, at: new Date().toISOString() };
+            return lastEmailResult;
         }
 
         // 2. Resend HTTP API (Over HTTPS port 443)
@@ -112,14 +118,15 @@ async function sendMailDetailed(to, subject, html) {
                     'Authorization': `Bearer ${String(process.env.RESEND_API_KEY).trim()}`,
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ from: resendFrom, to: [to], subject, html })
+                body: JSON.stringify({ from: resendFrom, to: [String(to).trim()], subject, html })
             });
             if (!resp.ok) {
                 const errText = await resp.text();
                 throw new Error(`Resend API ${resp.status}: ${errText}`);
             }
             console.log(`[Email] Sent via Resend HTTPS "${subject}" → ${to}`);
-            return { ok: true, mode, error: null };
+            lastEmailResult = { ok: true, mode, error: null, at: new Date().toISOString() };
+            return lastEmailResult;
         }
 
         // 3. HTTPS Webhook Relay (e.g. Google Apps Script Web App over HTTPS port 443)
@@ -127,14 +134,15 @@ async function sendMailDetailed(to, subject, html) {
             const resp = await fetch(String(process.env.EMAIL_WEBHOOK_URL).trim(), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ to, subject, html, from: fromHeader })
+                body: JSON.stringify({ to: String(to).trim(), subject, html, from: fromHeader })
             });
             if (!resp.ok) {
                 const errText = await resp.text();
                 throw new Error(`Webhook ${resp.status}: ${errText}`);
             }
             console.log(`[Email] Sent via HTTPS Webhook "${subject}" → ${to}`);
-            return { ok: true, mode, error: null };
+            lastEmailResult = { ok: true, mode, error: null, at: new Date().toISOString() };
+            return lastEmailResult;
         }
 
         // 4. Direct SMTP (Local development or Render paid plans)
@@ -142,18 +150,21 @@ async function sendMailDetailed(to, subject, html) {
         if (!transport) {
             const msg = 'Email not configured (no BREVO_API_KEY, RESEND_API_KEY, EMAIL_WEBHOOK_URL, or EMAIL_USER+EMAIL_PASS)';
             console.log(`[Email] ${msg} — skipping "${subject}" → ${to}`);
-            return { ok: false, mode, error: msg };
+            lastEmailResult = { ok: false, mode, error: msg, at: new Date().toISOString() };
+            return lastEmailResult;
         }
 
-        await transport.sendMail({ from: fromHeader, to, subject, html });
+        await transport.sendMail({ from: fromHeader, to: String(to).trim(), subject, html });
         console.log(`[Email] Sent via SMTP "${subject}" → ${to}`);
-        return { ok: true, mode, error: null };
+        lastEmailResult = { ok: true, mode, error: null, at: new Date().toISOString() };
+        return lastEmailResult;
     } catch (err) {
         console.error('[Email] Send error:', err.message);
         if (process.env.RENDER && /timeout|ETIMEDOUT|ECONNREFUSED|ENOTFOUND/i.test(String(err.message))) {
             console.error('[Email] Note: Render Free Tier blocks outbound SMTP ports (25/465/587). Set BREVO_API_KEY, RESEND_API_KEY, or EMAIL_WEBHOOK_URL in Render Environment for HTTPS delivery.');
         }
-        return { ok: false, mode, error: err.message };
+        lastEmailResult = { ok: false, mode, error: err.message, at: new Date().toISOString() };
+        return lastEmailResult;
     }
 }
 
@@ -345,6 +356,7 @@ module.exports = {
     sendOrderStatusUpdate,
     sendWelcomeEmail,
     sendTestEmail,
-    getEmailTransportMode
+    getEmailTransportMode,
+    getLastEmailResult
 };
 

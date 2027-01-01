@@ -93,6 +93,11 @@
                             </div>
 
                             <div class="form-group">
+                                <label for="orderEmail">Confirmation Email *</label>
+                                <input type="email" id="orderEmail" placeholder="yourname@gmail.com" required>
+                            </div>
+
+                            <div class="form-group">
                                 <label for="streetAddress">Street Address *</label>
                                 <input type="text" id="streetAddress" placeholder="123 Main Street" required>
                             </div>
@@ -672,6 +677,11 @@
         }
 
         async function loadCheckout() {
+            const emailInput = document.getElementById('orderEmail');
+            const savedEmail = localStorage.getItem('userEmail') || '';
+            if (emailInput && !emailInput.value && savedEmail && savedEmail !== 'admin@epris.com') {
+                emailInput.value = savedEmail;
+            }
             const cart = await getCartData();
             
             if (cart.length === 0) {
@@ -1324,6 +1334,7 @@
         function validateStep1() {
             const name = document.getElementById('fullName').value.trim();
             const phone = document.getElementById('phone').value.trim();
+            const email = (document.getElementById('orderEmail')?.value || '').trim();
             const street = document.getElementById('streetAddress').value.trim();
             const city = document.getElementById('city').value.trim();
             const state = document.getElementById('state').value.trim();
@@ -1331,6 +1342,10 @@
 
             if (!name || !phone || !street || !city || !state || !zip) {
                 alert('Please fill in all address fields');
+                return false;
+            }
+            if (!email || !email.includes('@')) {
+                alert('Please enter a valid Confirmation Email address so we can send your order receipt.');
                 return false;
             }
 
@@ -1539,6 +1554,7 @@
                 state: document.getElementById('state').value.trim(),
                 zip: document.getElementById('zipCode').value.trim()
             };
+            const customerEmail = (document.getElementById('orderEmail')?.value || localStorage.getItem('userEmail') || '').trim();
 
             if (!address.name || !address.phone || !address.street || !address.city || !address.state || !address.zip) {
                 alert('Please fill in all shipping address fields before placing your order.');
@@ -1574,6 +1590,7 @@
                 if (selectedPayment === 'cod') {
                     const payload = {
                         address,
+                        customerEmail,
                         delivery: selectedDelivery,
                         payment: { type: 'cod', status: 'pending' },
                         couponCode: appliedCoupon ? appliedCoupon.code : '',
@@ -1589,7 +1606,7 @@
                     if (data.userRewardPoints !== undefined) {
                         localStorage.setItem('userRewardPoints', String(data.userRewardPoints));
                     }
-                    finalizeOrder(data.order, totals.itemsToPay, '🎉 Order placed successfully with Cash on Delivery!');
+                    finalizeOrder(data, totals.itemsToPay, '🎉 Order placed successfully with Cash on Delivery!');
                     return;
                 }
 
@@ -1609,6 +1626,7 @@
 
                     const payload = {
                         address,
+                        customerEmail,
                         delivery: selectedDelivery,
                         payment: {
                             type: 'upi',
@@ -1628,7 +1646,7 @@
                     if (data.userRewardPoints !== undefined) {
                         localStorage.setItem('userRewardPoints', String(data.userRewardPoints));
                     }
-                    finalizeOrder(data.order, totals.itemsToPay, '⏳ Order received! Your UPI Payment for ₹' + grandTotal.toLocaleString('en-IN') + ' (UTR: ' + utr.trim() + ') has been submitted for bank verification.');
+                    finalizeOrder(data, totals.itemsToPay, '⏳ Order received! Your UPI Payment for ₹' + grandTotal.toLocaleString('en-IN') + ' (UTR: ' + utr.trim() + ') has been submitted for bank verification.');
                     return;
                 }
 
@@ -1648,6 +1666,7 @@
 
                         const payload = {
                             address,
+                            customerEmail,
                             delivery: selectedDelivery,
                             payment: {
                                 type: 'wallet',
@@ -1667,7 +1686,7 @@
                         if (data.userRewardPoints !== undefined) {
                             localStorage.setItem('userRewardPoints', String(data.userRewardPoints));
                         }
-                        finalizeOrder(data.order, totals.itemsToPay, '⏳ Order received! Your ' + selectedWalletProvider.toUpperCase() + ' payment for ₹' + grandTotal.toLocaleString('en-IN') + ' (Ref: ' + utr.trim() + ') is submitted for verification.');
+                        finalizeOrder(data, totals.itemsToPay, '⏳ Order received! Your ' + selectedWalletProvider.toUpperCase() + ' payment for ₹' + grandTotal.toLocaleString('en-IN') + ' (Ref: ' + utr.trim() + ') is submitted for verification.');
                         return;
                     } else {
                         // Online Gateway
@@ -1679,6 +1698,7 @@
 
                         const payload = {
                             address,
+                            customerEmail,
                             delivery: selectedDelivery,
                             payment: {
                                 type: 'wallet',
@@ -1701,7 +1721,7 @@
                         if (data.userRewardPoints !== undefined) {
                             localStorage.setItem('userRewardPoints', String(data.userRewardPoints));
                         }
-                        finalizeOrder(data.order, totals.itemsToPay, '🎉 ' + selectedWalletProvider.toUpperCase() + ' Payment Confirmed! Your order has been placed.');
+                        finalizeOrder(data, totals.itemsToPay, '🎉 ' + selectedWalletProvider.toUpperCase() + ' Payment Confirmed! Your order has been placed.');
                         return;
                     }
                 }
@@ -1719,6 +1739,7 @@
 
                     const payload = {
                         address,
+                        customerEmail,
                         delivery: selectedDelivery,
                         payment: {
                             type: 'card',
@@ -1741,7 +1762,7 @@
                     if (data.userRewardPoints !== undefined) {
                         localStorage.setItem('userRewardPoints', String(data.userRewardPoints));
                     }
-                    finalizeOrder(data.order, totals.itemsToPay, '🎉 Card Payment Received & Confirmed! Your order has been placed.');
+                    finalizeOrder(data, totals.itemsToPay, '🎉 Card Payment Received & Confirmed! Your order has been placed.');
                     return;
                 }
             } catch (error) {
@@ -1754,8 +1775,26 @@
             }
         }
 
-        function finalizeOrder(order, purchasedItems, message) {
-            if (message) alert(message);
+        function finalizeOrder(responseOrOrder, purchasedItems, message) {
+            const order = (responseOrOrder && responseOrOrder.order) ? responseOrOrder.order : responseOrOrder;
+            if (responseOrOrder && typeof responseOrOrder.emailSent !== 'undefined') {
+                try {
+                    sessionStorage.setItem('eprisLastEmailStatus', JSON.stringify({
+                        sent: responseOrOrder.emailSent,
+                        mode: responseOrOrder.emailMode,
+                        error: responseOrOrder.emailError,
+                        to: responseOrOrder.emailTo || ''
+                    }));
+                } catch (e) {}
+            }
+            if (message) {
+                const emailNote = (responseOrOrder && responseOrOrder.emailSent === false && responseOrOrder.emailError)
+                    ? `\n\n⚠️ Email warning: ${responseOrOrder.emailError}`
+                    : (responseOrOrder && responseOrOrder.emailSent && responseOrOrder.emailTo
+                        ? `\n\n📧 Confirmation email sent to: ${responseOrOrder.emailTo}`
+                        : '');
+                alert(message + emailNote);
+            }
             const storedOrders = JSON.parse(localStorage.getItem('userOrders') || '[]');
             storedOrders.unshift({ ...order, date: order.createdAt || new Date().toISOString() });
             localStorage.setItem('userOrders', JSON.stringify(storedOrders));
