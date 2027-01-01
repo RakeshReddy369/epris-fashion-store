@@ -19,9 +19,9 @@ function isRealEnvValue(val) {
 }
 
 function getEmailTransportMode() {
-    if (isRealEnvValue(process.env.BREVO_API_KEY)) return 'brevo-https';
-    if (isRealEnvValue(process.env.RESEND_API_KEY)) return 'resend-https';
     if (isRealEnvValue(process.env.EMAIL_WEBHOOK_URL)) return 'webhook-https';
+    if (isRealEnvValue(process.env.RESEND_API_KEY)) return 'resend-https';
+    if (isRealEnvValue(process.env.BREVO_API_KEY)) return 'brevo-https';
     const user = String(process.env.EMAIL_USER || '').trim();
     const pass = String(process.env.EMAIL_PASS || '').replace(/\s+/g, '');
     if (isRealEnvValue(user) && isRealEnvValue(pass)) return 'smtp';
@@ -78,47 +78,42 @@ async function sendMailDetailed(to, subject, html) {
         : `EPRIS Fashion <${fromEmail}>`;
 
     try {
-        // 1. Brevo HTTP API (Free tier allows sending to any recipient over HTTPS port 443)
-        if (mode === 'brevo-https') {
-            const apiKey = String(process.env.BREVO_API_KEY).trim();
-            if (apiKey.startsWith('xsmtpsib-')) {
-                throw new Error('BREVO_API_KEY is set to an SMTP key (xsmtpsib-...). Please use a Brevo API v3 key (starts with xkeysib-...) under SMTP & API -> API Keys.');
-            }
-            const resp = await fetch('https://api.brevo.com/v3/smtp/email', {
+        // 1. HTTPS Webhook Relay (e.g. Google Apps Script Web App — sends via Google's own servers, 100% DMARC pass!)
+        if (mode === 'webhook-https') {
+            const resp = await fetch(String(process.env.EMAIL_WEBHOOK_URL).trim(), {
                 method: 'POST',
-                headers: {
-                    'api-key': apiKey,
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    sender: { name: 'EPRIS Fashion', email: fromEmail },
-                    to: [{ email: String(to).trim() }],
-                    subject,
-                    htmlContent: html
-                })
+                redirect: 'follow',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ to: String(to).trim(), subject, html, from: fromHeader })
             });
             if (!resp.ok) {
                 const errText = await resp.text();
-                throw new Error(`Brevo API ${resp.status}: ${errText}`);
+                throw new Error(`Webhook ${resp.status}: ${errText}`);
             }
-            console.log(`[Email] Sent via Brevo HTTPS "${subject}" → ${to}`);
+            console.log(`[Email] Sent via HTTPS Webhook "${subject}" → ${to}`);
             lastEmailResult = { ok: true, mode, error: null, at: new Date().toISOString() };
             return lastEmailResult;
         }
 
-        // 2. Resend HTTP API (Over HTTPS port 443)
+        // 2. Resend HTTP API (Over HTTPS port 443; uses onboarding@resend.dev if sender is free gmail.com)
         if (mode === 'resend-https') {
+            const useDefaultResendSender = /@(gmail|yahoo|outlook|hotmail)\.com$/i.test(fromEmail);
             const resendFrom = isRealEnvValue(process.env.RESEND_FROM)
                 ? String(process.env.RESEND_FROM).trim()
-                : fromHeader;
+                : (useDefaultResendSender ? 'EPRIS Fashion <onboarding@resend.dev>' : fromHeader);
             const resp = await fetch('https://api.resend.com/emails', {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${String(process.env.RESEND_API_KEY).trim()}`,
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ from: resendFrom, to: [String(to).trim()], subject, html })
+                body: JSON.stringify({
+                    from: resendFrom,
+                    reply_to: fromEmail,
+                    to: [String(to).trim()],
+                    subject,
+                    html
+                })
             });
             if (!resp.ok) {
                 const errText = await resp.text();
@@ -129,18 +124,35 @@ async function sendMailDetailed(to, subject, html) {
             return lastEmailResult;
         }
 
-        // 3. HTTPS Webhook Relay (e.g. Google Apps Script Web App over HTTPS port 443)
-        if (mode === 'webhook-https') {
-            const resp = await fetch(String(process.env.EMAIL_WEBHOOK_URL).trim(), {
+        // 3. Brevo HTTP API (Requires custom domain for DMARC inbox placement; free gmail senders often go to Spam)
+        if (mode === 'brevo-https') {
+            const apiKey = String(process.env.BREVO_API_KEY).trim();
+            if (apiKey.startsWith('xsmtpsib-')) {
+                throw new Error('BREVO_API_KEY is set to an SMTP key (xsmtpsib-...). Please use a Brevo API v3 key (starts with xkeysib-...) under SMTP & API -> API Keys.');
+            }
+            if (/@gmail\.com$/i.test(fromEmail)) {
+                console.warn('[Email] Warning: Sending via Brevo using @gmail.com fails Gmail DMARC — check Spam/All Mail or switch to EMAIL_WEBHOOK_URL (Google Apps Script).');
+            }
+            const resp = await fetch('https://api.brevo.com/v3/smtp/email', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ to: String(to).trim(), subject, html, from: fromHeader })
+                headers: {
+                    'api-key': apiKey,
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    sender: { name: 'EPRIS Fashion', email: fromEmail },
+                    replyTo: { name: 'EPRIS Fashion', email: fromEmail },
+                    to: [{ email: String(to).trim() }],
+                    subject,
+                    htmlContent: html
+                })
             });
             if (!resp.ok) {
                 const errText = await resp.text();
-                throw new Error(`Webhook ${resp.status}: ${errText}`);
+                throw new Error(`Brevo API ${resp.status}: ${errText}`);
             }
-            console.log(`[Email] Sent via HTTPS Webhook "${subject}" → ${to}`);
+            console.log(`[Email] Sent via Brevo HTTPS "${subject}" → ${to}`);
             lastEmailResult = { ok: true, mode, error: null, at: new Date().toISOString() };
             return lastEmailResult;
         }
