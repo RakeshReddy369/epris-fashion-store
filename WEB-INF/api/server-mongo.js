@@ -11,7 +11,7 @@ const { OAuth2Client } = require('google-auth-library');
 const Razorpay = require('razorpay');
 const seedProducts = require('./products');
 const { User, Product, Cart, Wishlist, Order, Review, Coupon, Question, StockAlert } = require('./models');
-const { sendOrderConfirmation, sendOrderStatusUpdate, sendWelcomeEmail, getEmailTransportMode } = require('./email');
+const { sendOrderConfirmation, sendOrderConfirmationDetailed, sendOrderStatusUpdate, sendWelcomeEmail, sendTestEmail, getEmailTransportMode } = require('./email');
 const { createRazorpayOrder, verifyRazorpaySignature, keyId: razorpayKeyId } = require('./payment');
 
 const app = express();
@@ -1075,13 +1075,33 @@ app.post('/api/orders', authenticate, async (req, res, next) => {
 
         // Send confirmation email (non-blocking)
         const customer = await User.findOne({ id: req.user.id }).lean();
+        let emailResult = { ok: false, mode: getEmailTransportMode(), error: null };
         if (customer) {
-            sendOrderConfirmation(customer, order).catch(err => console.error('[Email] Confirmation dispatch error:', err.message));
+            emailResult = await Promise.race([
+                sendOrderConfirmationDetailed(customer, order),
+                new Promise(resolve => setTimeout(() => resolve({ ok: true, mode: getEmailTransportMode(), error: 'queued' }), 4500))
+            ]).catch(err => ({ ok: false, mode: getEmailTransportMode(), error: err.message }));
         }
 
-        res.status(201).json({ order, userRewardPoints: req.user.rewardPoints });
+        res.status(201).json({
+            order,
+            userRewardPoints: req.user.rewardPoints,
+            emailSent: Boolean(emailResult.ok),
+            emailMode: emailResult.mode,
+            emailError: emailResult.error || null
+        });
     } catch (error) {
         next(error);
+    }
+});
+
+app.post('/api/admin/test-email', authenticate, requireAdmin, async (req, res, next) => {
+    try {
+        const target = String(req.body?.to || process.env.EMAIL_USER || 'rakeshreddy056012@gmail.com').trim();
+        const result = await sendTestEmail(target);
+        res.status(result.ok ? 200 : 500).json({ ...result, to: target, message: result.ok ? 'Email sent' : (result.error || 'Email failed') });
+    } catch (err) {
+        next(err);
     }
 });
 

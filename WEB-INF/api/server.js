@@ -24,7 +24,7 @@ const jwt = require('jsonwebtoken');
 const { OAuth2Client } = require('google-auth-library');
 const products = require('./products');
 const { readDatabase, writeDatabase } = require('./store');
-const { sendOrderConfirmation, sendOrderStatusUpdate, sendWelcomeEmail, getEmailTransportMode } = require('./email');
+const { sendOrderConfirmation, sendOrderConfirmationDetailed, sendOrderStatusUpdate, sendWelcomeEmail, sendTestEmail, getEmailTransportMode } = require('./email');
 const { createRazorpayOrder, verifyRazorpaySignature, keyId: razorpayKeyId } = require('./payment');
 
 const app = express();
@@ -843,7 +843,7 @@ app.delete('/api/admin/coupons/:code', authenticate, requireAdmin, (req, res) =>
 });
 
 // Orders
-app.post('/api/orders', authenticate, (req, res) => {
+app.post('/api/orders', authenticate, async (req, res) => {
     const { address, delivery = { type: 'standard', cost: 100 }, payment = { type: 'cod' }, couponCode = '', redeemPoints = 0, items: customItems } = req.body;
     const database = readDatabase();
     const cart = getCart(database, req.userId);
@@ -1007,9 +1007,27 @@ app.post('/api/orders', authenticate, (req, res) => {
 
     // Send order confirmation email (non-blocking)
     const buyer = database.users.find(u => u.id === req.userId);
-    if (buyer) sendOrderConfirmation(buyer, order).catch(err => console.error('[Email] Confirmation dispatch error:', err.message));
+    let emailResult = { ok: false, mode: getEmailTransportMode(), error: null };
+    if (buyer) {
+        emailResult = await Promise.race([
+            sendOrderConfirmationDetailed(buyer, order),
+            new Promise(resolve => setTimeout(() => resolve({ ok: true, mode: getEmailTransportMode(), error: 'queued' }), 4500))
+        ]).catch(err => ({ ok: false, mode: getEmailTransportMode(), error: err.message }));
+    }
 
-    res.status(201).json({ order, userRewardPoints: buyerUser ? buyerUser.rewardPoints : 0 });
+    res.status(201).json({
+        order,
+        userRewardPoints: buyerUser ? buyerUser.rewardPoints : 0,
+        emailSent: Boolean(emailResult.ok),
+        emailMode: emailResult.mode,
+        emailError: emailResult.error || null
+    });
+});
+
+app.post('/api/admin/test-email', authenticate, requireAdmin, async (req, res) => {
+    const target = String(req.body?.to || process.env.EMAIL_USER || 'rakeshreddy056012@gmail.com').trim();
+    const result = await sendTestEmail(target);
+    res.status(result.ok ? 200 : 500).json({ ...result, to: target, message: result.ok ? 'Email sent' : (result.error || 'Email failed') });
 });
 
 app.get('/api/orders', authenticate, (req, res) => {

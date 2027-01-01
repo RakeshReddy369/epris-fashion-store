@@ -923,6 +923,21 @@ window.exportOrdersCSV = exportOrdersCSV;
 window.loadAdminQuestions = loadAdminQuestions;
 window.answerAdminQuestion = answerAdminQuestion;
 
+async function testAdminEmail() {
+    const recipient = prompt('Send a test confirmation email to:', 'rakeshreddy056012@gmail.com');
+    if (!recipient) return;
+    try {
+        showAdminMessage('Testing email delivery...', false);
+        const res = await apiRequest('/admin/test-email', {
+            method: 'POST',
+            body: JSON.stringify({ to: recipient.trim() })
+        });
+        showAdminMessage(`✅ Test email sent via ${res.mode} to ${res.to}!`, false);
+    } catch (err) {
+        showAdminMessage('❌ Email test failed: ' + err.message, true);
+    }
+}
+
 /* ==========================================================================
    6. DOM INITIALIZATION & MODAL BACKDROP HANDLING
    ========================================================================== */
