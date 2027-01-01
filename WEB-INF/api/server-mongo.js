@@ -11,7 +11,7 @@ const { OAuth2Client } = require('google-auth-library');
 const Razorpay = require('razorpay');
 const seedProducts = require('./products');
 const { User, Product, Cart, Wishlist, Order, Review, Coupon, Question, StockAlert } = require('./models');
-const { sendOrderConfirmation, sendOrderStatusUpdate, sendWelcomeEmail } = require('./email');
+const { sendOrderConfirmation, sendOrderStatusUpdate, sendWelcomeEmail, getEmailTransportMode } = require('./email');
 const { createRazorpayOrder, verifyRazorpaySignature, keyId: razorpayKeyId } = require('./payment');
 
 const app = express();
@@ -229,7 +229,12 @@ async function createOrderFromCart(userId, address, delivery, payment) {
 }
 
 app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', service: 'epris-fashion-api', database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected' });
+    res.json({
+        status: 'ok',
+        service: 'epris-fashion-api',
+        database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+        emailTransport: getEmailTransportMode()
+    });
 });
 
 // Authentication
@@ -1071,7 +1076,7 @@ app.post('/api/orders', authenticate, async (req, res, next) => {
         // Send confirmation email (non-blocking)
         const customer = await User.findOne({ id: req.user.id }).lean();
         if (customer) {
-            sendOrderConfirmation(customer, order).catch(() => {});
+            sendOrderConfirmation(customer, order).catch(err => console.error('[Email] Confirmation dispatch error:', err.message));
         }
 
         res.status(201).json({ order, userRewardPoints: req.user.rewardPoints });
@@ -1423,6 +1428,7 @@ async function start() {
                 console.log('   - Storefront: http://localhost:' + currentPort + '/');
                 console.log('   - Admin:      http://localhost:' + currentPort + '/admin.html');
                 console.log('   - API Base:   http://localhost:' + currentPort + '/api');
+                console.log('   - Email Mode: ' + getEmailTransportMode());
                 console.log('======================================================\n');
                 resolve(server);
             });

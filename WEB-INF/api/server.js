@@ -24,7 +24,7 @@ const jwt = require('jsonwebtoken');
 const { OAuth2Client } = require('google-auth-library');
 const products = require('./products');
 const { readDatabase, writeDatabase } = require('./store');
-const { sendOrderConfirmation, sendOrderStatusUpdate, sendWelcomeEmail } = require('./email');
+const { sendOrderConfirmation, sendOrderStatusUpdate, sendWelcomeEmail, getEmailTransportMode } = require('./email');
 const { createRazorpayOrder, verifyRazorpaySignature, keyId: razorpayKeyId } = require('./payment');
 
 const app = express();
@@ -157,7 +157,7 @@ function buildOrderFromCart(database, userId, address, delivery, payment) {
 }
 
 app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', service: 'epris-fashion-api' });
+    res.json({ status: 'ok', service: 'epris-fashion-api', emailTransport: getEmailTransportMode() });
 });
 
 // Automatically ensure admin account exists
@@ -1007,7 +1007,7 @@ app.post('/api/orders', authenticate, (req, res) => {
 
     // Send order confirmation email (non-blocking)
     const buyer = database.users.find(u => u.id === req.userId);
-    if (buyer) sendOrderConfirmation(buyer, order).catch(() => { });
+    if (buyer) sendOrderConfirmation(buyer, order).catch(err => console.error('[Email] Confirmation dispatch error:', err.message));
 
     res.status(201).json({ order, userRewardPoints: buyerUser ? buyerUser.rewardPoints : 0 });
 });
@@ -1350,7 +1350,7 @@ app.post('/api/payment/upi/confirm', authenticate, (req, res) => {
     writeDatabase(database);
 
     const buyer = database.users.find(u => u.id === req.userId);
-    if (buyer) sendOrderConfirmation(buyer, order).catch(() => { });
+    if (buyer) sendOrderConfirmation(buyer, order).catch(err => console.error('[Email] Confirmation dispatch error:', err.message));
 
     res.json({ success: true, order });
 });
@@ -1433,6 +1433,7 @@ if (require.main === module) {
         console.log(`   - Login:      http://localhost:${port}/login.html`);
         console.log(`   - Sign Up:    http://localhost:${port}/signup.html`);
         console.log(`   - API Base:   http://localhost:${port}/api`);
+        console.log(`   - Email Mode: ${getEmailTransportMode()}`);
         console.log('======================================================\n');
     });
 }

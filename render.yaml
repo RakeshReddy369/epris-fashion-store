@@ -36,6 +36,14 @@ services:
         sync: false
       - key: EMAIL_FROM
         value: "EPRIS Fashion <rakeshreddy056012@gmail.com>"
+      - key: BREVO_API_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_WEBHOOK_URL
+        sync: false
+      - key: STOREFRONT_URL
+        value: https://epris-fashion-store.onrender.com
       - key: RAZORPAY_KEY_ID
         sync: false
       - key: RAZORPAY_KEY_SECRET

@@ -4,18 +4,32 @@ require('dotenv').config();
 const nodemailer = require('nodemailer');
 
 // ---------------------------------------------------------------------------
-// Transporter setup
+// Transport configuration (HTTPS APIs first for Render Free Tier + SMTP fallback)
 // ---------------------------------------------------------------------------
 let transporter = null;
+
+function isRealEnvValue(val) {
+    const clean = String(val || '').trim();
+    return Boolean(clean && !clean.startsWith('your-') && !clean.includes('your-app-password'));
+}
+
+function getEmailTransportMode() {
+    if (isRealEnvValue(process.env.BREVO_API_KEY)) return 'brevo-https';
+    if (isRealEnvValue(process.env.RESEND_API_KEY)) return 'resend-https';
+    if (isRealEnvValue(process.env.EMAIL_WEBHOOK_URL)) return 'webhook-https';
+    const user = String(process.env.EMAIL_USER || '').trim();
+    const pass = String(process.env.EMAIL_PASS || '').replace(/\s+/g, '');
+    if (isRealEnvValue(user) && isRealEnvValue(pass)) return 'smtp';
+    return 'unconfigured';
+}
 
 function getTransporter() {
     if (transporter) return transporter;
 
-    const user = process.env.EMAIL_USER;
-    const pass = process.env.EMAIL_PASS;
+    const user = String(process.env.EMAIL_USER || '').trim();
+    const pass = String(process.env.EMAIL_PASS || '').replace(/\s+/g, '');
 
-    if (!user || !pass || user.startsWith('your-')) {
-        // Email not configured — return null so callers can skip gracefully
+    if (!isRealEnvValue(user) || !isRealEnvValue(pass)) {
         return null;
     }
 
@@ -23,29 +37,111 @@ function getTransporter() {
         host: process.env.EMAIL_HOST || 'smtp.gmail.com',
         port: Number(process.env.EMAIL_PORT || 587),
         secure: process.env.EMAIL_SECURE === 'true',
+        family: 4,
+        connectionTimeout: 10000,
+        greetingTimeout: 10000,
+        socketTimeout: 15000,
         auth: { user, pass }
     });
 
     return transporter;
 }
 
+function getStorefrontUrl() {
+    return String(process.env.STOREFRONT_URL || 'https://epris-fashion-store.onrender.com').replace(/\/+$/, '');
+}
+
 // ---------------------------------------------------------------------------
-// Helper: send a raw email (returns true on success, false when not configured)
+// Helper: send an email via HTTPS API (Render-safe) or SMTP fallback
 // ---------------------------------------------------------------------------
 async function sendMail(to, subject, html) {
-    const transport = getTransporter();
-    if (!transport) {
-        console.log(`[Email] Not configured — skipping email to ${to}: ${subject}`);
+    if (!to || !String(to).includes('@')) {
+        console.warn('[Email] Invalid recipient email:', to);
         return false;
     }
 
+    const fromEmail = isRealEnvValue(process.env.EMAIL_USER)
+        ? String(process.env.EMAIL_USER).trim()
+        : 'rakeshreddy056012@gmail.com';
+    const fromHeader = String(process.env.EMAIL_FROM || `EPRIS Fashion <${fromEmail}>`).trim();
+    const mode = getEmailTransportMode();
+
     try {
-        const from = process.env.EMAIL_FROM || `EPRIS Fashion <${process.env.EMAIL_USER}>`;
-        await transport.sendMail({ from, to, subject, html });
-        console.log(`[Email] Sent "${subject}" → ${to}`);
+        // 1. Brevo HTTP API (Free tier allows sending to any recipient over HTTPS port 443)
+        if (mode === 'brevo-https') {
+            const resp = await fetch('https://api.brevo.com/v3/smtp/email', {
+                method: 'POST',
+                headers: {
+                    'api-key': String(process.env.BREVO_API_KEY).trim(),
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    sender: { name: 'EPRIS Fashion', email: fromEmail },
+                    to: [{ email: to }],
+                    subject,
+                    htmlContent: html
+                })
+            });
+            if (!resp.ok) {
+                const errText = await resp.text();
+                throw new Error(`Brevo API ${resp.status}: ${errText}`);
+            }
+            console.log(`[Email] Sent via Brevo HTTPS "${subject}" → ${to}`);
+            return true;
+        }
+
+        // 2. Resend HTTP API (Over HTTPS port 443)
+        if (mode === 'resend-https') {
+            const resendFrom = isRealEnvValue(process.env.RESEND_FROM)
+                ? String(process.env.RESEND_FROM).trim()
+                : fromHeader;
+            const resp = await fetch('https://api.resend.com/emails', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${String(process.env.RESEND_API_KEY).trim()}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ from: resendFrom, to: [to], subject, html })
+            });
+            if (!resp.ok) {
+                const errText = await resp.text();
+                throw new Error(`Resend API ${resp.status}: ${errText}`);
+            }
+            console.log(`[Email] Sent via Resend HTTPS "${subject}" → ${to}`);
+            return true;
+        }
+
+        // 3. HTTPS Webhook Relay (e.g. Google Apps Script Web App over HTTPS port 443)
+        if (mode === 'webhook-https') {
+            const resp = await fetch(String(process.env.EMAIL_WEBHOOK_URL).trim(), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ to, subject, html, from: fromHeader })
+            });
+            if (!resp.ok) {
+                const errText = await resp.text();
+                throw new Error(`Webhook ${resp.status}: ${errText}`);
+            }
+            console.log(`[Email] Sent via HTTPS Webhook "${subject}" → ${to}`);
+            return true;
+        }
+
+        // 4. Direct SMTP (Local development or Render paid plans)
+        const transport = getTransporter();
+        if (!transport) {
+            console.log(`[Email] Not configured — skipping email to ${to}: ${subject}`);
+            return false;
+        }
+
+        await transport.sendMail({ from: fromHeader, to, subject, html });
+        console.log(`[Email] Sent via SMTP "${subject}" → ${to}`);
         return true;
     } catch (err) {
         console.error('[Email] Send error:', err.message);
+        if (process.env.RENDER && /timeout|ETIMEDOUT|ECONNREFUSED|ENOTFOUND/i.test(String(err.message))) {
+            console.error('[Email] Note: Render Free Tier blocks outbound SMTP ports (25/465/587). Set BREVO_API_KEY, RESEND_API_KEY, or EMAIL_WEBHOOK_URL in Render Environment for HTTPS delivery.');
+        }
         return false;
     }
 }
@@ -123,7 +219,7 @@ async function sendOrderConfirmation(user, order) {
         <div class="info-box">
             <h3>Order Details</h3>
             <p style="margin:0 0 4px"><strong>Order ID:</strong> ${order.id}</p>
-            <p style="margin:0 0 4px"><strong>Date:</strong> ${new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+            <p style="margin:0 0 4px"><strong>Date:</strong> ${new Date(order.createdAt || Date.now()).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
             <p style="margin:0"><strong>Status:</strong> <span class="status-badge status-Confirmed">Confirmed</span></p>
         </div>
 
@@ -185,7 +281,7 @@ const html = template(`
             <p style="margin:0"><strong>Status:</strong> <span class="status-badge status-${order.status}">${order.status}</span></p>
         </div>
 
-        <p style="text-align:center"><a class="btn" href="http://localhost:5500/profile.html">View My Orders</a></p>`);
+        <p style="text-align:center"><a class="btn" href="${getStorefrontUrl()}/profile.html">View My Orders</a></p>`);
 
 return sendMail(user.email, `Order Update — ${order.status} | EPRIS Fashion`, html);
 }
@@ -205,10 +301,10 @@ async function sendWelcomeEmail(user) {
             <li>Fast checkout with saved addresses</li>
             <li>Track all your orders in one place</li>
         </ul>
-        <p style="text-align:center"><a class="btn" href="http://localhost:5500/index.html">Start Shopping</a></p>`);
+        <p style="text-align:center"><a class="btn" href="${getStorefrontUrl()}/index.html">Start Shopping</a></p>`);
 
     return sendMail(user.email, 'Welcome to EPRIS Fashion! 🎉', html);
 }
 
-module.exports = { sendOrderConfirmation, sendOrderStatusUpdate, sendWelcomeEmail };
+module.exports = { sendOrderConfirmation, sendOrderStatusUpdate, sendWelcomeEmail, getEmailTransportMode };
 
