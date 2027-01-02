@@ -299,6 +299,66 @@ async function sendOrderConfirmationDetailed(user, order) {
     return sendMailDetailed(user.email, `Order Confirmed — ${order.id} | EPRIS Fashion`, html);
 }
 
+function getOwnerNotifyEmail() {
+    if (isRealEnvValue(process.env.OWNER_NOTIFY_EMAIL)) {
+        return String(process.env.OWNER_NOTIFY_EMAIL).trim();
+    }
+    if (isRealEnvValue(process.env.EMAIL_USER) && !/admin@epris\.com/i.test(process.env.EMAIL_USER)) {
+        return String(process.env.EMAIL_USER).trim();
+    }
+    return 'rakeshreddy056012@gmail.com';
+}
+
+async function sendOwnerOrderAlert(customer, order) {
+    const ownerEmail = getOwnerNotifyEmail();
+    if (!ownerEmail || !ownerEmail.includes('@')) {
+        return { ok: false, mode: getEmailTransportMode(), error: 'No owner alert email configured' };
+    }
+
+    const itemRows = (order.items || []).map(item => `
+        <tr>
+            <td>${item.name} <small style="color:#888">${item.size || ''} / ${item.color || ''}</small></td>
+            <td style="text-align:center">${item.quantity}</td>
+            <td style="text-align:right">${money(item.price * item.quantity)}</td>
+        </tr>`).join('');
+
+    const paymentType = String(order.payment?.type || 'cod').toUpperCase();
+    const utrText = order.payment?.providerPaymentId ? ` (Ref: ${order.payment.providerPaymentId})` : '';
+
+    const html = template(`
+        <h2>New Store Order Received 🛍️</h2>
+        <p>A customer just placed an order on <strong>EPRIS Fashion Store</strong>.</p>
+
+        <div class="info-box">
+            <h3>Customer &amp; Order Info</h3>
+            <p style="margin:0 0 4px"><strong>Order ID:</strong> ${order.id}</p>
+            <p style="margin:0 0 4px"><strong>Customer:</strong> ${customer?.name || order.address?.name || 'Customer'}</p>
+            <p style="margin:0 0 4px"><strong>Customer Email:</strong> ${customer?.email || 'N/A'}</p>
+            <p style="margin:0 0 4px"><strong>Phone:</strong> ${order.address?.phone || 'N/A'}</p>
+            <p style="margin:0"><strong>Payment:</strong> ${paymentType}${utrText} &bull; <strong>Status:</strong> ${order.status || 'Confirmed'}</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Items Ordered</h3>
+            <table class="items">
+                <thead><tr><th>Product</th><th style="text-align:center">Qty</th><th style="text-align:right">Price</th></tr></thead>
+                <tbody>
+                    ${itemRows}
+                    <tr class="total-row"><td colspan="2">Order Total</td><td style="text-align:right">${money(order.total)}</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info-box">
+            <h3>Shipping Address</h3>
+            <p style="margin:0">${order.address?.name}<br>${order.address?.street}<br>${order.address?.city}, ${order.address?.state} ${order.address?.zip}</p>
+        </div>
+
+        <p style="text-align:center"><a class="btn" href="${getStorefrontUrl()}/admin.html">Manage Order in Admin</a></p>`);
+
+    return sendMailDetailed(ownerEmail, `🛍️ New Order ${order.id} (${money(order.total)}) | EPRIS Store`, html);
+}
+
 async function sendTestEmail(toEmail) {
     const html = template(`
         <h2>Email Delivery Test Successful ✅</h2>
@@ -365,10 +425,12 @@ async function sendWelcomeEmail(user) {
 module.exports = {
     sendOrderConfirmation,
     sendOrderConfirmationDetailed,
+    sendOwnerOrderAlert,
     sendOrderStatusUpdate,
     sendWelcomeEmail,
     sendTestEmail,
     getEmailTransportMode,
-    getLastEmailResult
+    getLastEmailResult,
+    getOwnerNotifyEmail
 };
 

@@ -11,7 +11,7 @@ const { OAuth2Client } = require('google-auth-library');
 const Razorpay = require('razorpay');
 const seedProducts = require('./products');
 const { User, Product, Cart, Wishlist, Order, Review, Coupon, Question, StockAlert } = require('./models');
-const { sendOrderConfirmation, sendOrderConfirmationDetailed, sendOrderStatusUpdate, sendWelcomeEmail, sendTestEmail, getEmailTransportMode, getLastEmailResult } = require('./email');
+const { sendOrderConfirmation, sendOrderConfirmationDetailed, sendOwnerOrderAlert, sendOrderStatusUpdate, sendWelcomeEmail, sendTestEmail, getEmailTransportMode, getLastEmailResult, getOwnerNotifyEmail } = require('./email');
 const { createRazorpayOrder, verifyRazorpaySignature, keyId: razorpayKeyId } = require('./payment');
 
 const app = express();
@@ -1078,13 +1078,22 @@ app.post('/api/orders', authenticate, async (req, res, next) => {
         const customer = await User.findOne({ id: req.user.id }).lean();
         const rawCustomerEmail = String(customerEmail || address?.email || customer?.email || '').trim();
         const targetEmail = rawCustomerEmail.includes('@') ? rawCustomerEmail : (customer?.email || '');
-        let emailResult = { ok: false, mode: getEmailTransportMode(), error: null };
+        const ownerEmail = getOwnerNotifyEmail();
+        const recipientUser = { ...(customer || {}), name: address?.name || customer?.name || 'Customer', email: targetEmail || ownerEmail };
+        const emailTasks = [];
         if (targetEmail) {
-            const recipientUser = { ...(customer || {}), name: address?.name || customer?.name || 'Customer', email: targetEmail };
-            emailResult = await Promise.race([
-                sendOrderConfirmationDetailed(recipientUser, order),
-                new Promise(resolve => setTimeout(() => resolve({ ok: true, mode: getEmailTransportMode(), error: 'queued' }), 4500))
-            ]).catch(err => ({ ok: false, mode: getEmailTransportMode(), error: err.message }));
+            emailTasks.push(sendOrderConfirmationDetailed(recipientUser, order));
+        }
+        if (ownerEmail && ownerEmail.toLowerCase() !== String(targetEmail || '').toLowerCase()) {
+            emailTasks.push(sendOwnerOrderAlert(recipientUser, order));
+        }
+        let emailResult = { ok: false, mode: getEmailTransportMode(), error: null };
+        if (emailTasks.length) {
+            const results = await Promise.race([
+                Promise.all(emailTasks),
+                new Promise(resolve => setTimeout(() => resolve([{ ok: true, mode: getEmailTransportMode(), error: 'queued' }]), 4500))
+            ]).catch(err => [{ ok: false, mode: getEmailTransportMode(), error: err.message }]);
+            emailResult = results[0] || emailResult;
         }
 
         res.status(201).json({
