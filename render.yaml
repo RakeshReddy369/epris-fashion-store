@@ -46,6 +46,16 @@ services:
         sync: false
       - key: STOREFRONT_URL
         value: https://epris-fashion-store.onrender.com
+      - key: OWNER_WHATSAPP_NUMBER
+        value: "917981512162"
+      - key: CALLMEBOT_APIKEY
+        sync: false
+      - key: WHATSAPP_WEBHOOK_URL
+        sync: false
+      - key: WHATSAPP_CLOUD_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
       - key: RAZORPAY_KEY_ID
         sync: false
       - key: RAZORPAY_KEY_SECRET

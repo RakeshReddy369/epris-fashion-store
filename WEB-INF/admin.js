@@ -337,6 +337,7 @@ async function loadOrders() {
                     <td>
                         <button class="table-action" onclick="viewOrderDetail('${order.id}')" title="View customer order breakdown">🔍 Details</button>
                         <button class="table-action" onclick="openAdminInvoice('${order.id}')" title="View and print tax invoice">🖨️ Invoice</button>
+                        ${custPhone ? `<button class="table-action" onclick="openAdminWhatsAppCustomer('${order.id}')" title="Send order update to customer on WhatsApp">💬 WhatsApp</button>` : ''}
                     </td>
                 </tr>
             `;
@@ -922,6 +923,35 @@ window.fillDefaultAdminLogin = fillDefaultAdminLogin;
 window.exportOrdersCSV = exportOrdersCSV;
 window.loadAdminQuestions = loadAdminQuestions;
 window.answerAdminQuestion = answerAdminQuestion;
+
+function openAdminWhatsAppCustomer(orderId) {
+    const order = adminOrders.find(o => String(o.id) === String(orderId));
+    if (!order) return;
+    const rawPhone = String(order.customer?.phone || order.address?.phone || '').replace(/\D/g, '');
+    if (!rawPhone) {
+        showAdminMessage('No phone number found for this customer.', true);
+        return;
+    }
+    const phone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
+    const custName = order.customer?.name || order.address?.name || 'Customer';
+    const msg = `Hi ${custName}, update from EPRIS Fashion Store! Your Order #${order.id} (Rs.${Number(order.total || 0).toLocaleString('en-IN')}) status is currently: ${order.status}.`;
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+}
+
+async function testAdminWhatsApp() {
+    const target = prompt('Send a test WhatsApp alert to (with country code):', '917981512162');
+    if (!target) return;
+    try {
+        showAdminMessage('Testing WhatsApp notification...', false);
+        const res = await apiRequest('/admin/test-whatsapp', {
+            method: 'POST',
+            body: JSON.stringify({ to: target.trim() })
+        });
+        showAdminMessage(`✅ Test WhatsApp sent via ${res.mode} to +${res.to}!`, false);
+    } catch (err) {
+        showAdminMessage('❌ WhatsApp test failed: ' + err.message, true);
+    }
+}
 
 async function testAdminEmail() {
     const recipient = prompt('Send a test confirmation email to:', 'rakeshreddy056012@gmail.com');

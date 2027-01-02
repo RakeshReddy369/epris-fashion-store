@@ -12,6 +12,7 @@ const Razorpay = require('razorpay');
 const seedProducts = require('./products');
 const { User, Product, Cart, Wishlist, Order, Review, Coupon, Question, StockAlert } = require('./models');
 const { sendOrderConfirmation, sendOrderConfirmationDetailed, sendOwnerOrderAlert, sendOrderStatusUpdate, sendWelcomeEmail, sendTestEmail, getEmailTransportMode, getLastEmailResult, getOwnerNotifyEmail } = require('./email');
+const { getWhatsAppTransportMode, getLastWhatsAppResult, sendOwnerWhatsAppAlert, sendCustomerWhatsAppOrder, sendTestWhatsApp, getOwnerWhatsAppNumber } = require('./whatsapp');
 const { createRazorpayOrder, verifyRazorpaySignature, keyId: razorpayKeyId } = require('./payment');
 
 const app = express();
@@ -234,7 +235,9 @@ app.get('/api/health', (req, res) => {
         service: 'epris-fashion-api',
         database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
         emailTransport: getEmailTransportMode(),
-        lastEmailResult: getLastEmailResult()
+        lastEmailResult: getLastEmailResult(),
+        whatsappTransport: getWhatsAppTransportMode(),
+        lastWhatsAppResult: getLastWhatsAppResult()
     });
 });
 
@@ -1096,13 +1099,28 @@ app.post('/api/orders', authenticate, async (req, res, next) => {
             emailResult = results[0] || emailResult;
         }
 
+        let whatsappResult = { ok: false, mode: getWhatsAppTransportMode(), error: null };
+        if (getWhatsAppTransportMode() !== 'unconfigured') {
+            const waResults = await Promise.race([
+                Promise.all([
+                    sendOwnerWhatsAppAlert(recipientUser, order),
+                    sendCustomerWhatsAppOrder(recipientUser, order)
+                ]),
+                new Promise(resolve => setTimeout(() => resolve([{ ok: true, mode: getWhatsAppTransportMode(), error: 'queued' }]), 4500))
+            ]).catch(err => [{ ok: false, mode: getWhatsAppTransportMode(), error: err.message }]);
+            whatsappResult = waResults[0] || whatsappResult;
+        }
+
         res.status(201).json({
             order,
             userRewardPoints: req.user.rewardPoints,
             emailSent: Boolean(emailResult.ok),
             emailMode: emailResult.mode,
             emailError: emailResult.error || null,
-            emailTo: targetEmail
+            emailTo: targetEmail,
+            whatsappSent: Boolean(whatsappResult.ok),
+            whatsappMode: whatsappResult.mode,
+            whatsappError: whatsappResult.error || null
         });
     } catch (error) {
         next(error);
@@ -1114,6 +1132,16 @@ app.post('/api/admin/test-email', authenticate, requireAdmin, async (req, res, n
         const target = String(req.body?.to || process.env.EMAIL_USER || 'rakeshreddy056012@gmail.com').trim();
         const result = await sendTestEmail(target);
         res.status(result.ok ? 200 : 500).json({ ...result, to: target, message: result.ok ? 'Email sent' : (result.error || 'Email failed') });
+    } catch (err) {
+        next(err);
+    }
+});
+
+app.post('/api/admin/test-whatsapp', authenticate, requireAdmin, async (req, res, next) => {
+    try {
+        const target = String(req.body?.to || getOwnerWhatsAppNumber()).trim();
+        const result = await sendTestWhatsApp(target);
+        res.status(result.ok ? 200 : 500).json({ ...result, to: target, message: result.ok ? 'WhatsApp sent' : (result.error || 'WhatsApp failed') });
     } catch (err) {
         next(err);
     }
@@ -1463,6 +1491,7 @@ async function start() {
                 console.log('   - Admin:      http://localhost:' + currentPort + '/admin.html');
                 console.log('   - API Base:   http://localhost:' + currentPort + '/api');
                 console.log('   - Email Mode: ' + getEmailTransportMode());
+                console.log('   - WhatsApp:   ' + getWhatsAppTransportMode());
                 console.log('======================================================\n');
                 resolve(server);
             });

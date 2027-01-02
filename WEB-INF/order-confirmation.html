@@ -25,11 +25,17 @@
             </ul>
             <div class="nav-icons">
                 <button onclick="window.location.href='index.html'" aria-label="Home">
-                    <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 7.8V21a1 1 0 0 1-1 1h-5.5v-6.5h-5V22H4a1 1 0 0 1-1-1V10.8L12 3z" fill="#111111"/></svg>
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3l9 7.8V21a1 1 0 0 1-1 1h-5.5v-6.5h-5V22H4a1 1 0 0 1-1-1V10.8L12 3z"
+                            fill="#111111" />
+                    </svg>
                     <span class="nav-icon-label">Home</span>
                 </button>
                 <button onclick="window.location.href='profile.html'" aria-label="Profile">
-                    <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5" fill="#111111"/><path d="M4 20.5c0-4.2 3.6-7 8-7s8 2.8 8 7v.5H4v-.5z" fill="#111111"/></svg>
+                    <svg class="nav-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="7.5" r="4.5" fill="#111111" />
+                        <path d="M4 20.5c0-4.2 3.6-7 8-7s8 2.8 8 7v.5H4v-.5z" fill="#111111" />
+                    </svg>
                     <span class="nav-icon-label">Profile</span>
                 </button>
             </div>
@@ -43,7 +49,9 @@
                 <div class="success-icon" id="confirmStatusIcon">✅</div>
                 <h1 id="confirmHeading">Order Confirmed!</h1>
                 <p class="confirmation-message" id="confirmSubtitle">Thank you for your purchase</p>
-                <div id="verificationNoticeBanner" style="display: none; background: #fffbeb; border: 2px solid #fde68a; border-radius: 14px; padding: 18px 20px; margin: 20px 0; text-align: left;"></div>
+                <div id="verificationNoticeBanner"
+                    style="display: none; background: #fffbeb; border: 2px solid #fde68a; border-radius: 14px; padding: 18px 20px; margin: 20px 0; text-align: left;">
+                </div>
                 <div id="emailDeliveryBanner" style="display: none; border-radius: 10px; padding: 12px 16px; margin: 14px 0 20px; font-size: 13px; text-align: left;"></div>
 
                 <div class="order-confirmation-details">
@@ -104,22 +112,30 @@
 
                 <div class="confirmation-card">
                     <h2>Track Your Order</h2>
-                    <p>You can track your order status from your <a href="profile.html">account page</a>. A confirmation email has been sent to your registered email address.</p>
+                    <p>You can track your order status from your <a href="profile.html">account page</a>. A confirmation
+                        email has been sent to your registered email address.</p>
                 </div>
 
                 <div class="confirmation-actions">
-                    <button class="btn-action btn-print-invoice" onclick="printConfirmationInvoice()">🖨️ Print / Save PDF Invoice</button>
-                    <button class="btn-action primary" onclick="window.location.href='profile.html'">View My Orders</button>
-                    <button class="btn-action secondary" onclick="window.location.href='index.html'">Continue Shopping</button>
+                    <button class="btn-action" style="background:#25D366; color:#ffffff; border:none;" onclick="sendOrderOnWhatsApp()">💬 Send Order on WhatsApp</button>
+                    <button class="btn-action btn-print-invoice" onclick="printConfirmationInvoice()">🖨️ Print / Save
+                        PDF Invoice</button>
+                    <button class="btn-action primary" onclick="window.location.href='profile.html'">View My
+                        Orders</button>
+                    <button class="btn-action secondary" onclick="window.location.href='index.html'">Continue
+                        Shopping</button>
                 </div>
 
                 <div class="confirmation-card invoice-preview-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
                         <h2 style="margin:0;">Tax Invoice & Receipt</h2>
-                        <button class="btn-print-link" onclick="printConfirmationInvoice()">🖨️ Print / Download PDF</button>
+                        <button class="btn-print-link" onclick="printConfirmationInvoice()">🖨️ Print / Download
+                            PDF</button>
                     </div>
                     <p style="color:#64748b; font-size:13px; margin-bottom:16px;">
-                        Official GST Tax Invoice with digital QR verification code. Formatted for high-resolution A4 printing and PDF export.
+                        Official GST Tax Invoice with digital QR verification code. Formatted for high-resolution A4
+                        printing and PDF export.
                     </p>
                     <div id="inlineInvoiceWrapper" class="inline-invoice-wrapper">
                         <!-- Dynamic invoice will be rendered here -->
@@ -153,8 +169,8 @@
                 <div class="help-box">
                     <h3>Need Help?</h3>
                     <div class="help-items">
-                        <a href="#" class="help-link">📧 Contact Support</a>
-                        <a href="#" class="help-link">📱 Chat with us</a>
+                        <a href="mailto:rakeshreddy056012@gmail.com" class="help-link">📧 Contact Support</a>
+                        <a href="https://wa.me/917981512162?text=Hi%20EPRIS%20Team%2C%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener" class="help-link">💬 Chat on WhatsApp</a>
                         <a href="#" class="help-link">❓ FAQs</a>
                         <a href="#" class="help-link">🔄 Return Policy</a>
                     </div>
@@ -177,7 +193,7 @@
     <script src="qrcode.min.js"></script>
     <script src="invoice.js"></script>
     <script>
-        window.addEventListener('load', async function() {
+        window.addEventListener('load', async function () {
             await loadOrderConfirmation();
         });
 
@@ -231,6 +247,24 @@
             }
         }
 
+        function sendOrderOnWhatsApp() {
+            const order = window.currentConfirmedOrder;
+            if (!order) return;
+            const itemsList = (order.items || []).map(it => `- ${it.name} (${it.size || 'M'}/${it.color || 'Black'}) x${it.quantity || 1} = Rs.${((Number(it.price) || 0) * (it.quantity || 1)).toLocaleString('en-IN')}`).join('\n');
+            const payType = typeof order.payment === 'object' ? (order.payment.type || 'cod').toUpperCase() : String(order.payment || 'cod').toUpperCase();
+            const addr = order.address ? `${order.address.name || ''}, ${order.address.street || ''}, ${order.address.city || ''}, ${order.address.state || ''} ${order.address.zip || ''}` : '';
+            const msg = [
+                'Hi EPRIS Store, I placed an order!',
+                `Order ID: ${order.id}`,
+                `Total: Rs.${Number(order.total || 0).toLocaleString('en-IN')}`,
+                `Payment: ${payType}`,
+                itemsList ? `Items:\n${itemsList}` : '',
+                addr ? `Address: ${addr}` : '',
+                order.address?.phone ? `Phone: ${order.address.phone}` : ''
+            ].filter(Boolean).join('\n');
+            window.open(`https://wa.me/917981512162?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        }
+
         function printConfirmationInvoice() {
             if (!window.currentConfirmedOrder) return;
             if (typeof EprisInvoice !== 'undefined') {
@@ -245,10 +279,10 @@
 
             // Order ID and Date
             document.getElementById('orderId').textContent = order.id;
-            document.getElementById('orderDate').textContent = new Date(orderDateValue).toLocaleDateString('en-IN', { 
-                year: 'numeric', 
-                month: 'long', 
-                day: 'numeric' 
+            document.getElementById('orderDate').textContent = new Date(orderDateValue).toLocaleDateString('en-IN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
             });
 
             // Calculate estimated delivery (5-7 days from now)
@@ -256,10 +290,10 @@
             deliveryDate.setDate(deliveryDate.getDate() + 6);
             const deliveryDate2 = new Date();
             deliveryDate2.setDate(deliveryDate2.getDate() + 8);
-            
-            document.getElementById('estimatedDelivery').textContent = 
-                deliveryDate.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }) + 
-                ' - ' + 
+
+            document.getElementById('estimatedDelivery').textContent =
+                deliveryDate.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }) +
+                ' - ' +
                 deliveryDate2.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' });
 
             // Order Items
@@ -345,7 +379,7 @@
                 }
                 if (headingEl) headingEl.textContent = 'Order Placed — Payment Verification Pending';
                 if (subtitleEl) subtitleEl.textContent = 'Your order request has been received and is awaiting payment verification.';
-                
+
                 const utr = order.payment?.providerPaymentId || '';
                 if (bannerEl) {
                     bannerEl.style.display = 'block';
